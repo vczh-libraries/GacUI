@@ -319,6 +319,25 @@ void RunTextBoxKeyTestCases(const wchar_t* resource, const WString& controlName)
 					TEST_ASSERT(textBox->GetSelectionText() == L"");
 					TEST_ASSERT(textBox->GetText() == L"0123456789");
 
+					if constexpr (std::is_same_v<TTextBox, GuiSinglelineTextBox>)
+					{
+						for (bool reversed : { false, true })
+						{
+							auto begin = TextPos(0, reversed ? 4 : 2);
+							auto end = TextPos(0, reversed ? 2 : 4);
+							textBox->SetCaret(begin, end);
+							for (auto code : { VKEY::KEY_UP, VKEY::KEY_DOWN })
+							{
+								protocol->KeyPress(code);
+								TEST_ASSERT(textBox->GetCaretBegin() == begin);
+								TEST_ASSERT(textBox->GetCaretEnd() == end);
+								TEST_ASSERT(textBox->GetSelectionText() == L"23");
+							}
+						}
+						protocol->TypeString(L"ZZ");
+						TEST_ASSERT(textBox->GetText() == L"01ZZ456789");
+					}
+
 					window->Hide();
 				});
 			});

@@ -8,6 +8,10 @@
 
 - Compare every decoded image channel when checking private-file roundtrips. Pillow's default RGBA `getbbox()` can ignore RGB differences when the alpha difference is zero; compare equal-size RGBA byte buffers or inspect all channel differences explicitly. Keep image labels and dimensions separate from this pixel-content assertion.
 
+- Serialize commands that mutate a shared automation driver. An HTTP client timeout or canceled wait does not cancel the server's asynchronous test loop; a later cleanup can kill the next command's processes while the old loop continues launching replacements. Keep an explicit Core-port owner, reject overlapping driver commands, and wait for the active command to finish before cleanup or handoff.
+- Browser keydown/keyup events containing a non-ASCII `key` do not constitute text input. Focus the actual editable browser element and use its text-input path, then assert the exact Unicode result. Keep a browser view-model host page alive while replacing its renderer; closing that page also stops the accepted host.
+- Compare document text and effective formatting after parsing the XML runs, including `sp`, `tab` and `br`. Typed characters can occupy separate `nop` runs, and native image serialization can change PNG encoding to BMP without changing pixels. Compare the complete style catalog, image metadata and decoded RGBA separately from the serialized bytes and visible image labels.
+
 - TUI scrollbar and tracker visuals can consist entirely of colored space cells. Inspect cell foreground/background attributes, not just captured text, to locate the handle and count its rendered rows. Drag the actual handle under capture, then verify the bound value and keyboard steps; an empty text span does not mean the control is absent.
 - The default GacJS website advertises only its CSS default font unless `fontFamilies` is configured. Inspect the current picker before requiring a native-installed family such as DejaVu Sans Mono. Check the available family and changed size; record unavailable family enumeration separately. Serialized document XML can omit a face equal to the default, so compare effective attributes rather than requiring an explicit default-face tag.
 
@@ -139,6 +143,9 @@
 - With a private Kitty runtime and `--config NONE`, explicitly set `-o allow_remote_control=yes` (or a socket-only mode) when using `--listen-on`; otherwise Kitty ignores the requested socket. A live process without that socket is a launch-configuration problem, not proof that the desktop cannot run Kitty. Distinguish Kitty-generated key bytes from raw PTY replay and compositor-delivered input.
 
 ## macOS (iGac repo specific)
+
+- Run a Kitty remote-control test driver outside the terminal it controls. Keep that owned terminal's interactive shell idle before sending an application command; a driver running in the target shell occupies its foreground stdin, so its injected shell command cannot execute until the driver exits. For shutdown checks, retain actual terminal output and termios before/after values, and require a new shell command to execute after the application returns.
+- Ordinary Cocoa popup dismissal by clicking outside depends on the native global mouse callback. Window-local automation IO delivers window listeners and does not establish that OS callback path. Record unavailable physical dismissal separately; use an enabled menu command to close a popup before continuing other assertions. A disabled command does not close its menu.
 
 - Locate TUI text fields and popup arrows by their current terminal cell coordinates after layout settles. Convert Unicode strings to display-cell widths before computing a hit position: JavaScript string indices differ for CJK and supplementary scalars. Borders and natural-size dialogs can move a textbox content row by one cell. Match the actual popup option and selected combo row, not the same text in explanatory document content, and restore editor focus before sending shortcuts.
 

@@ -127,6 +127,12 @@ GuiDocumentCommonInterface
 					return true;
 				}
 
+				if (config.paragraphMode == GuiDocumentParagraphMode::Singleline &&
+					(code == VKEY::KEY_UP || code == VKEY::KEY_DOWN))
+				{
+					return true;
+				}
+
 				TextPos currentCaret = documentElement->GetCaretEnd();
 				bool frontSide = documentElement->IsCaretEndPreferFrontSide();
 				TextPos begin = documentElement->GetCaretBegin();
