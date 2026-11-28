@@ -2,6 +2,12 @@
 
 ## Shared
 
+- Count fatal error delivery per recipient. `NetworkProtocolChannelServer::BroadcastError` serializes one `!Error` for each ready connection, so a process-wide `NetworkPackage::ToString` count can exceed one without duplicating the renderer's error. Record the caller's connection client ID, match it to the renderer's channel assignment, and require one serialization and one received fatal payload for that renderer. An HTTP assignment can arrive in either the request-poll response or the response-post reply; observe both before classifying an apparent duplicate.
+
+- Make each isolated TUI probe establish its own page and popup state. Resizing a PTY and its capture buffer completes before the application repaints; wait for the expected application content and settled cells before locating a title bar or declaring clipping damage. Derive tree expansion targets from the current arrow cell instead of subtracting half a label width, which rounds odd-length labels into the border.
+
+- Compare every decoded image channel when checking private-file roundtrips. Pillow's default RGBA `getbbox()` can ignore RGB differences when the alpha difference is zero; compare equal-size RGBA byte buffers or inspect all channel differences explicitly. Keep image labels and dimensions separate from this pixel-content assertion.
+
 - TUI scrollbar and tracker visuals can consist entirely of colored space cells. Inspect cell foreground/background attributes, not just captured text, to locate the handle and count its rendered rows. Drag the actual handle under capture, then verify the bound value and keyboard steps; an empty text span does not mean the control is absent.
 - The default GacJS website advertises only its CSS default font unless `fontFamilies` is configured. Inspect the current picker before requiring a native-installed family such as DejaVu Sans Mono. Check the available family and changed size; record unavailable family enumeration separately. Serialized document XML can omit a face equal to the default, so compare effective attributes rather than requiring an explicit default-face tag.
 
@@ -108,6 +114,8 @@
 - Preserve stalled Core and renderer processes for CDB before cleanup. A repeated `/RVMT /Http` replacement stall showed Core awaiting a paragraph response whose outgoing request remained queued beside an available Windows HTTP poll. This identified a missing delivery in VlppOS `HttpServerConnection::SubmitResponse`; a deterministic real-transport test reproduced it. Earlier `/RPT /Http` document-dialog timeouts may have shared that cause, but no debugger state was captured for those incidents. A passing rerun alone does not establish the cause of an earlier timeout.
 
 ## Linux (wGac repo specific)
+
+- When seeding an external X11 clipboard with `xclip`, finish its input stream and verify the exact MIME payload through a separate reader before connecting the browser. Writing without EOF leaves the helper waiting for input instead of owning the selection. Keep the owner alive for asynchronous browser reads. Read a renderer's Cut result before replacing the external selection; replacement belongs to the fake-clipboard isolation check.
 
 - Terminal captures can contain a partial VT repaint. Require settled semantic state, such as exactly one selected palette radio and the expected accent color, before judging the result. Space clicks before locating the target, then compare fresh coordinates; waiting after locating a newly centered modal can leave a stale hit target.
 - After shrinking a terminal, find the current list interior before replaying wheel input. The old interior can become a border or spacer. Scroll forms until their action is visible, and move an existing dialog by its title into the smaller viewport when its retained position leaves actions clipped. Raw SGR coordinates are one-based; use button code 32 for held-left motion, not code 35 for motion without buttons, and require the dialog bounds to change before judging the drag.
