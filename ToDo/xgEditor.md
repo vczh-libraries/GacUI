@@ -8,12 +8,10 @@
 
 **NOTE**: Colorizer should also based on metadata run, put colorizer and markdown editor in a GacUILibs organization.
 
-- Implement colorizer on `GuiDocumentViewer`.
-  - Recover the txt+xml+json editor tutorial.
 - Add a metadata run to document model.
   - markdown editor demo.
 - Error recovery in `VlppParser2`.
-  - `VlppParser2` editor.
-  - `Workflow` editor.
-  - XML editor.
-  - JSON editor.
+  - `VlppParser2` editor, foldable and intellisense, document layout.
+  - `Workflow` editor, foldable and intellisense, document layout.
+  - XML editor, foldable.
+  - JSON editor, foldable.
