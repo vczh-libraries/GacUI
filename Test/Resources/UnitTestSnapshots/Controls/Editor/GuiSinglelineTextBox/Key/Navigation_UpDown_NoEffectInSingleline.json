@@ -32,7 +32,9 @@
     [30, "DocumentParagraph"],
     [31, "DocumentParagraph"],
     [32, "DocumentParagraph"],
-    [33, "DocumentParagraph"]
+    [33, "DocumentParagraph"],
+    [34, "DocumentParagraph"],
+    [35, "DocumentParagraph"]
   ],
   "imageCreations": [],
   "imageMetadatas": [],
