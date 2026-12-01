@@ -6,8 +6,6 @@
 
 ## Milestone
 
-**NOTE**: Colorizer should also based on metadata run, put colorizer and markdown editor in a GacUILibs organization.
-
 - Based on text box plugins to build colorizer and intellisense UI framework.
 - Error recovery in `VlppParser2`.
 - Test apps:
