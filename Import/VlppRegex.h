@@ -21,6 +21,25 @@ namespace vl
 {
 	namespace regex_internal
 	{
+		// Read one scalar from a nonempty bounded range and return its width in source units.
+		template<typename T>
+		vint ReadScalar(const T* input, vint length, char32_t& scalar)
+		{
+#define ERROR_MESSAGE_PREFIX L"vl::regex_internal::ReadScalar(const T*, vint, char32_t&)#"
+			scalar = static_cast<char32_t>(*input);
+			if constexpr (!std::is_same_v<T, char32_t>)
+			{
+				if (scalar >= 0x80)
+				{
+					vint size = encoding::UtfConversion<T>::To32(input, length, scalar);
+					CHECK_ERROR(size > 0, ERROR_MESSAGE_PREFIX L"The input must contain valid, complete UTF sequences.");
+					return size;
+				}
+			}
+			return 1;
+#undef ERROR_MESSAGE_PREFIX
+		}
+
 		template<typename T>
 		struct CharReader
 		{
@@ -79,6 +98,7 @@ namespace vl
 }
 
 #endif
+
 
 /***********************************************************************
 .\AUTOMATON\REGEXDATA.H
@@ -610,6 +630,7 @@ Helper Functions
 		extern Ptr<Expression>			ParseExpression(const char32_t*& input);
 		extern Ptr<RegexExpression>		ParseRegexExpression(const U32String& code);
 
+		extern bool						TryDecodeRegexLiteralEscape(char32_t escaped, char32_t& literal);
 		extern U32String				EscapeTextForRegex(const U32String& literalString);
 		extern U32String				UnescapeTextForRegex(const U32String& escapedText);
 		extern U32String				NormalizeEscapedTextForRegex(const U32String& escapedText);
@@ -757,6 +778,10 @@ namespace vl
 			vint				GetRelatedFinalState(vint state);
 		};
 
+/***********************************************************************
+Template Instantiation
+***********************************************************************/
+
 		extern template bool	PureInterpretor::MatchHead<wchar_t>(const wchar_t* input, const wchar_t* start, PureResult& result);
 		extern template bool	PureInterpretor::MatchHead<char8_t>(const char8_t* input, const char8_t* start, PureResult& result);
 		extern template bool	PureInterpretor::MatchHead<char16_t>(const char16_t* input, const char16_t* start, PureResult& result);
@@ -831,6 +856,10 @@ namespace vl
 			const collections::List<U32String>&		CaptureNames();
 		};
 
+/***********************************************************************
+Template Instantiation
+***********************************************************************/
+
 		extern template bool	RichInterpretor::MatchHead<wchar_t>(const wchar_t* input, const wchar_t* start, RichResult& result);
 		extern template bool	RichInterpretor::MatchHead<char8_t>(const char8_t* input, const char8_t* start, RichResult& result);
 		extern template bool	RichInterpretor::MatchHead<char16_t>(const char16_t* input, const char16_t* start, RichResult& result);
@@ -865,6 +894,7 @@ namespace vl
 		class PureInterpretor;
 		class RichResult;
 		class RichInterpretor;
+		class Expression;
 	}
 
 	namespace regex
@@ -1218,8 +1248,10 @@ Regex
 		template<typename T>
 		class Regex_ : public RegexBase_
 		{
+			template<typename U> friend class RegexLexer_;
 		protected:
 			collections::List<ObjectString<T>>			captureNames;
+			Regex_(Ptr<regex_internal::Expression> expression, bool preferPure);
 
 		public:
 			NOT_COPYABLE(Regex_<T>);
@@ -1234,6 +1266,10 @@ Regex
 			/// <returns>All names of named captures.</summary>
 			const collections::List<ObjectString<T>>&	CaptureNames()const { return captureNames; }
 		};
+
+		using RegexString = RegexString_<wchar_t>;
+		using RegexMatch = RegexMatch_<wchar_t>;
+		using Regex = Regex_<wchar_t>;
 
 /***********************************************************************
 Template Instantiation
@@ -1285,281 +1321,6 @@ Template Instantiation
 		extern template class Regex_<char8_t>;
 		extern template class Regex_<char16_t>;
 		extern template class Regex_<char32_t>;
-
-		using RegexString = RegexString_<wchar_t>;
-		using RegexMatch = RegexMatch_<wchar_t>;
-		using Regex = Regex_<wchar_t>;
-	}
-}
-
-#endif
-
-
-/***********************************************************************
-.\REGEXLEXERWALKER.H
-***********************************************************************/
-/***********************************************************************
-Author: Zihan Chen (vczh)
-Licensed under https://github.com/vczh-libraries/License
-***********************************************************************/
-
-#ifndef VCZH_REGEX_REGEXLEXERWALKER
-#define VCZH_REGEX_REGEXLEXERWALKER
-
-
-namespace vl
-{
-	namespace regex_internal
-	{
-		class PureInterpretor;
-	}
-
-	namespace regex
-	{
-		class RegexLexerBase_;
-
-		template<typename T>
-		class RegexLexerColorizer_;
-
-/***********************************************************************
-RegexLexerWalker
-***********************************************************************/
-
-		/// <summary>A type for walking through a text against a <see cref="RegexLexer"/>. Call <see cref="RegexLexer::Walk"/> to create this object.</summary>
-		/// <typeparam name="T">The encoded code-unit type accepted by <see cref="Walk"/> and range-based APIs.</typeparam>
-		/// <example><![CDATA[
-		/// int main()
-		/// {
-		///     List<WString> tokenDefs;
-		///     tokenDefs.Add(L"/d+./d+");
-		///     tokenDefs.Add(L"/d+");
-		///     tokenDefs.Add(L"/w+");
-		///     tokenDefs.Add(L"/s+");
-		///
-		///     RegexLexer lexer(tokenDefs);
-		///     auto walker = lexer.Walk<char8_t>();
-		///
-		///     U8String input = u8"This \U0002605A book costs 2.5. That book costs 2.";
-		///     const char8_t* reading = input.Buffer();
-		///
-		///     const char8_t* tokenBegin = reading;
-		///     const char8_t* tokenEnd = nullptr;
-		///     vint tokenId = -1;
-		///
-		///     vint state = walker.GetStartState();
-		///     while (*reading)
-		///     {
-		///         vint token = -1;
-		///         bool finalState = false;
-		///         bool previousTokenStop = false;
-		///         walker.Walk(*reading++, state, token, finalState, previousTokenStop);
-		///
-		///         if (previousTokenStop || !*reading)
-		///         {
-		///             if (tokenEnd)
-		///             {
-		///                 if (tokenBegin == tokenEnd)
-		///                 {
-		///                     Console::WriteLine(L"Recognized token: " + itow(tokenId) + L": <" + u8tow(U8String::FromChar(*tokenBegin)) + L">");
-		///                     tokenBegin = reading;
-		///                     tokenEnd = nullptr;
-		///                     tokenId = -1;
-		///                     state = walker.GetStartState();
-		///                 }
-		///                 else
-		///                 {
-		///                     Console::WriteLine(L"Recognized token: " + itow(tokenId) + L": <" + u8tow(U8String::CopyFrom(tokenBegin, tokenEnd - tokenBegin)) + L">");
-		///                     tokenBegin = reading = tokenEnd;
-		///                     tokenEnd = nullptr;
-		///                     tokenId = -1;
-		///                     state = walker.GetStartState();
-		///                 }
-		///             }
-		///             else
-		///             {
-		///                 Console::WriteLine(L"Unrecognized character: <" + u8tow(U8String::CopyFrom(tokenBegin, reading - tokenBegin)) + L">");
-		///                 tokenBegin = reading;
-		///                 state = walker.GetStartState();
-		///             }
-		///         }
-		///         else if (finalState)
-		///         {
-		///             tokenEnd = reading;
-		///             tokenId = token;
-		///         }
-		///     }
-		/// }
-		/// ]]></example>
-		template<typename T>
-		class RegexLexerWalker_ : public Object
-		{
-			friend class RegexLexerBase_;
-			template<typename U>
-			friend class RegexLexerColorizer_;
-		protected:
-			regex_internal::PureInterpretor*			pure;
-			const collections::Array<vint>&				stateTokens;
-			mutable T								readingBuffer[6] = {};
-			mutable vint							readingLength = 0;
-
-			vint									ReadInput(T input, char32_t& scalar)const;
-			void									WalkScalar(char32_t input, vint& state, vint& token, bool& finalState, bool& previousTokenStop)const;
-
-			RegexLexerWalker_(regex_internal::PureInterpretor* _pure, const collections::Array<vint>& _stateTokens);
-		public:
-			RegexLexerWalker_(const RegexLexerWalker_<T>& tokens);
-			~RegexLexerWalker_() = default;
-
-			/// <summary>Get the start DFA state number, which represents the correct state before parsing any input.</summary>
-			/// <returns>The DFA state number.</returns>
-			/// <remarks>When calling <see cref="Walk"/> for the first encoded code unit, the return value should be passed to the second parameter.</remarks>
-			vint										GetStartState()const;
-			/// <summary>Test if this state can only lead to the end of one kind of token.</summary>
-			/// <returns>Returns the token index if this state can only lead to the end of one kind of token. Returns -1 if not.</returns>
-			/// <param name="state">The DFA state number.</param>
-			vint										GetRelatedToken(vint state)const;
-			/// <summary>Step forward by one encoded code unit.</summary>
-			/// <param name="input">One encoded code unit of <typeparamref name="T"/>.</param>
-			/// <param name="state">The current state. Returns the new current state when this function returns.</param>
-			/// <param name="token">Returns the token index at the end of the token.</param>
-			/// <param name="finalState">Returns true if it reach the end of the token.</param>
-			/// <param name="previousTokenStop">Returns true if the previous Unicode scalar is the end of the token.</param>
-			/// <remarks>
-			/// <p>
-			/// The "finalState" argument is important.
-			/// When "previousTokenStop" becomes true,
-			/// it tells you that this character can no longer form a token with previous consumed characters.
-			/// But it does not mean that the recognized token ends at the previous token.
-			/// The recognized token could end eariler,
-			/// which is indiated at the last time when "finalState" becomes true.
-			/// </p>
-			/// <p>
-			/// See the example for <see cref="RegexLexerWalker"/> about how to use this function.
-			/// Code units are buffered until they form one Unicode scalar, and the DFA advances only when the scalar is complete.
-			/// Before that, <paramref name="state"/> is unchanged, <paramref name="token"/> is -1, and both boolean outputs are false.
-			/// One walker instance processes one sequential encoded input stream; do not interleave code units from different streams.
-			/// The input must contain valid, complete UTF sequences.
-			/// </p>
-			/// </remarks>
-			void										Walk(T input, vint& state, vint& token, bool& finalState, bool& previousTokenStop)const;
-			/// <summary>Step forward by one encoded code unit.</summary>
-			/// <returns>Returns the new current state. It is used to walk the next character.</returns>
-			/// <param name="input">One encoded code unit of <typeparamref name="T"/>.</param>
-			/// <param name="state">The current state.</param>
-			vint										Walk(T input, vint state)const;
-			/// <summary>Test if the input text is a closed token.</summary>
-			/// <returns>Returns true if the input text is a closed token.</returns>
-			/// <param name="input">The input text.</param>
-			/// <param name="length">Size of the input text in encoded code units of <typeparamref name="T"/>.</param>
-			/// <remarks>
-			/// <p>
-			/// A closed token means that,
-			/// there is a prefix that is a recognized token.
-			/// At the same time, the input string itself could not be a token, or a prefix of any token.
-			/// the recognized token has ended before reaching the end of the string.
-			/// </p>
-			/// <p>
-			/// An unrecognized token is also considered as closed.
-			/// </p>
-			/// <p>
-			/// For example, assume we have a token defined by "/d+./d+":
-			/// <ul>
-			///     <li>"2" is not a closed token, because it has not ended.</li>
-			///     <li>
-			///         "2.5." is a closed token, because it has ended at "2.5",
-			///         and "2.5." could never be a prefix of any token,
-			///         unless we have another token defined by "/d+./d+./d+".
-			///     </li>
-			/// </ul>
-			/// </p>
-			/// </remarks>
-			/// <example><![CDATA[
-			/// int main()
-			/// {
-			///     List<WString> tokenDefs;
-			///     tokenDefs.Add(L"/d+./d+");
-			///     tokenDefs.Add(L"/d+");
-			///
-			///     RegexLexer lexer(tokenDefs);
-			///     RegexLexerWalker walker = lexer.Walk();
-			///
-			///     WString tests[] = { L".", L"2", L"2.", L"2.5", L"2.5." };
-			///     for (auto test : From(tests))
-			///     {
-			///         if (walker.IsClosedToken(test.Buffer(), test.Length()))
-			///         {
-			///             Console::WriteLine(test + L" is a closed token.");
-			///         }
-			///         else
-			///         {
-			///             Console::WriteLine(test + L" is not a closed token.");
-			///         }
-			///     }
-			/// }
-			/// ]]></example>
-			bool										IsClosedToken(const T* input, vint length)const;
-			/// <summary>Test if the input is a closed token.</summary>
-			/// <returns>Returns true if the input text is a closed token.</returns>
-			/// <param name="input">The input text.</param>
-			/// <remarks>
-			/// <p>
-			/// A closed token means that,
-			/// there is a prefix that is a recognized token.
-			/// At the same time, the input string itself could not be a token, or a prefix of any token.
-			/// the recognized token has ended before reaching the end of the string.
-			/// </p>
-			/// <p>
-			/// An unrecognized token is also considered as closed.
-			/// </p>
-			/// <p>
-			/// For example, assume we have a token defined by "/d+./d+":
-			/// <ul>
-			///     <li>"2" is not a closed token, because it has not ended.</li>
-			///     <li>
-			///         "2.5." is a closed token, because it has ended at "2.5",
-			///         and "2.5." could never be a prefix of any token,
-			///         unless we have another token defined by "/d+./d+./d+".
-			///     </li>
-			/// </ul>
-			/// </p>
-			/// </remarks>
-			/// <example><![CDATA[
-			/// int main()
-			/// {
-			///     List<WString> tokenDefs;
-			///     tokenDefs.Add(L"/d+./d+");
-			///     tokenDefs.Add(L"/d+");
-			///
-			///     RegexLexer lexer(tokenDefs);
-			///     RegexLexerWalker walker = lexer.Walk();
-			///
-			///     WString tests[] = { L".", L"2", L"2.", L"2.5", L"2.5." };
-			///     for (auto test : From(tests))
-			///     {
-			///         if (walker.IsClosedToken(test))
-			///         {
-			///             Console::WriteLine(test + L" is a closed token.");
-			///         }
-			///         else
-			///         {
-			///             Console::WriteLine(test + L" is not a closed token.");
-			///         }
-			///     }
-			/// }
-			/// ]]></example>
-			bool										IsClosedToken(const ObjectString<T>& input)const;
-		};
-
-/***********************************************************************
-Template Instantiation
-***********************************************************************/
-
-		extern template class RegexLexerWalker_<wchar_t>;
-		extern template class RegexLexerWalker_<char8_t>;
-		extern template class RegexLexerWalker_<char16_t>;
-		extern template class RegexLexerWalker_<char32_t>;
-
-		using RegexLexerWalker = RegexLexerWalker_<wchar_t>;
 	}
 }
 
@@ -1587,7 +1348,36 @@ namespace vl
 
 	namespace regex
 	{
-		class RegexLexerBase_;
+		template<typename T>
+		class RegexLexer_;
+
+		template<typename T>
+		struct RegexLexerDefinition;
+
+		// The DFA tables are shared across input encodings. The typed definition supplies the compiled extensions.
+		struct RegexLexerDefinitionRef
+		{
+			regex_internal::PureInterpretor*			pure;
+			const collections::Array<vint>&				stateTokens;
+			const collections::Array<bool>&				canReachExtension;
+
+		private:
+			Variant<
+				const RegexLexerDefinition<wchar_t>*,
+				const RegexLexerDefinition<char8_t>*,
+				const RegexLexerDefinition<char16_t>*,
+				const RegexLexerDefinition<char32_t>*
+			>											definition;
+
+		public:
+			template<typename T>
+			RegexLexerDefinitionRef(const RegexLexerDefinition<T>& source);
+
+			bool										IsExtendedToken(vint id)const;
+			bool										IsExtendedFinalState(vint state)const;
+			template<typename TResult, typename TInput>
+			ObjectString<TResult>						GetExtendedTokenPostfix(vint id, const TInput* opener, vint length)const;
+		};
 
 /***********************************************************************
 Tokenizer
@@ -1694,10 +1484,16 @@ Tokenizer
 			/// </summary>
 			/// <remarks>
 			/// <p>
+			/// For a token with a trailing replacer, this callback receives the complete token through its delimiter.
+			/// If coloring started it in an earlier buffer, reading starts at the saved opener and start is zero.
+			/// The callback can extend into the remaining current input.
+			/// </p>
+			/// <p>
 			/// This is very useful to recognize any token that cannot be expressed using a regular expression.
 			/// For example, a C++ literal string R"tag(the conteng)tag".
 			/// It is recommended to add a token for <b>R"tag(</b>,
 			/// and then use this extend proc to search for a <b>)tag"</b> to complete the token.
+			/// <b>IMPORTANT</b>: this feature could be implemented using extended tokens, here is just an example about how to write an equivalent extend proc.
 			/// </p>
 			/// <p>
 			/// <b>Important</b>:
@@ -1912,15 +1708,14 @@ Tokenizer
 		template<typename T>
 		class RegexTokens_ : public collections::EnumerableBase<RegexToken_<T>>
 		{
-			friend class RegexLexerBase_;
+			template<typename U> friend class RegexLexer_;
 		protected:
-			regex_internal::PureInterpretor*			pure;
-			const collections::Array<vint>&				stateTokens;
+			RegexLexerDefinitionRef						definition;
 			ObjectString<T>								code;
 			vint										codeIndex;
 			RegexProc_<T>								proc;
 
-			RegexTokens_(regex_internal::PureInterpretor* _pure, const collections::Array<vint>& _stateTokens, const ObjectString<T>& _code, vint _codeIndex, RegexProc_<T> _proc);
+			RegexTokens_(const RegexLexerDefinitionRef& _definition, const ObjectString<T>& _code, vint _codeIndex, RegexProc_<T> _proc);
 		public:
 			RegexTokens_(const RegexTokens_<T>& tokens);
 			~RegexTokens_() = default;
@@ -1956,18 +1751,364 @@ Tokenizer
 			void										ReadToEnd(collections::List<RegexToken_<T>>& tokens, bool(*discard)(vint)=0)const;
 		};
 
+		using RegexToken = RegexToken_<wchar_t>;
+		using RegexProc = RegexProc_<wchar_t>;
+		using RegexTokens = RegexTokens_<wchar_t>;
+	}
+
 /***********************************************************************
 Template Instantiation
 ***********************************************************************/
+
+	namespace regex
+	{
+		extern template RegexLexerDefinitionRef::RegexLexerDefinitionRef(const RegexLexerDefinition<wchar_t>&);
+		extern template RegexLexerDefinitionRef::RegexLexerDefinitionRef(const RegexLexerDefinition<char8_t>&);
+		extern template RegexLexerDefinitionRef::RegexLexerDefinitionRef(const RegexLexerDefinition<char16_t>&);
+		extern template RegexLexerDefinitionRef::RegexLexerDefinitionRef(const RegexLexerDefinition<char32_t>&);
+
+		extern template ObjectString<wchar_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<wchar_t, wchar_t>(vint, const wchar_t*, vint)const;
+		extern template ObjectString<wchar_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<wchar_t, char8_t>(vint, const char8_t*, vint)const;
+		extern template ObjectString<wchar_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<wchar_t, char16_t>(vint, const char16_t*, vint)const;
+		extern template ObjectString<wchar_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<wchar_t, char32_t>(vint, const char32_t*, vint)const;
+
+		extern template ObjectString<char8_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<char8_t, wchar_t>(vint, const wchar_t*, vint)const;
+		extern template ObjectString<char8_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<char8_t, char8_t>(vint, const char8_t*, vint)const;
+		extern template ObjectString<char8_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<char8_t, char16_t>(vint, const char16_t*, vint)const;
+		extern template ObjectString<char8_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<char8_t, char32_t>(vint, const char32_t*, vint)const;
+
+		extern template ObjectString<char16_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<char16_t, wchar_t>(vint, const wchar_t*, vint)const;
+		extern template ObjectString<char16_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<char16_t, char8_t>(vint, const char8_t*, vint)const;
+		extern template ObjectString<char16_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<char16_t, char16_t>(vint, const char16_t*, vint)const;
+		extern template ObjectString<char16_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<char16_t, char32_t>(vint, const char32_t*, vint)const;
+
+		extern template ObjectString<char32_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<char32_t, wchar_t>(vint, const wchar_t*, vint)const;
+		extern template ObjectString<char32_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<char32_t, char8_t>(vint, const char8_t*, vint)const;
+		extern template ObjectString<char32_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<char32_t, char16_t>(vint, const char16_t*, vint)const;
+		extern template ObjectString<char32_t> RegexLexerDefinitionRef::GetExtendedTokenPostfix<char32_t, char32_t>(vint, const char32_t*, vint)const;
 
 		extern template class RegexTokens_<wchar_t>;
 		extern template class RegexTokens_<char8_t>;
 		extern template class RegexTokens_<char16_t>;
 		extern template class RegexTokens_<char32_t>;
+	}
+}
 
-		using RegexToken = RegexToken_<wchar_t>;
-		using RegexProc = RegexProc_<wchar_t>;
-		using RegexTokens = RegexTokens_<wchar_t>;
+#endif
+
+
+/***********************************************************************
+.\REGEXLEXERWALKER.H
+***********************************************************************/
+/***********************************************************************
+Author: Zihan Chen (vczh)
+Licensed under https://github.com/vczh-libraries/License
+***********************************************************************/
+
+#ifndef VCZH_REGEX_REGEXLEXERWALKER
+#define VCZH_REGEX_REGEXLEXERWALKER
+
+
+namespace vl
+{
+	namespace regex
+	{
+		template<typename T>
+		class RegexLexerWalker_;
+	}
+
+	namespace regex_internal
+	{
+		struct DelimiterSearch
+		{
+			vint									tokenId;
+			U32String								delimiter;
+			Ptr<const collections::Array<vint>>		prefixLengths;
+			vint									matchedPrefixLength = 0;
+
+			/// <summary>Format the postfix from the exact accepted opener. An empty postfix completes at the opener.</summary>
+			/// <remarks>Pass an extended final state. Copies share the prefix table and advance independently.</remarks>
+			template<typename TInput>
+			DelimiterSearch(const regex::RegexLexerWalker_<TInput>& walker, vint finalState, const TInput* opener, vint length);
+			bool									Read(char32_t scalar);
+		};
+	}
+
+	namespace regex
+	{
+		template<typename T>
+		class RegexLexerColorizer_;
+
+/***********************************************************************
+RegexLexerWalker
+***********************************************************************/
+
+		/// <summary>A lexer walker. Walk the DFA to recognize an opener, then step its formatted postfix search for an extended token.</summary>
+		/// <typeparam name="T">The input code-unit type for <see cref="WalkDFA"/>, <see cref="WalkExtended"/> and <see cref="IsClosedToken"/>.</typeparam>
+		/// <example><![CDATA[
+		/// int main()
+		/// {
+		///     List<WString> tokenDefs;
+		///     tokenDefs.Add(L"/d+./d+");
+		///     tokenDefs.Add(L"/d+");
+		///     tokenDefs.Add(L"/w+");
+		///     tokenDefs.Add(L"/s+");
+		///
+		///     RegexLexer lexer(tokenDefs);
+		///     auto walker = lexer.Walk<char8_t>();
+		///
+		///     U8String input = u8"This \U0002605A book costs 2.5. That book costs 2.";
+		///     const char8_t* reading = input.Buffer();
+		///
+		///     const char8_t* tokenBegin = reading;
+		///     const char8_t* tokenEnd = nullptr;
+		///     vint tokenId = -1;
+		///
+		///     vint state = walker.GetStartState();
+		///     while (*reading)
+		///     {
+		///         vint token = -1;
+		///         bool finalState = false;
+		///         bool previousTokenStop = false;
+		///         walker.WalkDFA(*reading++, state, token, finalState, previousTokenStop);
+		///
+		///         if (previousTokenStop || !*reading)
+		///         {
+		///             if (tokenEnd)
+		///             {
+		///                 if (tokenBegin == tokenEnd)
+		///                 {
+		///                     Console::WriteLine(L"Recognized token: " + itow(tokenId) + L": <" + u8tow(U8String::FromChar(*tokenBegin)) + L">");
+		///                     tokenBegin = reading;
+		///                     tokenEnd = nullptr;
+		///                     tokenId = -1;
+		///                     state = walker.GetStartState();
+		///                 }
+		///                 else
+		///                 {
+		///                     Console::WriteLine(L"Recognized token: " + itow(tokenId) + L": <" + u8tow(U8String::CopyFrom(tokenBegin, tokenEnd - tokenBegin)) + L">");
+		///                     tokenBegin = reading = tokenEnd;
+		///                     tokenEnd = nullptr;
+		///                     tokenId = -1;
+		///                     state = walker.GetStartState();
+		///                 }
+		///             }
+		///             else
+		///             {
+		///                 Console::WriteLine(L"Unrecognized character: <" + u8tow(U8String::CopyFrom(tokenBegin, reading - tokenBegin)) + L">");
+		///                 tokenBegin = reading;
+		///                 state = walker.GetStartState();
+		///             }
+		///         }
+		///         else if (finalState)
+		///         {
+		///             tokenEnd = reading;
+		///             tokenId = token;
+		///         }
+		///     }
+		/// }
+		/// ]]></example>
+		template<typename T>
+		class RegexLexerWalker_ : public Object
+		{
+			template<typename U> friend class RegexLexer_;
+			template<typename U> friend class RegexLexerColorizer_;
+			template<typename U> friend class RegexTokenEnumerator;
+			friend struct regex_internal::DelimiterSearch;
+		public:
+			using ExtendedState = regex_internal::DelimiterSearch;
+
+		protected:
+			RegexLexerDefinitionRef					definition;
+			mutable T								readingBuffer[6] = {};
+			mutable vint							readingLength = 0;
+
+			/// <summary>Return the number of buffered input units when a scalar is complete, or zero while it is incomplete.</summary>
+			vint									ReadInput(T input, char32_t& scalar)const;
+			static vint								ReadInput(T input, char32_t& scalar, T(&readingBuffer)[6], vint& readingLength);
+			void									WalkScalarDFA(char32_t input, vint& state, vint& token, bool& finalState, bool& previousTokenStop)const;
+
+			RegexLexerWalker_(const RegexLexerDefinitionRef& _definition);
+		public:
+			RegexLexerWalker_(const RegexLexerWalker_<T>& walker);
+			~RegexLexerWalker_() = default;
+
+			/// <summary>Get the start DFA state number, which represents the correct state before parsing any input.</summary>
+			/// <returns>The DFA state number.</returns>
+			/// <remarks>When calling <see cref="WalkDFA"/> for the first encoded code unit, the return value should be passed to the second parameter.</remarks>
+			vint										GetStartState()const;
+			/// <summary>Test if this state can only lead to the end of one kind of token.</summary>
+			/// <returns>Returns the token index if this state can only lead to the end of one kind of token. Returns -1 if not.</returns>
+			/// <param name="state">The DFA state number.</param>
+			vint										GetRelatedToken(vint state)const;
+			/// <summary>Test whether the lexer definition contains any token with a trailing replacer.</summary>
+			/// <returns>True if at least one token has a trailing replacer.</returns>
+			bool										HasExtendedTokens()const;
+			/// <summary>Get the token selected at an accepting DFA state.</summary>
+			/// <param name="state">The DFA state number.</param>
+			/// <returns>The selected token ID, or -1 for a nonaccepting or invalid state. A nonaccepting prefix can still have a related token.</returns>
+			vint										GetFinalToken(vint state)const;
+			/// <summary>Step forward by one encoded code unit.</summary>
+			/// <param name="input">One encoded code unit of <typeparamref name="T"/>.</param>
+			/// <param name="state">The current state. Returns the new current state when this function returns.</param>
+			/// <param name="token">Returns the token index at the end of the token.</param>
+			/// <param name="finalState">Returns true if it reach the end of the token.</param>
+			/// <param name="previousTokenStop">Returns true if the previous Unicode scalar is the end of the token.</param>
+			/// <remarks>
+			/// <p>
+			/// The "finalState" argument is important.
+			/// When "previousTokenStop" becomes true,
+			/// it tells you that this character can no longer form a token with previous consumed characters.
+			/// But it does not mean that the recognized token ends at the previous token.
+			/// The recognized token could end eariler,
+			/// which is indiated at the last time when "finalState" becomes true.
+			/// </p>
+			/// <p>
+			/// See the example for <see cref="RegexLexerWalker"/> about how to use this function.
+			/// Code units are buffered until they form one Unicode scalar, and the DFA advances only when the scalar is complete.
+			/// Before that, <paramref name="state"/> is unchanged, <paramref name="token"/> is -1, and both boolean outputs are false.
+			/// One walker instance processes one sequential encoded input stream; do not interleave code units from different streams.
+			/// The input must contain valid, complete UTF sequences.
+			/// </p>
+			/// </remarks>
+			void										WalkDFA(T input, vint& state, vint& token, bool& finalState, bool& previousTokenStop)const;
+			/// <summary>Step forward by one encoded code unit.</summary>
+			/// <returns>Returns the new current state. It is used to walk the next character.</returns>
+			/// <param name="input">One encoded code unit of <typeparamref name="T"/>.</param>
+			/// <param name="state">The current state.</param>
+			vint										WalkDFA(T input, vint state)const;
+			/// <summary>Test whether an accepting state selects an extended token.</summary>
+			bool										IsExtendedFinalState(vint state)const;
+			/// <summary>Read one encoded unit after the opener. Returns true on the unit that completes the first postfix.</summary>
+			/// <remarks>Pass the opener's extended final state and its search. Stop on success. An incomplete scalar leaves the search position unchanged.</remarks>
+			bool										WalkExtended(T input, vint state, ExtendedState& searchingState)const;
+
+			/// <summary>Test if the input text is a closed token.</summary>
+			/// <returns>Returns true if the input text is a closed token.</returns>
+			/// <param name="processExtendedToken">When true, a winning extended opener closes on the first complete postfix.</param>
+			/// <param name="input">The input text.</param>
+			/// <param name="length">Size of the input text in encoded code units of <typeparamref name="T"/>.</param>
+			/// <remarks>
+			/// <p>
+			/// A closed token means that,
+			/// there is a prefix that is a recognized token.
+			/// At the same time, the input string itself could not be a token, or a prefix of any token.
+			/// the recognized token has ended before reaching the end of the string.
+			/// </p>
+			/// <p>
+			/// An unrecognized token is also considered as closed.
+			/// </p>
+			/// <p>
+			/// For example, assume we have a token defined by "/d+./d+":
+			/// <ul>
+			///     <li>"2" is not a closed token, because it has not ended.</li>
+			///     <li>
+			///         "2.5." is a closed token, because it has ended at "2.5",
+			///         and "2.5." could never be a prefix of any token,
+			///         unless we have another token defined by "/d+./d+./d+".
+			///     </li>
+			/// </ul>
+			/// </p>
+			/// </remarks>
+			/// <example><![CDATA[
+			/// int main()
+			/// {
+			///     List<WString> tokenDefs;
+			///     tokenDefs.Add(L"/d+./d+");
+			///     tokenDefs.Add(L"/d+");
+			///
+			///     RegexLexer lexer(tokenDefs);
+			///     RegexLexerWalker walker = lexer.Walk();
+			///
+			///     WString tests[] = { L".", L"2", L"2.", L"2.5", L"2.5." };
+			///     for (auto test : From(tests))
+			///     {
+			///         if (walker.IsClosedToken(test.Buffer(), test.Length()))
+			///         {
+			///             Console::WriteLine(test + L" is a closed token.");
+			///         }
+			///         else
+			///         {
+			///             Console::WriteLine(test + L" is not a closed token.");
+			///         }
+			///     }
+			/// }
+			/// ]]></example>
+			bool										IsClosedToken(const T* input, vint length, bool processExtendedToken = false)const;
+			/// <summary>Test if the input is a closed token.</summary>
+			/// <returns>Returns true if the input text is a closed token.</returns>
+			/// <param name="processExtendedToken">When true, a winning extended opener closes on the first complete postfix.</param>
+			/// <param name="input">The input string. For a zero-terminated pointer, pass <c>ObjectString&lt;T&gt;::Unmanaged(pointer)</c>.</param>
+			/// <remarks>
+			/// <p>
+			/// A closed token means that,
+			/// there is a prefix that is a recognized token.
+			/// At the same time, the input string itself could not be a token, or a prefix of any token.
+			/// the recognized token has ended before reaching the end of the string.
+			/// </p>
+			/// <p>
+			/// An unrecognized token is also considered as closed.
+			/// </p>
+			/// <p>
+			/// For example, assume we have a token defined by "/d+./d+":
+			/// <ul>
+			///     <li>"2" is not a closed token, because it has not ended.</li>
+			///     <li>
+			///         "2.5." is a closed token, because it has ended at "2.5",
+			///         and "2.5." could never be a prefix of any token,
+			///         unless we have another token defined by "/d+./d+./d+".
+			///     </li>
+			/// </ul>
+			/// </p>
+			/// </remarks>
+			/// <example><![CDATA[
+			/// int main()
+			/// {
+			///     List<WString> tokenDefs;
+			///     tokenDefs.Add(L"/d+./d+");
+			///     tokenDefs.Add(L"/d+");
+			///
+			///     RegexLexer lexer(tokenDefs);
+			///     RegexLexerWalker walker = lexer.Walk();
+			///
+			///     WString tests[] = { L".", L"2", L"2.", L"2.5", L"2.5." };
+			///     for (auto test : From(tests))
+			///     {
+			///         if (walker.IsClosedToken(test))
+			///         {
+			///             Console::WriteLine(test + L" is a closed token.");
+			///         }
+			///         else
+			///         {
+			///             Console::WriteLine(test + L" is not a closed token.");
+			///         }
+			///     }
+			/// }
+			/// ]]></example>
+			bool										IsClosedToken(const ObjectString<T>& input, bool processExtendedToken = false)const;
+		};
+
+		using RegexLexerWalker = RegexLexerWalker_<wchar_t>;
+	}
+
+/***********************************************************************
+Template Instantiation
+***********************************************************************/
+
+	namespace regex_internal
+	{
+		extern template DelimiterSearch::DelimiterSearch(const regex::RegexLexerWalker_<wchar_t>&, vint, const wchar_t*, vint);
+		extern template DelimiterSearch::DelimiterSearch(const regex::RegexLexerWalker_<char8_t>&, vint, const char8_t*, vint);
+		extern template DelimiterSearch::DelimiterSearch(const regex::RegexLexerWalker_<char16_t>&, vint, const char16_t*, vint);
+		extern template DelimiterSearch::DelimiterSearch(const regex::RegexLexerWalker_<char32_t>&, vint, const char32_t*, vint);
+	}
+
+	namespace regex
+	{
+		extern template class RegexLexerWalker_<wchar_t>;
+		extern template class RegexLexerWalker_<char8_t>;
+		extern template class RegexLexerWalker_<char16_t>;
+		extern template class RegexLexerWalker_<char32_t>;
 	}
 }
 
@@ -2055,26 +2196,52 @@ RegexLexerColorizer
 		template<typename T>
 		class RegexLexerColorizer_ : public Object
 		{
-			friend class RegexLexerBase_;
+			template<typename U> friend class RegexLexer_;
+			using Walker = RegexLexerWalker_<T>;
 		public:
+			struct TextBlock : Object
+			{
+				Ptr<const TextBlock>					older;
+				Ptr<const TextBlock>					newer;
+				ObjectString<T>							text;
+				vint									height = 0;
+
+				T*										CopyBefore(T* end)const;
+			};
+
+			struct TokenFragment : Object
+			{
+				Ptr<const TokenFragment>				previous;
+				Ptr<const TextBlock>					block;
+				vint									totalLength;
+			};
+
 			struct InternalState
 			{
 				vint									currentState = -1;
 				vint									interTokenId = -1;
 				void*									interTokenState = nullptr;
-				T									readingBuffer[6] = {};
+				T										readingBuffer[6] = {};
 				vint									readingLength = 0;
+				Ptr<const TokenFragment>				tokenText;
+				vint									lastFinalState = -1;
+				vint									lastFinalLength = 0;
+				Nullable<typename Walker::ExtendedState>	delimiterSearch;
+				vint									firstScalarLength = 0;
 			};
 
 		protected:
-			RegexLexerWalker_<T>						walker;
+			Walker										walker;
 			RegexProc_<T>								proc;
 			InternalState								internalState;
 
-			void										CallExtendProcAndColorizeProc(const T* input, vint length, RegexProcessingToken& token, bool colorize);
+			void										CallExtendProc(const T* reading, vint available, RegexProcessingToken& token);
 			vint										WalkOneToken(const T* input, vint length, vint start, bool colorize);
+			void										ColorizeExtendedTokens(const T* input, vint length, bool colorize);
+			void										SaveFragment(const T* input, vint length);
+			ObjectString<T>								JoinFragments(const T* input, vint length)const;
 
-			RegexLexerColorizer_(const RegexLexerWalker_<T>& _walker, RegexProc_<T> _proc);
+			RegexLexerColorizer_(const Walker& _walker, RegexProc_<T> _proc);
 		public:
 			RegexLexerColorizer_(const RegexLexerColorizer_<T>& colorizer) = default;
 			~RegexLexerColorizer_() = default;
@@ -2111,10 +2278,13 @@ RegexLexerColorizer
 			/// <param name="length">Size of the text in encoded code units of <typeparamref name="T"/>.</param>
 			/// <remarks>
 			/// <p>See <see cref="RegexProcessingToken::interTokenState"/> and <see cref="RegexProc::extendProc"/> for more information about the return value.</p>
+			/// <p>Extended tokens receive provisional colors until their delimiter arrives. The extend callback then sees the complete token. Color spans always refer to this call's buffer.</p>
 			/// <p>Callbacks in <see cref="RegexProc"/> will be called, which is from the second argument of the constructor of <see cref="RegexLexer"/>.</p>
 			/// </remarks>
 			void*										Colorize(const T* input, vint length);
 		};
+
+		using RegexLexerColorizer = RegexLexerColorizer_<wchar_t>;
 
 /***********************************************************************
 Template Instantiation
@@ -2124,9 +2294,344 @@ Template Instantiation
 		extern template class RegexLexerColorizer_<char8_t>;
 		extern template class RegexLexerColorizer_<char16_t>;
 		extern template class RegexLexerColorizer_<char32_t>;
-
-		using RegexLexerColorizer = RegexLexerColorizer_<wchar_t>;
 	}
+}
+
+#endif
+
+
+/***********************************************************************
+.\REPLACER\REGEXREPLACEREXPRESSION.H
+***********************************************************************/
+/***********************************************************************
+Author: Zihan Chen (vczh)
+Licensed under https://github.com/vczh-libraries/License
+***********************************************************************/
+
+#ifndef VCZH_REGEX_REGEXREPLACEREXPRESSION
+#define VCZH_REGEX_REGEXREPLACEREXPRESSION
+
+
+namespace vl::regex::regex_replacer
+{
+	template<typename T>
+	class IReplacerExpressionVisitor;
+
+/***********************************************************************
+Regex Replacer AST
+***********************************************************************/
+
+	template<typename T>
+	class Expression : public Object
+	{
+	public:
+		virtual void			Apply(IReplacerExpressionVisitor<T>& visitor) = 0;
+	};
+
+	template<typename T>
+	class SequenceExpression : public Expression<T>
+	{
+	public:
+		Ptr<Expression<T>>		left;
+		Ptr<Expression<T>>		right;
+
+		void Apply(IReplacerExpressionVisitor<T>& visitor) override { visitor.Visit(this); }
+	};
+
+	template<typename T>
+	class LiteralExpression : public Expression<T>
+	{
+	public:
+		ObjectString<T>			value;		// decoded string literal
+
+		void Apply(IReplacerExpressionVisitor<T>& visitor) override { visitor.Visit(this); }
+	};
+
+	template<typename T>
+	class MatchExpression : public Expression<T>
+	{
+	public:
+		ObjectString<T>			name;		// capture name, empty for anonymous
+		vint					index = 0;	// the index of the captured text in the list
+
+		void Apply(IReplacerExpressionVisitor<T>& visitor) override { visitor.Visit(this); }
+	};
+
+	template<typename T>
+	class ListExpansionExpression : public Expression<T>
+	{
+		using NameList = collections::List<ObjectString<T>>;
+	public:
+		Ptr<Expression<T>>		body;
+		Ptr<Expression<T>>		separator;
+
+		NameList				_anchorNames;	// used list anchor names in the body, empty for anonymous, not including list anchors that only exist in nested list expansion expressions
+
+		void Apply(IReplacerExpressionVisitor<T>& visitor) override { visitor.Visit(this); }
+	};
+
+	template<typename T>
+	class ListAnchorExpression : public Expression<T>
+	{
+	public:
+		ObjectString<T>			name;		// capture name, empty for anonymous
+
+		void Apply(IReplacerExpressionVisitor<T>& visitor) override { visitor.Visit(this); }
+	};
+
+/***********************************************************************
+Visitor
+***********************************************************************/
+
+	template<typename T>
+	class IReplacerExpressionVisitor : public Interface
+	{
+	public:
+		virtual void			Visit(SequenceExpression<T>* expression) = 0;
+		virtual void			Visit(LiteralExpression<T>* expression) = 0;
+		virtual void			Visit(MatchExpression<T>* expression) = 0;
+		virtual void			Visit(ListExpansionExpression<T>* expression) = 0;
+		virtual void			Visit(ListAnchorExpression<T>* expression) = 0;
+	};
+
+	template<typename T, typename TArgument>
+	class ReplacerExpressionAlgorithm : public Object
+	{
+		class Visitor : public IReplacerExpressionVisitor<T>
+		{
+		public:
+			ReplacerExpressionAlgorithm&	algorithm;
+			TArgument						argument;
+
+			Visitor(ReplacerExpressionAlgorithm& _algorithm, TArgument _argument)
+				: algorithm(_algorithm), argument(_argument)
+			{
+			}
+
+			void Visit(SequenceExpression<T>* expression) override { algorithm.Apply(expression, argument); }
+			void Visit(LiteralExpression<T>* expression) override { algorithm.Apply(expression, argument); }
+			void Visit(MatchExpression<T>* expression) override { algorithm.Apply(expression, argument); }
+			void Visit(ListExpansionExpression<T>* expression) override { algorithm.Apply(expression, argument); }
+			void Visit(ListAnchorExpression<T>* expression) override { algorithm.Apply(expression, argument); }
+		};
+
+	protected:
+		virtual void Apply(SequenceExpression<T>* expression, TArgument argument)
+		{
+			Invoke(expression->left, argument);
+			Invoke(expression->right, argument);
+		}
+
+		virtual void			Apply(LiteralExpression<T>* expression, TArgument argument) = 0;
+		virtual void			Apply(MatchExpression<T>* expression, TArgument argument) = 0;
+		virtual void			Apply(ListExpansionExpression<T>* expression, TArgument argument) = 0;
+		virtual void			Apply(ListAnchorExpression<T>* expression, TArgument argument) = 0;
+
+	public:
+		void Invoke(const Ptr<Expression<T>>& expression, TArgument argument)
+		{
+			Visitor visitor(*this, argument);
+			expression->Apply(visitor);
+		}
+	};
+
+/***********************************************************************
+Helper Functions
+***********************************************************************/
+
+	/// <summary>
+	/// <p>
+	///   Regular Replacer. Here is a brief description of the regular replacer grammar.
+	/// </p>
+	/// <p>
+	///     <ul>
+	///         <li>
+	///             <b>Escaping</b> follows the escaping of <see cref="Regex"/>. Both \ and / escape the next character.
+	///             Only escapes for literal characters are allowed. For example, /n produces LF and /d is an error.
+	///             Outside capture references, an unescaped $ is valid only between an expansion body and its separator.
+	///             Escape parentheses, angle brackets, braces, ? and $ to use them as literal text.
+	///         </li>
+	///         <li>
+	///             <b>Capturing</b>:
+	///             <ul>
+	///                 <li><b>(&lt;$i&gt;)</b>: Copy the i-th captured fragment, counting from 0</li>
+	///                 <li><b>(&lt;$name;i&gt;)</b>: Copy the i-th captured fragment in the named group called "name", counting from 0</li>
+	///                 <li><b>(&lt;$name&gt;)</b>: Copy the 1st captured fragment in the named group called "name", aka <b>(&lt;$name;0&gt;)</b></li>
+	///             </ul>
+	///         </li>
+	///         <li>
+	///             <b>List Expansion</b>:
+	///             <ul>
+	///                 <li><b>{expression}</b>: Expand the expression to a list according to list anchors in it, no separator</li>
+	///                 <li><b>{expression$separator}</b>: Expand the expression to a list according to list anchors in it, with the specified separator</li>
+	///                 <li><b>(&lt;$*&gt;)</b>: List anchor for anonymous capturing</li>
+	///                 <li><b>(&lt;$name;*&gt;)</b>: List anchor for capturing in the named group called "name"</li>
+	///             </ul>
+	///         </li>
+	///     </ul>
+	/// </p>
+	/// <p>
+	///     <see cref="LiteralExpression&lt;T&gt;"/> stores the longest possible string literal to improve performance.
+	/// </p>
+	/// <p>
+	///     After parsing the expression, a semantic check is performed automatically, focusing only on list expansion expressions.
+	///     This is done by calling <see cref="CheckReplacerExpression&lt;T&gt;"/>.
+	///     A semantic error raises <see cref="RegexReplacerException&lt;T&gt;"/> with empty code and position -1.
+	///     All AST fields whose names begin with an underscore contain semantic information after a successful check.
+	///     If the check fails, their contents are unspecified.
+	/// </p>
+	/// <p>
+	///     A regular replacer Expression&lt;T&gt; guides how to turn a RegexMatch_&lt;T&gt; into a string.
+	///     Call <see cref="FormatRegexMatch&lt;T, TPattern&gt;"/> with the match and the regex that produced it. Formatting a checked expression always succeeds.
+	///     Here is the rule.
+	///     <ul>
+	///         <li><b>literal</b>: Copy the literal string to the output.</li>
+	///         <li><b>Anonymous capturing</b>: Copy the captured anonymous fragment with the specified index. If the index is out of bounds, the result is empty.</li>
+	///         <li><b>Named capturing</b>: Copy the captured fragment in the named group with the specified index, if such name does not exist, or if such index is out of bounds, the result is empty.</li>
+	///         <li><b>List Expansion</b>: Repeat the pattern several times, according to the number of captured fragments in list anchors. Separator may apply.</li>
+	///     </ul>
+	/// </p>
+	/// <p>
+	///     Here is the rule for list expansion.
+	///     Each expansion body must contain at least one list anchor of its own.
+	///     No list anchor is allowed in the separator, but it is allowed to use list expansion expressions in the separator.
+	///     No list anchor is allowed outside of a list expansion expression.
+	///     Multiple list anchors with the same name in one body read the same capture in each iteration.
+	/// </p>
+	/// <p>
+	///     If an anchor name does not exist in the match, it is treated as an empty list.
+	/// </p>
+	/// <p>
+	///     When there is only one anchor name in the body, the list is repeated according to the number of captured fragments in that anchor.
+	///     An input "a+b+c" with regex "(?/w+)(/+(?/w+))*" captures an anonymous list a,b,c. The replacer "/[{(&lt;$*&gt;)$,}/]" produces "[a,b,c]".
+	///     An input "a+b+c" with regex "(&lt;name&gt;/w+)(/+(&lt;name&gt;/w+))*" captures a,b,c in the named group "name". The replacer "/[{(&lt;$name;*&gt;)$,}/]" produces "[a,b,c]".
+	/// </p>
+	/// <p>
+	///     When there are multiple anchor names in the body, the shortest capture list determines the number of iterations.
+	///     An input "a+b+c:d+e" with regex "(?/w+)(/+(?/w+))*:(&lt;name&gt;/w+)(/+(&lt;name&gt;/w+))*" captures an anonymous list a,b,c and d,e in the named group "name". The replacer "/[{(&lt;$*&gt;)-(&lt;$name;*&gt;)$,}/]" produces "[a-d,b-e]".
+	/// </p>
+	/// <p>
+	///     If a list expansion expression is used inside another list expansion expression, anchor names in the inner one do not affect the outer one.
+	///     Each evaluation of the inner expression starts at its first capture and produces the same string.
+	/// </p>
+	/// </summary>
+	/// <typeparam name="T">The character type.</typeparam>
+	/// <param name="code">The code to parse</param>
+	/// <returns>The parsed AST, <see cref="RegexReplacerException&lt;T&gt;"/> is raised for the first parse or semantic error.</returns>
+	template<typename T>
+	Ptr<Expression<T>>				ParseReplacerExpression(const ObjectString<T>& code);
+
+	template<typename T>
+	void							CheckReplacerExpression(Ptr<Expression<T>> expression);
+
+	template<typename T>
+	class RegexReplacerException : public Exception
+	{
+	public:
+		ObjectString<T>				code;
+		vint						position;
+
+	public:
+		RegexReplacerException(const WString& _message, const ObjectString<T>& _code, vint _position)
+			: Exception(_message)
+			, code(_code)
+			, position(_position)
+		{
+		}
+
+		const ObjectString<T>& GetCode() const { return code; }
+		vint GetPosition() const { return position; }
+	};
+
+/***********************************************************************
+Template Instantiation
+***********************************************************************/
+
+	extern template Ptr<Expression<wchar_t>>	ParseReplacerExpression<wchar_t>(const ObjectString<wchar_t>& code);
+	extern template void						CheckReplacerExpression<wchar_t>(Ptr<Expression<wchar_t>> expression);
+
+	extern template Ptr<Expression<char8_t>>	ParseReplacerExpression<char8_t>(const ObjectString<char8_t>& code);
+	extern template void						CheckReplacerExpression<char8_t>(Ptr<Expression<char8_t>> expression);
+
+	extern template Ptr<Expression<char16_t>>	ParseReplacerExpression<char16_t>(const ObjectString<char16_t>& code);
+	extern template void						CheckReplacerExpression<char16_t>(Ptr<Expression<char16_t>> expression);
+
+	extern template Ptr<Expression<char32_t>>	ParseReplacerExpression<char32_t>(const ObjectString<char32_t>& code);
+	extern template void						CheckReplacerExpression<char32_t>(Ptr<Expression<char32_t>> expression);
+}
+
+#endif
+
+
+/***********************************************************************
+.\REPLACER\REGEXREPLACER.H
+***********************************************************************/
+/***********************************************************************
+Author: Zihan Chen (vczh)
+Licensed under https://github.com/vczh-libraries/License
+***********************************************************************/
+
+#ifndef VCZH_REGEX_REGEXREPLACER
+#define VCZH_REGEX_REGEXREPLACER
+
+
+namespace vl::regex::regex_replacer
+{
+	/// <summary>
+	/// Format a match with a replacer.
+	/// </summary>
+	/// <typeparam name="T">The character type of the match and the replacer.</typeparam>
+	/// <typeparam name="TPattern">The character type of the regex pattern.</typeparam>
+	/// <param name="regex">The regex that produced the match.</param>
+	/// <param name="match">The match as an input.</param>
+	/// <param name="expression">The checked replacer expression. Formatting only reads the tree.</param>
+	/// <param name="buffer">The buffer to store the result. When it is nullptr, the function only calculates the necessary buffer length. When the buffer is not nullptr, no check will be performed and the function just assumes the buffer size is sufficient.</param>
+	/// <returns>The necessary buffer length including the terminal zero.</returns>
+	template<typename T, typename TPattern>
+	vint					FormatRegexMatch(const Regex_<TPattern>& regex, const RegexMatch_<T>& match, const Ptr<Expression<T>>& expression, T* buffer);
+
+	template<typename T, typename TPattern>
+	ObjectString<T>			FormatRegexMatch(const Regex_<TPattern>& regex, const RegexMatch_<T>& match, const Ptr<Expression<T>>& expression);
+
+/***********************************************************************
+Template Instantiation
+***********************************************************************/
+
+	extern template vint					FormatRegexMatch<wchar_t, wchar_t>(const Regex_<wchar_t>& regex, const RegexMatch_<wchar_t>& match, const Ptr<Expression<wchar_t>>& expression, wchar_t* buffer);
+	extern template vint					FormatRegexMatch<wchar_t, char8_t>(const Regex_<char8_t>& regex, const RegexMatch_<wchar_t>& match, const Ptr<Expression<wchar_t>>& expression, wchar_t* buffer);
+	extern template vint					FormatRegexMatch<wchar_t, char16_t>(const Regex_<char16_t>& regex, const RegexMatch_<wchar_t>& match, const Ptr<Expression<wchar_t>>& expression, wchar_t* buffer);
+	extern template vint					FormatRegexMatch<wchar_t, char32_t>(const Regex_<char32_t>& regex, const RegexMatch_<wchar_t>& match, const Ptr<Expression<wchar_t>>& expression, wchar_t* buffer);
+	extern template ObjectString<wchar_t>	FormatRegexMatch<wchar_t, wchar_t>(const Regex_<wchar_t>& regex, const RegexMatch_<wchar_t>& match, const Ptr<Expression<wchar_t>>& expression);
+	extern template ObjectString<wchar_t>	FormatRegexMatch<wchar_t, char8_t>(const Regex_<char8_t>& regex, const RegexMatch_<wchar_t>& match, const Ptr<Expression<wchar_t>>& expression);
+	extern template ObjectString<wchar_t>	FormatRegexMatch<wchar_t, char16_t>(const Regex_<char16_t>& regex, const RegexMatch_<wchar_t>& match, const Ptr<Expression<wchar_t>>& expression);
+	extern template ObjectString<wchar_t>	FormatRegexMatch<wchar_t, char32_t>(const Regex_<char32_t>& regex, const RegexMatch_<wchar_t>& match, const Ptr<Expression<wchar_t>>& expression);
+
+	extern template vint					FormatRegexMatch<char8_t, wchar_t>(const Regex_<wchar_t>& regex, const RegexMatch_<char8_t>& match, const Ptr<Expression<char8_t>>& expression, char8_t* buffer);
+	extern template vint					FormatRegexMatch<char8_t, char8_t>(const Regex_<char8_t>& regex, const RegexMatch_<char8_t>& match, const Ptr<Expression<char8_t>>& expression, char8_t* buffer);
+	extern template vint					FormatRegexMatch<char8_t, char16_t>(const Regex_<char16_t>& regex, const RegexMatch_<char8_t>& match, const Ptr<Expression<char8_t>>& expression, char8_t* buffer);
+	extern template vint					FormatRegexMatch<char8_t, char32_t>(const Regex_<char32_t>& regex, const RegexMatch_<char8_t>& match, const Ptr<Expression<char8_t>>& expression, char8_t* buffer);
+	extern template ObjectString<char8_t>	FormatRegexMatch<char8_t, wchar_t>(const Regex_<wchar_t>& regex, const RegexMatch_<char8_t>& match, const Ptr<Expression<char8_t>>& expression);
+	extern template ObjectString<char8_t>	FormatRegexMatch<char8_t, char8_t>(const Regex_<char8_t>& regex, const RegexMatch_<char8_t>& match, const Ptr<Expression<char8_t>>& expression);
+	extern template ObjectString<char8_t>	FormatRegexMatch<char8_t, char16_t>(const Regex_<char16_t>& regex, const RegexMatch_<char8_t>& match, const Ptr<Expression<char8_t>>& expression);
+	extern template ObjectString<char8_t>	FormatRegexMatch<char8_t, char32_t>(const Regex_<char32_t>& regex, const RegexMatch_<char8_t>& match, const Ptr<Expression<char8_t>>& expression);
+
+	extern template vint					FormatRegexMatch<char16_t, wchar_t>(const Regex_<wchar_t>& regex, const RegexMatch_<char16_t>& match, const Ptr<Expression<char16_t>>& expression, char16_t* buffer);
+	extern template vint					FormatRegexMatch<char16_t, char8_t>(const Regex_<char8_t>& regex, const RegexMatch_<char16_t>& match, const Ptr<Expression<char16_t>>& expression, char16_t* buffer);
+	extern template vint					FormatRegexMatch<char16_t, char16_t>(const Regex_<char16_t>& regex, const RegexMatch_<char16_t>& match, const Ptr<Expression<char16_t>>& expression, char16_t* buffer);
+	extern template vint					FormatRegexMatch<char16_t, char32_t>(const Regex_<char32_t>& regex, const RegexMatch_<char16_t>& match, const Ptr<Expression<char16_t>>& expression, char16_t* buffer);
+	extern template ObjectString<char16_t>	FormatRegexMatch<char16_t, wchar_t>(const Regex_<wchar_t>& regex, const RegexMatch_<char16_t>& match, const Ptr<Expression<char16_t>>& expression);
+	extern template ObjectString<char16_t>	FormatRegexMatch<char16_t, char8_t>(const Regex_<char8_t>& regex, const RegexMatch_<char16_t>& match, const Ptr<Expression<char16_t>>& expression);
+	extern template ObjectString<char16_t>	FormatRegexMatch<char16_t, char16_t>(const Regex_<char16_t>& regex, const RegexMatch_<char16_t>& match, const Ptr<Expression<char16_t>>& expression);
+	extern template ObjectString<char16_t>	FormatRegexMatch<char16_t, char32_t>(const Regex_<char32_t>& regex, const RegexMatch_<char16_t>& match, const Ptr<Expression<char16_t>>& expression);
+
+	extern template vint					FormatRegexMatch<char32_t, wchar_t>(const Regex_<wchar_t>& regex, const RegexMatch_<char32_t>& match, const Ptr<Expression<char32_t>>& expression, char32_t* buffer);
+	extern template vint					FormatRegexMatch<char32_t, char8_t>(const Regex_<char8_t>& regex, const RegexMatch_<char32_t>& match, const Ptr<Expression<char32_t>>& expression, char32_t* buffer);
+	extern template vint					FormatRegexMatch<char32_t, char16_t>(const Regex_<char16_t>& regex, const RegexMatch_<char32_t>& match, const Ptr<Expression<char32_t>>& expression, char32_t* buffer);
+	extern template vint					FormatRegexMatch<char32_t, char32_t>(const Regex_<char32_t>& regex, const RegexMatch_<char32_t>& match, const Ptr<Expression<char32_t>>& expression, char32_t* buffer);
+	extern template ObjectString<char32_t>	FormatRegexMatch<char32_t, wchar_t>(const Regex_<wchar_t>& regex, const RegexMatch_<char32_t>& match, const Ptr<Expression<char32_t>>& expression);
+	extern template ObjectString<char32_t>	FormatRegexMatch<char32_t, char8_t>(const Regex_<char8_t>& regex, const RegexMatch_<char32_t>& match, const Ptr<Expression<char32_t>>& expression);
+	extern template ObjectString<char32_t>	FormatRegexMatch<char32_t, char16_t>(const Regex_<char16_t>& regex, const RegexMatch_<char32_t>& match, const Ptr<Expression<char32_t>>& expression);
+	extern template ObjectString<char32_t>	FormatRegexMatch<char32_t, char32_t>(const Regex_<char32_t>& regex, const RegexMatch_<char32_t>& match, const Ptr<Expression<char32_t>>& expression);
 }
 
 #endif
@@ -2155,54 +2660,62 @@ namespace vl
 	{
 
 /***********************************************************************
+RegexLexer Data Structures
+***********************************************************************/
+
+		/// <summary>A DFA opener and an optional replacer that formats its literal closing delimiter.</summary>
+		template<typename T>
+		struct RegexTokenDefinition_
+		{
+			/// <summary>The token opener. A definition with a trailing replacer may use captures.</summary>
+			ObjectString<T>								tokenRegex;
+			/// <summary>Empty for a pure token. Otherwise the formatted opener captures give the literal closing delimiter.</summary>
+			ObjectString<T>								trailingReplacer;
+		};
+
+/***********************************************************************
 RegexLexer
 ***********************************************************************/
 
-		class RegexLexerBase_ abstract : public Object
+		template<typename T>
+		struct RegexLexerDefinition
 		{
-		protected:
+			struct ExtendedToken
+			{
+				RegexTokenDefinition_<T>				definition;
+				Ptr<Regex_<T>>							regex;
+				Ptr<regex_replacer::Expression<T>>		replacer;
+			};
+
 			regex_internal::PureInterpretor*			pure = nullptr;
 			collections::Array<vint>					stateTokens;
+			collections::List<Nullable<ExtendedToken>>	extensions;
+			collections::Array<bool>					canReachExtension;
 
-		public:
-			~RegexLexerBase_();
-
-			/// <summary>Tokenize an input text.</summary>
-			/// <typeparam name="T">The encoded code-unit type of the text to parse.</typeparam>
-			/// <returns>All tokens, including recognized tokens or unrecognized tokens. For unrecognized tokens, [F:vl.regex.RegexToken.token] will be -1.</returns>
-			/// <param name="code">The text to tokenize.</param>
-			/// <param name="proc">Configuration of all callbacks.</param>
-			/// <param name="codeIndex">Extra information that will be copied to [F:vl.regex.RegexToken.codeIndex].</param>
-			/// <remarks>Callbacks in <see cref="RegexProc"/> will be called when iterating through tokens, which is from the second argument of the constructor of <see cref="RegexLexer"/>.</remarks>
-			template<typename T>
-			RegexTokens_<T>								Parse(const ObjectString<T>& code, RegexProc_<T> proc = {}, vint codeIndex = -1)const;
-			template<typename T>
-			RegexTokens_<T>								Parse(const T* code, RegexProc_<T> proc = {}, vint codeIndex = -1) const { return Parse<T>(ObjectString<T>(code), proc, codeIndex); }
-			/// <summary>Create a equivalence walker from this lexical analyzer. A walker enable you to walk throught characters one by one,</summary>
-			/// <typeparam name="TInput>The character type of the text to parse.</typeparam>
-			/// <returns>The walker.</returns>
-			template<typename T>
-			RegexLexerWalker_<T>						Walk()const;
-			RegexLexerWalker_<wchar_t>					Walk()const;
-			/// <summary>Create a equivalence colorizer from this lexical analyzer.</summary>
-			/// <typeparam name="TInput>The character type of the text to parse.</typeparam>
-			/// <returns>The colorizer.</returns>
-			/// <param name="proc">Configuration of all callbacks.</param>
-			template<typename T>
-			RegexLexerColorizer_<T>						Colorize(RegexProc_<T> proc)const;
+			~RegexLexerDefinition();
+			bool										IsExtendedToken(vint id)const;
+			bool										IsExtendedFinalState(vint state)const;
+			ObjectString<T>								GetExtendedTokenPostfix(vint id, const ObjectString<T>& opener)const;
 		};
 
 		/// <summary>Lexical analyzer.</summary>
-		/// <typeparam name="T>The character type of the regular expression itself.</typeparam>
+		/// <typeparam name="T">The character type of the regular expression itself.</typeparam>
 		template<typename T>
-		class RegexLexer_ : public RegexLexerBase_
+		class RegexLexer_ : public Object
 		{
+			RegexLexerDefinition<T>						definition;
+
+			RegexLexerDefinitionRef						BorrowDefinition()const;
+			void										Initialize(const collections::IEnumerable<RegexTokenDefinition_<T>>& tokens);
+			void										CompileExtension(vint id, const RegexTokenDefinition_<T>& tokenDefinition, Ptr<regex_internal::Expression> opener);
 		public:
 			NOT_COPYABLE(RegexLexer_<T>);
 
 			/// <summary>Create a lexical analyzer by a set of regular expressions. [F:vl.regex.RegexToken.token] will be the index of the matched regular expression in the first argument.</summary>
 			/// <param name="tokens">All regular expression, each one represent a kind of tokens.</param>
 			RegexLexer_(const collections::IEnumerable<ObjectString<T>>& tokens);
+			/// <summary>Create a lexer in definition order. An extended opener may contain captures. Its token ends at the first formatted delimiter following the opener.</summary>
+			RegexLexer_(const collections::IEnumerable<RegexTokenDefinition_<T>>& tokens);
 			/// <summary>Create a lexical analyzer from definitions storing in a stream. The definition should be serialized by <see cref="Serialize"/>.</summary>
 			/// <param name="inputStream">The stream storing the definition.</param>
 			RegexLexer_(stream::IStream& inputStream);
@@ -2210,35 +2723,129 @@ RegexLexer
 
 			/// <summary>Serialize the definition of the lexical analyzer.</summary>
 			/// <param name="outputStream">The stream to store the definition.</param>
-			void				Serialize(stream::IStream & outputStream);
+			void										Serialize(stream::IStream& outputStream);
+
+			/// <summary>Tokenize an input text.</summary>
+			/// <typeparam name="TInput">The encoded code-unit type of the text to parse.</typeparam>
+			/// <returns>All tokens, including recognized tokens or unrecognized tokens. For unrecognized tokens, [F:vl.regex.RegexToken.token] will be -1.</returns>
+			/// <param name="code">The text to tokenize.</param>
+			/// <param name="proc">Configuration of all callbacks.</param>
+			/// <param name="codeIndex">Extra information that will be copied to [F:vl.regex.RegexToken.codeIndex].</param>
+			/// <remarks>Iteration invokes the supplied extend callback. An extended token includes its first closing delimiter. A missing delimiter makes the first scalar of the opener unrecognized. An empty formatted delimiter closes the token at the end of its opener.</remarks>
+			template<typename TInput>
+			RegexTokens_<TInput>							Parse(const ObjectString<TInput>& code, RegexProc_<TInput> proc = {}, vint codeIndex = -1)const;
+			template<typename TInput>
+			RegexTokens_<TInput>							Parse(const TInput* code, RegexProc_<TInput> proc = {}, vint codeIndex = -1)const;
+			/// <summary>Create a walker that recognizes openers and their extended-token postfixes.</summary>
+			/// <typeparam name="TInput">The character type of the text to parse.</typeparam>
+			/// <returns>The walker.</returns>
+			template<typename TInput>
+			RegexLexerWalker_<TInput>					Walk()const;
+			RegexLexerWalker_<wchar_t>					Walk()const;
+			/// <summary>Create an incremental colorizer from this lexical analyzer.</summary>
+			/// <typeparam name="TInput">The character type of the text to parse.</typeparam>
+			/// <returns>The colorizer.</returns>
+			/// <param name="proc">Configuration of all callbacks.</param>
+			template<typename TInput>
+			RegexLexerColorizer_<TInput>					Colorize(RegexProc_<TInput> proc)const;
 		};
+
+		using RegexTokenDefinition = RegexTokenDefinition_<wchar_t>;
+		using RegexLexer = RegexLexer_<wchar_t>;
 
 /***********************************************************************
 Template Instantiation
 ***********************************************************************/
 
-		extern template RegexTokens_<wchar_t>				RegexLexerBase_::Parse<wchar_t>			(const ObjectString<wchar_t>& code, RegexProc_<wchar_t> _proc, vint codeIndex)const;
-		extern template RegexLexerWalker_<wchar_t>			RegexLexerBase_::Walk<wchar_t>			()const;
-		extern template RegexLexerColorizer_<wchar_t>		RegexLexerBase_::Colorize<wchar_t>		(RegexProc_<wchar_t> _proc)const;
+		extern template struct RegexLexerDefinition<wchar_t>;
+		extern template struct RegexLexerDefinition<char8_t>;
+		extern template struct RegexLexerDefinition<char16_t>;
+		extern template struct RegexLexerDefinition<char32_t>;
 
-		extern template RegexTokens_<char8_t>				RegexLexerBase_::Parse<char8_t>			(const ObjectString<char8_t>& code, RegexProc_<char8_t> _proc, vint codeIndex)const;
-		extern template RegexLexerWalker_<char8_t>			RegexLexerBase_::Walk<char8_t>			()const;
-		extern template RegexLexerColorizer_<char8_t>		RegexLexerBase_::Colorize<char8_t>		(RegexProc_<char8_t> _proc)const;
+		extern template RegexTokens_<wchar_t>			RegexLexer_<wchar_t>::Parse<wchar_t>(const ObjectString<wchar_t>&, RegexProc_<wchar_t>, vint)const;
+		extern template RegexTokens_<wchar_t>			RegexLexer_<wchar_t>::Parse<wchar_t>(const wchar_t*, RegexProc_<wchar_t>, vint)const;
+		extern template RegexLexerWalker_<wchar_t>		RegexLexer_<wchar_t>::Walk<wchar_t>()const;
+		extern template RegexLexerColorizer_<wchar_t>	RegexLexer_<wchar_t>::Colorize<wchar_t>(RegexProc_<wchar_t>)const;
 
-		extern template RegexTokens_<char16_t>				RegexLexerBase_::Parse<char16_t>		(const ObjectString<char16_t>& code, RegexProc_<char16_t> _proc, vint codeIndex)const;
-		extern template RegexLexerWalker_<char16_t>			RegexLexerBase_::Walk<char16_t>			()const;
-		extern template RegexLexerColorizer_<char16_t>		RegexLexerBase_::Colorize<char16_t>		(RegexProc_<char16_t> _proc)const;
+		extern template RegexTokens_<char8_t>			RegexLexer_<wchar_t>::Parse<char8_t>(const ObjectString<char8_t>&, RegexProc_<char8_t>, vint)const;
+		extern template RegexTokens_<char8_t>			RegexLexer_<wchar_t>::Parse<char8_t>(const char8_t*, RegexProc_<char8_t>, vint)const;
+		extern template RegexLexerWalker_<char8_t>		RegexLexer_<wchar_t>::Walk<char8_t>()const;
+		extern template RegexLexerColorizer_<char8_t>	RegexLexer_<wchar_t>::Colorize<char8_t>(RegexProc_<char8_t>)const;
 
-		extern template RegexTokens_<char32_t>				RegexLexerBase_::Parse<char32_t>		(const ObjectString<char32_t>& code, RegexProc_<char32_t> _proc, vint codeIndex)const;
-		extern template RegexLexerWalker_<char32_t>			RegexLexerBase_::Walk<char32_t>			()const;
-		extern template RegexLexerColorizer_<char32_t>		RegexLexerBase_::Colorize<char32_t>		(RegexProc_<char32_t> _proc)const;
+		extern template RegexTokens_<char16_t>			RegexLexer_<wchar_t>::Parse<char16_t>(const ObjectString<char16_t>&, RegexProc_<char16_t>, vint)const;
+		extern template RegexTokens_<char16_t>			RegexLexer_<wchar_t>::Parse<char16_t>(const char16_t*, RegexProc_<char16_t>, vint)const;
+		extern template RegexLexerWalker_<char16_t>		RegexLexer_<wchar_t>::Walk<char16_t>()const;
+		extern template RegexLexerColorizer_<char16_t>	RegexLexer_<wchar_t>::Colorize<char16_t>(RegexProc_<char16_t>)const;
+
+		extern template RegexTokens_<char32_t>			RegexLexer_<wchar_t>::Parse<char32_t>(const ObjectString<char32_t>&, RegexProc_<char32_t>, vint)const;
+		extern template RegexTokens_<char32_t>			RegexLexer_<wchar_t>::Parse<char32_t>(const char32_t*, RegexProc_<char32_t>, vint)const;
+		extern template RegexLexerWalker_<char32_t>		RegexLexer_<wchar_t>::Walk<char32_t>()const;
+		extern template RegexLexerColorizer_<char32_t>	RegexLexer_<wchar_t>::Colorize<char32_t>(RegexProc_<char32_t>)const;
+
+		extern template RegexTokens_<wchar_t>			RegexLexer_<char8_t>::Parse<wchar_t>(const ObjectString<wchar_t>&, RegexProc_<wchar_t>, vint)const;
+		extern template RegexTokens_<wchar_t>			RegexLexer_<char8_t>::Parse<wchar_t>(const wchar_t*, RegexProc_<wchar_t>, vint)const;
+		extern template RegexLexerWalker_<wchar_t>		RegexLexer_<char8_t>::Walk<wchar_t>()const;
+		extern template RegexLexerColorizer_<wchar_t>	RegexLexer_<char8_t>::Colorize<wchar_t>(RegexProc_<wchar_t>)const;
+
+		extern template RegexTokens_<char8_t>			RegexLexer_<char8_t>::Parse<char8_t>(const ObjectString<char8_t>&, RegexProc_<char8_t>, vint)const;
+		extern template RegexTokens_<char8_t>			RegexLexer_<char8_t>::Parse<char8_t>(const char8_t*, RegexProc_<char8_t>, vint)const;
+		extern template RegexLexerWalker_<char8_t>		RegexLexer_<char8_t>::Walk<char8_t>()const;
+		extern template RegexLexerColorizer_<char8_t>	RegexLexer_<char8_t>::Colorize<char8_t>(RegexProc_<char8_t>)const;
+
+		extern template RegexTokens_<char16_t>			RegexLexer_<char8_t>::Parse<char16_t>(const ObjectString<char16_t>&, RegexProc_<char16_t>, vint)const;
+		extern template RegexTokens_<char16_t>			RegexLexer_<char8_t>::Parse<char16_t>(const char16_t*, RegexProc_<char16_t>, vint)const;
+		extern template RegexLexerWalker_<char16_t>		RegexLexer_<char8_t>::Walk<char16_t>()const;
+		extern template RegexLexerColorizer_<char16_t>	RegexLexer_<char8_t>::Colorize<char16_t>(RegexProc_<char16_t>)const;
+
+		extern template RegexTokens_<char32_t>			RegexLexer_<char8_t>::Parse<char32_t>(const ObjectString<char32_t>&, RegexProc_<char32_t>, vint)const;
+		extern template RegexTokens_<char32_t>			RegexLexer_<char8_t>::Parse<char32_t>(const char32_t*, RegexProc_<char32_t>, vint)const;
+		extern template RegexLexerWalker_<char32_t>		RegexLexer_<char8_t>::Walk<char32_t>()const;
+		extern template RegexLexerColorizer_<char32_t>	RegexLexer_<char8_t>::Colorize<char32_t>(RegexProc_<char32_t>)const;
+
+		extern template RegexTokens_<wchar_t>			RegexLexer_<char16_t>::Parse<wchar_t>(const ObjectString<wchar_t>&, RegexProc_<wchar_t>, vint)const;
+		extern template RegexTokens_<wchar_t>			RegexLexer_<char16_t>::Parse<wchar_t>(const wchar_t*, RegexProc_<wchar_t>, vint)const;
+		extern template RegexLexerWalker_<wchar_t>		RegexLexer_<char16_t>::Walk<wchar_t>()const;
+		extern template RegexLexerColorizer_<wchar_t>	RegexLexer_<char16_t>::Colorize<wchar_t>(RegexProc_<wchar_t>)const;
+
+		extern template RegexTokens_<char8_t>			RegexLexer_<char16_t>::Parse<char8_t>(const ObjectString<char8_t>&, RegexProc_<char8_t>, vint)const;
+		extern template RegexTokens_<char8_t>			RegexLexer_<char16_t>::Parse<char8_t>(const char8_t*, RegexProc_<char8_t>, vint)const;
+		extern template RegexLexerWalker_<char8_t>		RegexLexer_<char16_t>::Walk<char8_t>()const;
+		extern template RegexLexerColorizer_<char8_t>	RegexLexer_<char16_t>::Colorize<char8_t>(RegexProc_<char8_t>)const;
+
+		extern template RegexTokens_<char16_t>			RegexLexer_<char16_t>::Parse<char16_t>(const ObjectString<char16_t>&, RegexProc_<char16_t>, vint)const;
+		extern template RegexTokens_<char16_t>			RegexLexer_<char16_t>::Parse<char16_t>(const char16_t*, RegexProc_<char16_t>, vint)const;
+		extern template RegexLexerWalker_<char16_t>		RegexLexer_<char16_t>::Walk<char16_t>()const;
+		extern template RegexLexerColorizer_<char16_t>	RegexLexer_<char16_t>::Colorize<char16_t>(RegexProc_<char16_t>)const;
+
+		extern template RegexTokens_<char32_t>			RegexLexer_<char16_t>::Parse<char32_t>(const ObjectString<char32_t>&, RegexProc_<char32_t>, vint)const;
+		extern template RegexTokens_<char32_t>			RegexLexer_<char16_t>::Parse<char32_t>(const char32_t*, RegexProc_<char32_t>, vint)const;
+		extern template RegexLexerWalker_<char32_t>		RegexLexer_<char16_t>::Walk<char32_t>()const;
+		extern template RegexLexerColorizer_<char32_t>	RegexLexer_<char16_t>::Colorize<char32_t>(RegexProc_<char32_t>)const;
+
+		extern template RegexTokens_<wchar_t>			RegexLexer_<char32_t>::Parse<wchar_t>(const ObjectString<wchar_t>&, RegexProc_<wchar_t>, vint)const;
+		extern template RegexTokens_<wchar_t>			RegexLexer_<char32_t>::Parse<wchar_t>(const wchar_t*, RegexProc_<wchar_t>, vint)const;
+		extern template RegexLexerWalker_<wchar_t>		RegexLexer_<char32_t>::Walk<wchar_t>()const;
+		extern template RegexLexerColorizer_<wchar_t>	RegexLexer_<char32_t>::Colorize<wchar_t>(RegexProc_<wchar_t>)const;
+
+		extern template RegexTokens_<char8_t>			RegexLexer_<char32_t>::Parse<char8_t>(const ObjectString<char8_t>&, RegexProc_<char8_t>, vint)const;
+		extern template RegexTokens_<char8_t>			RegexLexer_<char32_t>::Parse<char8_t>(const char8_t*, RegexProc_<char8_t>, vint)const;
+		extern template RegexLexerWalker_<char8_t>		RegexLexer_<char32_t>::Walk<char8_t>()const;
+		extern template RegexLexerColorizer_<char8_t>	RegexLexer_<char32_t>::Colorize<char8_t>(RegexProc_<char8_t>)const;
+
+		extern template RegexTokens_<char16_t>			RegexLexer_<char32_t>::Parse<char16_t>(const ObjectString<char16_t>&, RegexProc_<char16_t>, vint)const;
+		extern template RegexTokens_<char16_t>			RegexLexer_<char32_t>::Parse<char16_t>(const char16_t*, RegexProc_<char16_t>, vint)const;
+		extern template RegexLexerWalker_<char16_t>		RegexLexer_<char32_t>::Walk<char16_t>()const;
+		extern template RegexLexerColorizer_<char16_t>	RegexLexer_<char32_t>::Colorize<char16_t>(RegexProc_<char16_t>)const;
+
+		extern template RegexTokens_<char32_t>			RegexLexer_<char32_t>::Parse<char32_t>(const ObjectString<char32_t>&, RegexProc_<char32_t>, vint)const;
+		extern template RegexTokens_<char32_t>			RegexLexer_<char32_t>::Parse<char32_t>(const char32_t*, RegexProc_<char32_t>, vint)const;
+		extern template RegexLexerWalker_<char32_t>		RegexLexer_<char32_t>::Walk<char32_t>()const;
+		extern template RegexLexerColorizer_<char32_t>	RegexLexer_<char32_t>::Colorize<char32_t>(RegexProc_<char32_t>)const;
 
 		extern template class RegexLexer_<wchar_t>;
 		extern template class RegexLexer_<char8_t>;
 		extern template class RegexLexer_<char16_t>;
 		extern template class RegexLexer_<char32_t>;
-
-		using RegexLexer = RegexLexer_<wchar_t>;
 	}
 }
 
