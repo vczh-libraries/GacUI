@@ -20,6 +20,7 @@
 - `CppTest_Rvm` is a GUI app and stays console-free [3]
 - Omit redundant EazyLayout sample properties and wrappers [3]
 - Preserve complete style catalogs in private documents [3]
+- Create UIA providers and observation only for demand [3]
 - `vl::collections::ObservableList<T>` element access and replacement [2]
 - Extract helpers to remove duplicated conversion blocks [2]
 - Place helpers in the primary-responsibility namespace [2]
@@ -100,7 +101,6 @@
 - UiaList presents side-effect-free getters as readouts [1]
 - Keep visible UI gaps compact and uniform [1]
 - Delegate EazyLayout cell-site rejection to GuiTableComposition [1]
-- Create UIA providers and observation only for demand [1]
 - Cache UiaList presentation values until an explicit query [1]
 - Keep GitView terminal layout compact in character cells [1]
 - Generate portable tool resources through both architectures [1]
@@ -131,6 +131,8 @@
 - Preserve measured item extents when reloading list visuals [1]
 - Preserve TUI image labels across document serialization [1]
 - Install document state before looking up its focusable composition [1]
+- Use the tab template contract for vertical headers [1]
+- Select the remote clipboard on receipt of its first snapshot [1]
 
 # Refinements
 
@@ -583,6 +585,10 @@ Use nested docking, Fill, Row and Column descriptor groups within one `ez:Layout
 
 Windows UIA implementation under `Source/PlatformProviders/Windows/UIAutomation` must avoid creating COM providers, full-tree hooks or property snapshots merely because a window exists or its layout changes. Materialize providers for requests and subscribed event delivery, and detach owned observation when its final consumer disappears. Avoid owning provider/node cycles; coordinate final COM release with acquisition, UI-thread cleanup and shutdown. Retire removed attachments synchronously while composition event arguments are valid. Preserve event-only clients, retained ranges and other clients still using the same observation; loss of one client is not necessarily the final COM reference.
 
+During a theme rebuild, expose the affected logical window as an empty subtree before the first public Before handler. Keep its root and surviving logical controls identifiable. Retire replaced descendants and text ranges, invalidate posted work for the old attachment generation, and leave siblings available during a popup-only rebuild. Reopen before the first public After handler. Raise a completion invalidation if a query saw the empty subtree. An unobserved window needs no provider construction or discovery scan at either boundary.
+
+For a subscribed window, use the control visits already made by the theme traversal to attach ordinary events and seed the requested properties. Its first real change must reach an event-only client, even before a tree walk. Scope cached bounds observation to `GuiGraphicsHost::CompositionCachedBoundsChanged`, which follows the composition’s local event and carries the changed composition as sender. A same-window recursive `GuiWindow::RefreshThemes()` is an error through the last After handler. A later independent refresh is valid.
+
 ## Cache UiaList presentation values until an explicit query
 
 UiaList view models own cached display values and derived presentation state. Scrolling, painting, recycling a row or revisiting a loaded tab must not reread the target or reconstruct expensive presentation collections. Preserve initial loading, explicit Refresh and committed parameterized queries, plus readback after successful edits/actions. Keep drafts and validation in the view model so editor recreation preserves them. Profile the actual repeated work before assuming every getter is making a UIA call.
@@ -752,3 +758,13 @@ Retain each original `DocumentImageRun`, including image/frame/source/size-overr
 ## Install document state before looking up its focusable composition
 
 In `GuiDocumentCommonInterface::InstallDocumentViewer` in `<GacUI repo>/Source/Controls/TextEditorPackage/GuiDocumentCommonInterface.cpp`, complete document, undo and event setup and initialize the document before calling `GuiControl::GetFocusableComposition()`. That getter ensures the template exists and can invoke installation callbacks. An early lookup can create the template before the document is installed, leaving the mouse area bound to the old bounds composition after the real container moves. Attach input and control-state handlers after the initialized document can participate in normal template relocation, and retain the existing cursor regression when changing this order.
+
+## Use the tab template contract for vertical headers
+
+Register `VTab` as a virtual `GuiTab` using the existing `TabTemplate` contract. Keep selection and keyboard behavior in the tab control. The skin sets the header orientation and right-aligns vertical captions. In TuiSkin, start the stack one row below the top-left page corner and paint the padding through the shared border cell. Keep the border visible above and below the stack. A ribbon template supplies `AfterHeaders` for applications with commands below the stack.
+
+## Select the remote clipboard on receipt of its first snapshot
+
+`GuiRemoteClipboardInjection` owns clipboard routing in `<GacUI repo>/Source/PlatformProviders/Remote/GuiRemoteControllerInjection.cpp`. Core serves its native or fake fallback until the current enabled renderer supplies a complete snapshot. An empty first snapshot selects the renderer. Reads use the cached reader synchronously. A received snapshot calls `InvokeClipboardUpdated()` after installation and leaves Core’s OS clipboard alone. A renderer write waits for its matching acknowledgement, and a superseded writer cannot update the replacement’s cache. Reconnecting or disconnecting exposes the fallback again until a fresh snapshot arrives.
+
+`/fakeClipboard` selects Core’s fallback. Either endpoint can deny sharing. Keep protocol state and notifications in the injection service and native clipboard format and readiness handling in the platform provider.

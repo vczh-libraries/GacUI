@@ -18,20 +18,20 @@
 - Verify GacJS HTTP fatal errors through browser UI [4]
 - Use remote-protocol snapshots only for useful rendering [4]
 - Remote-debugging guides own complete Cartesian test matrices [4]
+- Compare TUI control regressions with the GUI showcase [4]
+- Verify palette refresh through retained state and actual host rendering [4]
+- Verify injection routing with fresh distinguishable calls [4]
 - Caret navigation tests: type markers to expose caret [3]
 - Avoid duplicate tests across related categories [3]
 - Validate imported dependency APIs with GacUI build and unit test [3]
 - Native modal dialogs block GacUI HTTP automation [3]
 - Verify native shortcut delivery through the focused renderer or terminal [3]
-- Compare TUI control regressions with the GUI showcase [3]
 - Verify GitView diffs against real repository states [3]
-- Verify injection routing with fresh distinguishable calls [3]
 - RichText style tests: `EditStyle` + `SummarizeStyle`, set only edited fields [3]
 - Keep observation outside timed touch gestures [3]
 - Observe deferred control-host destruction after a frame boundary [3]
 - Treat file-dialog snapshots as scheduling-sensitive contracts [3]
 - Derive native touch expectations from converted coordinates [3]
-- Verify palette refresh through retained state and actual host rendering [3]
 - Verify compiler releases through every tutorial architecture output [3]
 - Editor smoke tests: deterministic caret placement (`Ctrl+Home`) [3]
 - Account for eager child preparation in item-provider tests [2]
@@ -52,6 +52,8 @@
 - Keep rich document fixtures readable and self-contained [2]
 - Separate raw painters from remote collection attachment [2]
 - Re-find GUI controls in each frame [2]
+- Measure UIA theme refresh against the finished tree [2]
+- Verify remote visual footprints at protocol and executable boundaries [2]
 - Browser E2E tests must handle localized dialogs and host fixtures [1]
 - Verify GacGen RPC outputs with positive and negative resources [1]
 - Unit tests must own helper-thread and stack-callback lifetimes [1]
@@ -86,7 +88,6 @@
 - Prefer single cohesive smoke tests when setup-heavy [1]
 - Inline-object caret tests: cover every valid caret position one frame at a time [1]
 - Verify DarkSkin cursor ownership through regression and Playground automation [1]
-- Verify remote visual footprints at protocol and executable boundaries [1]
 - Isolate remote cache handoffs with single-response-shape tests [1]
 - MiniHTTP automation probes use IPv4 loopback [1]
 - Verify automation-service ownership changes in every consumer app [1]
@@ -110,6 +111,7 @@
 - Verify file-dialog mutations with owned native fixtures [1]
 - Register optional Clock painters through controller-related plugins [1]
 - Keep hosted-window fixtures inside the rendered client viewport [1]
+- Check clipboard formats with independent applications [1]
 
 # Refinements
 
@@ -512,6 +514,8 @@ When a visual bug reproduces in native and browser remote renderers but not loca
 
 The protocol recorder proves the corrected data contract, while executable-boundary verification proves that positive valid areas reach the renderer instead of being discarded or clipped. A passing general unit suite alone does not cover that final remote rendering behavior.
 
+For a clock, inspect the painted face and hands at two completed ticks on both native backends. For the browser, fixed protocol data makes the outline, hand colors and transformed touch rings reproducible. Pair pixel assertions with a live update. Ticking data and valid element bounds alone can coexist with an empty surface.
+
 ## Isolate remote cache handoffs with single-response-shape tests
 
 When remote rendering progress depends on multiple cache types, construct a focused first-frame response that contains only the cache under test. For image measurement, return valid `createdImages` metadata with no `fontHeights`, then require the waiting image renderer to adopt its minimum size without a property change or unrelated refresh.
@@ -570,6 +574,8 @@ Reproduce the same control interaction in `CppTest_Tui` and `CppTest` before dec
 
 For label colors after theme refresh, compare the control property, replacement template property and rendered element or terminal glyph color. Cover unchanged defaults, changed defaults, explicit overrides, disabled labels and re-enabling across presets. A correct retained control value does not prove that a freshly installed template received it; reproduce the same boundary with DarkSkin before blaming TuiSkin colors.
 
+For vertical tab headers, check glyph alignment in the running GUI and the actual filled terminal cells at both viewport sizes. Click the padding that overlaps the page border to verify its hit target. Compare the horizontal tab captions as a control.
+
 ## Verify palette refresh through retained state and actual host rendering
 
 For skin palette refactors, preserve exact default colors and alpha, shared neutral roles and reactive input-state bindings. Check existing and newly created controls, hidden or secondary windows, reopened popups, list position and document identity, selection and undo/redo across refresh, restoring the default afterward. Exercise native, reflection, binary-resource and remoting showcase consumers when affected; input through a renderer should produce matching Core and renderer colors. Compare rendered state rather than assuming a generated factory or passing unit suite proves every host integration.
@@ -577,6 +583,8 @@ For skin palette refactors, preserve exact default colors and alpha, shared neut
 After a live refresh, wait for settled control and label bounds before calculating coordinates for the next palette click; replacement templates can briefly report empty bounds. Keep date-picker highlight changes caused only by the current day out of unrelated palette snapshots, and distinguish them from rendering or state-preservation regressions.
 
 Include populated lists hidden on another page through palette replacement. Retain independent selected rows and nonzero scroll offsets, then return, reacquire providers and compare settled state. Navigation alone and immediate offset restoration do not establish correctness if a later layout recalculation clamps a provisional extent. Keep a rendered hidden-list regression beside the public showcase checks.
+
+A UIA provider can survive a theme switch. Wait for the selected palette to appear in the rendered controls, then compare the retained selection, edited text and geometry. Provider replacement alone cannot mark completion.
 
 ## Match native theme regressions to the initialized harness
 
@@ -688,6 +696,8 @@ Preserve the original fixture and write outputs separately. Cross-open TUI priva
 
 Use distinguishable predecessor and renderer providers, fresh API queries and actual request evidence when checking remote injection routing. Cached localization labels or matching native and renderer values do not prove the selected route. Check feature combinations, observed disconnection and replacement; remove temporary providers, rebuild production and repeat a real-provider smoke check.
 
+For clipboard handoff, seed different local and renderer data. Delay the successor’s first snapshot, exercise the fallback during that interval, then deliver a valid empty snapshot. Read from within each change callback. Check one subscription per enabled connection, cached reads with zero protocol requests, one acknowledged write per submit, and rejection of old-connection writers.
+
 ## Assert owned-popup closure at the owner's completion boundary
 
 Keep an independent main window alive while hiding or closing a secondary owner with a visible tooltip, popup or cascading menu. Invoke the owner action directly or through UIA so an outside click does not dismiss the popup first. Assert descendant closure, tooltip detachment and menu-state cleanup inside the owner's completion callback, then inspect the surviving frame. Cover hovered tooltips, canceled independent closes, mandatory owner dismissal, reassignment, unowned reuse and unrelated owners. Verify ordinary native and hosted applications separately because remote protocol subwindows do not exercise the Windows posted-message boundary.
@@ -746,14 +756,24 @@ Keep the optional Clock module in `<GacUI repo>/Test/GacUISrc/Generated_FullCont
 
 Expose only the non-template `RawClockInterpretorBase` declaration in the Clock header, with parsing and geometry definitions in the matching `.cpp` and virtual drawing hooks for concrete backends. Keep Windows includes, D2D/GDI interpretors, factories and registration behind `VCZH_MSVC`. Platform ports can reuse the portable base while supplying their own native drawing and collection attachments.
 
-Keep each shared implementation compiled exactly once through its owning inventory. `RemotingTest_Rendering_Win32` deliberately excludes the Clock module, so its Clock surface stays blank while manual Touching continues to draw. Do not restore Clock registration or a Clock source dependency merely to recover the superseded remote behavior.
+Compile the existing Clock plugin once in both `CppTest` and `RemotingTest_Rendering_Win32`. The remote native renderer uses the plugin’s registered Direct2D or GDI factory. Touching keeps its separate manual attachment.
 
 ## Register optional Clock painters through controller-related plugins
 
 In `<GacUI repo>/Test/GacUISrc/Generated_FullControlTest/FullControlTestRawClockInterpretor.cpp`, register the active backend's concrete Clock factory through an `IGuiPlugin` with `GUI_REGISTER_PLUGIN` during controller-related loading. Consumers obtain the factory before `GuiMain` without explicit registration calls. Keep the plugin in the optional Clock translation unit so project source selection controls whether it loads; preserve the independent manual Touching attachment.
 
-Verify automatic registration at `GuiMain` entry in consumers that include the module, and retain a renderer control that omits it. Keep actual native pixel evidence separate from automation assertions about the interpretor name, data and bounds.
+Verify that hosted and Win32 remote consumers have the registered factory when they start. Inspect native pixels on successive ticks as well as the interpretor name, data and bounds.
 
 ## Keep hosted-window fixtures inside the rendered client viewport
 
 A larger virtual screen does not enlarge the hosted main window client viewport. When a visible control has valid local bounds but no remote DOM owner, inspect clipping and the actual hosted viewport before changing production metadata logic. Size the main client area to contain every secondary window used by the regression, and distinguish complete clipping from a missing boundary.
+
+## Measure UIA theme refresh against the finished tree
+
+Use fresh hosted and native targets with the same HTTP driver. Run once without creating any UIA provider, then with a passive subtree subscriber whose callbacks only count deliveries. Time each Controls GET to its last byte with the client deadline. Record the first response that actually captured the rebuilt palette separately from the immediate response. Split UI queue wait, serialization and send time. Use an in-process UI-thread probe for the temporary empty subtree, retained identities and sibling access.
+
+Check the first subscribed change on an unvisited rebuilt control, silence on an unchanged value, and a screen-bounds change caused by moving its parent. Test recursive refresh from both public handlers, then perform a second ordinary refresh. Make assertions on provider behavior and delivered events.
+
+## Check clipboard formats with independent applications
+
+Exercise both native and fake Core fallbacks with all endpoint sharing settings. Use the editor’s menu commands when shortcut handling is outside the task. Check Unicode text with an independent text editor, PNG transparency and bitmap fallback with a paint application, and styled documents with a second GacUI editor in both directions. A single selected image can publish both the private document and the standalone image. Compare decoded pixels, paragraph alignment and embedded images after paste.
