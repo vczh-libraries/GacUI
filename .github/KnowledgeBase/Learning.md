@@ -2,26 +2,27 @@
 
 # Orders
 
+- Proactively remove code made redundant by refactoring [37]
 - Keep design documentation aligned with code after refactoring [35]
-- Proactively remove code made redundant by refactoring [35]
-- Verify generated artifacts with downstream consumer checks [34]
+- Verify generated artifacts with downstream consumer checks [35]
 - Process staged tasks one by one with verification [28]
-- Extract abstractions only for real shared behavior [25]
+- Extract abstractions only for real shared behavior [27]
 - Port fixes from imports to source repositories [23]
 - Verify and localize portability on every target OS [22]
 - Fix behavior at the owning state instead of patching symptoms [18]
 - Crash early instead of adding error-tolerance fallbacks [18]
-- Validate expectations against implementation and existing tests [15]
+- Validate expectations against implementation and existing tests [16]
 - Make `Stop()` drain asynchronous work before returning [8]
-- Respect explicitly limited verification scope [6]
+- Respect explicitly limited verification scope [7]
+- Treat environment correlation as evidence, not a cause [6]
 - Do not assume async callback owners are heap allocated [5]
-- Treat environment correlation as evidence, not a cause [5]
 - Use `WString::IndexOf` with `wchar_t` (not `const wchar_t*`) [4]
 - Use `collections::BinarySearchLambda` on contiguous buffers (guard empty) [4]
 - Use `vl::Exception` for expected semantic failures and `CHECK_ERROR` for invariants [4]
 - Use explicit positive compiler and platform guards [4]
+- Use RAII scope cleanup instead of manual catch cleanup [4]
+- Isolate traversal costs in performance comparisons [4]
 - Don't assume observable changes are batched [3]
-- Use RAII scope cleanup instead of manual catch cleanup [3]
 - Keep encoding and exception adapters at the C++/JavaScript boundary [3]
 - Treat Debug memory leak dumps as required failures [3]
 - Derive behavior thresholds from named constants [3]
@@ -39,6 +40,7 @@
 - Avoid references into containers when mutating them [2]
 - Preserve an existing `Ptr` counter across asynchronous ownership handoffs [2]
 - Group non-template C++ implementations by class in `.cpp` files [2]
+- Exercise each distinct semantic and runtime failure independently [2]
 - Prefer `operator<=> = default` for lexicographic key structs [1]
 - Prefer two-pointer merge for sorted range maps [1]
 - Use named sentinel constants instead of raw values [1]
@@ -69,7 +71,6 @@
 - Validate complete deployment inputs before writing outputs [1]
 - Keep compiler-proven checks out of runtime execution [1]
 - Preserve ordinary conversion behavior when adding type-specific semantics [1]
-- Exercise each distinct semantic and runtime failure independently [1]
 - Synchronize instruction files after active wrappers finish [1]
 - Keep semantic compiler state out of syntax ASTs [1]
 - Keep knowledge bases focused on reusable library contracts [1]
@@ -206,6 +207,8 @@ For regression tests, verify that the proposed case actually distinguishes broke
 For performance regressions, establish a same-machine baseline and instrument construction, connection, exchange, draining, and shutdown separately. Before diagnosing a deadlock, identify the exact test that appears stuck and measure how long it runs. Rule out each plausible hypothesis with direct state and timing evidence before changing production code; a plausible platform theory or a nearby commit is not a substitute for measuring the actual slow boundary.
 
 Before porting a reported fix into a downstream sample, inspect its authored handler, generated handler and the exact imported library linked by its project. The shared repair may already be packaged; rebuild and exercise the real consumer before deciding that another source or resource change is necessary.
+
+When a compiler crashes on a composition of documented expressions, check the language manual and use an equivalent simpler expression as a control. Compare the observable results through each supported execution backend, including cases where the language specifies different behavior for the two forms.
 
 ## Prefer `operator<=> = default` for lexicographic key structs
 
@@ -437,6 +440,8 @@ The same standard applies when severe CPU usage coincides with a debugger or ter
 
 A snapshot's allocation IDs can differ while every UI object is still created on the UI thread. Trace the actual allocation stacks and callback enqueue order: a background completion can race with independently queued UI layout work without allocating UI objects itself. Reproduce the same difference on one build before attributing it to an operating system, and distinguish an identical rendered tree from a different allocation history.
 
+A clean rebuild that clears an intermittent crash establishes a passing build. Record which executable and configurations reproduced the failure and which passed. Stale outputs remain a hypothesis unless the failing artifact or a controlled comparison identifies them.
+
 ## Verify and localize portability on every target OS
 
 Run the relevant tests on every target operating system whose behavior is being claimed, and report only the platforms actually exercised. Use contrasts between passing and failing platforms to narrow investigation toward the failing platform's implementation before changing shared code, while retaining cross-platform regression verification. Instructions may be prepared for an untested operating system only when they are clearly labeled untested; never report that platform as verified.
@@ -569,6 +574,8 @@ Implement a new type's distinct conversion rules through dedicated lowering and 
 
 Map each new rejection or runtime-failure branch to a reachable assertion and its expected outcome. A fixture that stops at its first diagnostic does not cover later failures. Keep parser, semantic, runtime and generator failures distinct; a crash or earlier unrelated diagnostic is not evidence that the intended rejection works. Include corresponding successful controls.
 
+When multiple parser branches call one error helper, check the callers as well as the shared throw. One-shot debugger breakpoints and the call stack can establish which public entry point exercised each failure. Give uncovered branches individual fixtures that assert the diagnostic and its source offset.
+
 ## Respect explicitly limited verification scope
 
 When a behavior-preserving refactor explicitly requests minimum limited testing, reuse the existing focused regression and extend only the assertions needed to preserve that behavior. Complete the generation, architecture builds and metadata checks required by the changed inputs, plus any specifically requested downstream consumer. Do not expand the task to unrelated runtime suites, and still inspect the complete execution log for failures after the passing summary.
@@ -606,6 +613,12 @@ Retaining an HTMLElement reference is insufficient if reconciliation detaches an
 ## Tie asynchronous assertions to fresh completion events
 
 Arm a bounded observer before the action whose completion an assertion depends on. A cached idle notification from an earlier action does not establish that the new input has rendered. Require the fresh completion or an authoritative state predicate, and preserve exact behavior assertions and intentional timing rather than masking the race with sleeps or wider tolerances.
+
+## Isolate traversal costs in performance comparisons
+
+Prepare the fixture and inputs before timing, and start each traversal with fresh state. Keep I/O, output collection and correctness checks outside the timed interval. Use the same optimized build settings, workload and repetition count for each variant. Report elapsed totals with their units and pass count.
+
+For attribution, vary one part of the algorithm at a time. Interleave repeated runs on the same machine, rotate their order and compare medians. Collect operation counts and verify output equivalence in a separate instrumented run so instrumentation cannot distort timing.
 
 ## Distinguish a missing remote snapshot from a valid empty snapshot
 

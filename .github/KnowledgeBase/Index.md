@@ -64,6 +64,10 @@ Use this when you need pattern matching and text processing capabilities.
 
 Pattern definition with .NET-like syntax but specific escaping and character matching rules.
 Check out comments before `class Regex_` for a full syntax description.
+Additionally comments before `ParseReplacerExpression` defines the syntax of replacer, which could reformat a matched result into text.
+
+VlppRegex matches Unicode text, formats captured fragments with replacer expressions, and tokenizes or colorizes input.
+A lexer rule can use a capture from its opener to recognize a matching closing delimiter, such as `)tag"` in `R"tag(body)tag"`.
 
 The regular expression syntax is mostly compatible with .NET but has important differences:
 - Both `/` and `\` perform escaping (prefer `/` to avoid C++ string literal conflicts)

@@ -46,11 +46,15 @@ This alias represents collections of tokens produced by regex tokenization opera
 
 ## Lexer-Related Aliases
 
+### RegexTokenDefinition
+
+`RegexTokenDefinition` is `RegexTokenDefinition_<wchar_t>`. Its `tokenRegex` and `trailingReplacer` fields are `WString` values. Use it to mix ordinary rules and delimited tokens in one lexer. [Lexer tokens and delimiters](./KB_VlppRegex_LexerTokens.md)
+
 ### RegexLexerWalker
 
 `RegexLexerWalker` -> `RegexLexerWalker_<wchar_t>`
 
-This alias is used for advanced lexical analysis where you need to walk through and analyze tokenized input systematically.
+Use this walker to recognize openers and their closing delimiters one `wchar_t` code unit at a time. [Incremental lexing and coloring](./KB_VlppRegex_IncrementalLexing.md)
 
 ### RegexLexerColorizer
 
@@ -62,7 +66,7 @@ This alias is used for syntax highlighting and text colorization based on regex 
 
 `RegexLexer` -> `RegexLexer_<wchar_t>`
 
-This alias represents the main lexical analyzer that combines multiple regex patterns for comprehensive text analysis and tokenization.
+This alias selects `wchar_t` for the definitions. The same lexer can parse a `U8String`, create a UTF-8 walker with `Walk<char8_t>()`, or create a UTF-8 colorizer by passing a `RegexProc_<char8_t>` to `Colorize`.
 
 ## Extra Content
 
