@@ -1,5 +1,5 @@
 ﻿{
-  "frameId": 17,
+  "frameId": 21,
   "frameName": "Cancel",
   "windowSize": {
     "bounds": {
@@ -1572,22 +1572,22 @@
       ]
     ],
     [
-      137,
+      134,
       [
         "ElementDesc_SolidBackground",
         {
-          "id": 137,
+          "id": 134,
           "backgroundColor": "#00000000",
           "shape": {"shapeType": "Rectangle", "radiusX": 0, "radiusY": 0}
         }
       ]
     ],
     [
-      138,
+      135,
       [
         "ElementDesc_Polygon",
         {
-          "id": 138,
+          "id": 135,
           "size": {"x": 7, "y": 9},
           "borderColor": "#F1F1F1",
           "backgroundColor": "#00000000",
@@ -1600,11 +1600,11 @@
       ]
     ],
     [
-      139,
+      136,
       [
         "ElementDesc_Polygon",
         {
-          "id": 139,
+          "id": 136,
           "size": {"x": 7, "y": 9},
           "borderColor": "#F1F1F1",
           "backgroundColor": "#00000000",
@@ -1617,18 +1617,18 @@
       ]
     ],
     [
-      140,
+      137,
       [
         "ElementDesc_ImageFrame",
-        {"id": 140, "imageId": 4, "imageFrame": 0, "horizontalAlignment": "Left", "verticalAlignment": "Top", "stretch": true, "enabled": true, "imageCreation": null}
+        {"id": 137, "imageId": 4, "imageFrame": 0, "horizontalAlignment": "Left", "verticalAlignment": "Top", "stretch": true, "enabled": true, "imageCreation": null}
       ]
     ],
     [
-      141,
+      138,
       [
         "ElementDesc_SolidLabel",
         {
-          "id": 141,
+          "id": 138,
           "textColor": "#F1F1F1",
           "horizontalAlignment": "Left",
           "verticalAlignment": "Center",
