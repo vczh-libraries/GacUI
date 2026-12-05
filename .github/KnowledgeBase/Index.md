@@ -149,6 +149,10 @@ Detailed project guidance: [Index_GacUI.md](./Index_GacUI.md)
 - [Using Inter-Process Channels](./manual/vlppos/using-inter-process.md)
 - [Using Terminal UI](./manual/vlppos/using-tui.md)
 
+## Vlpp Regex
+
+- [Extended Lexer Tokens](./manual/vlppregex/extended-tokens.md)
+
 ## Vlpp Reflection
 
 - [Registration Macros and Attributes](./manual/vlppreflection/registration-macros.md)
