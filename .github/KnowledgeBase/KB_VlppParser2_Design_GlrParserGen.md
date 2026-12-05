@@ -88,9 +88,24 @@ discard TOKEN_NAME:REGEX
 $FRAGMENT_NAME:REGEX
 ```
 
-`discard` tokens are recognized but removed before parsing. A previously declared fragment is inserted textually with `{$FRAGMENT_NAME}`; fragments are neither recursive nor forward-referenced and do not add parentheses automatically. Everything after the colon is regex text, so trailing comments are not supported. A full-line `//` comment must begin in column zero in the current reader. Blank or whitespace-only lines are accepted.
+`discard` removes the matched token before parsing. Ordinary tokens use the pure regex subset. Insert a previously declared fragment with `{$FRAGMENT_NAME}`. Expansion copies the fragment text, so add parentheses around the reference when it needs grouping. Everything after a declaration's colon belongs to the expression, including trailing spaces. Write comments on their own lines with `//` in column zero. Blank or whitespace-only lines are accepted.
 
-Token order is significant: it determines both the generated token enum values and the expression order supplied to the combined regex lexer. Fixed-string regexes also become display text, allowing syntax files to use a matching double-quoted literal. Regexes must belong to the pure regular-language subset accepted by the combined lexer.
+### Extended tokens
+
+Use an extended token for text that runs from an opener to a closing delimiter. Write one `begin NAME:REGEX` and one `end NAME:REPLACER` on separate lines. Give the pair a unique token name. To skip the whole token, put `discard` on both lines.
+
+```text
+begin STRING:R"(?[^(]*)/(
+end STRING:/)(<$0>)"
+discard begin COMMENT:///*
+discard end COMMENT:/*//
+```
+
+For `STRING`, the opener captures the tag between `R"` and `(`. The ending copies that first capture with `(<$0>)`, so `R"tag(` closes at the first literal `)tag"` and `R"(` closes at `)"`. The body may span lines. For `COMMENT`, the fixed opener matches `/*` and the ending produces `*/`. If the input ends before the delimiter appears, the lexer reports an unrecognized token at the opener.
+
+Use the token name in a syntax rule. For example, `STRING:value as StringExpr` stores the entire spelling in the AST's `value` token field. In `2 /*skip*/ * R"tag(a)other"/*kept*/)tag"`, the parser skips the first comment and the string keeps `/*kept*/` as part of its value. To match one exact spelling, use a single-quoted conditional literal such as `'R"tag(x)tag"'`. Double-quoted syntax literals require a token with fixed display text.
+
+The two declarations can appear in either order with other definitions between them. The longest matching opener wins. The position of the `begin` line sets the token ID and breaks equal-length ties with other rules. The opener can use earlier fragments and can capture text. The `end` expression must be nonempty and uses VlppRegex replacer syntax. [Replacer syntax](./KB_VlppRegex_MatchFormatting.md)
 
 ## Syntax definitions
 
@@ -168,7 +183,7 @@ Each additional AST group adds its own 13-file AST family. The assembler, lexer,
 | --- | --- |
 | `{P}_Assembler.h` | Includes every core AST-group header and declares stable class/field enums, diagnostic name lookups, and the generated `AstInsReceiverBase` subclass. Parser code uses this receiver to turn generic AST instructions into strongly typed object creation and field assignment without reflection. |
 | `{P}_Assembler.cpp` | Implements class creation, object/token/enum field setters, ambiguity wrapping, and class/field diagnostic names. Compile and link it with the parser. |
-| `{P}_Lexer.h` | Declares the token enum in definition order, token count, discarded-token predicate, token name/display/regex lookup functions, and the serialized-lexer loader. Tools can use the metadata APIs; the generated parser uses the deleter and loader. |
+| `{P}_Lexer.h` | Declares the token enum in definition order, token count, discarded-token predicate, token name, display text, resolved regex and ending lookups, and the serialized-lexer loader. `{P}TokenEnding` returns the original replacer for extended tokens and `nullptr` for ordinary or out-of-range IDs. Extended tokens have null display text regardless of discard status. Tools can use the metadata APIs; the generated parser uses the deleter and loader. |
 | `{P}_Lexer.cpp` | Implements token metadata and embeds the serialized combined `vl::regex::RegexLexer` as compressed byte-string rows. Compile it with the generated parser; runtime startup deserializes this table instead of recompiling regexes. |
 | `{P}{S}.h` | Declares rule start-state values, rule/state diagnostic lookups, the parser-data loader, and class `{S}` derived from `vl::glr::ParserBase`. It exposes string- and token-list-based `ParseRule` overloads only for rules marked `@parser`. This is the normal client entry header. |
 | `{P}{S}.cpp` | Embeds the compressed serialized `vl::glr::automaton::Executable`, state labels and rule names, common-base lookup for ambiguity, parser construction callbacks, and each typed parse wrapper. Compile and link it with the assembler and lexer implementations. |
