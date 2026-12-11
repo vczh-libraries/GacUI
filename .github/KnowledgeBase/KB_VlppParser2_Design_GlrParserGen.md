@@ -55,7 +55,7 @@ Every displayed top-level element is required. At least one `<Ast>` is required,
 | `Ast/CppNamespace` | The namespace containing the group's generated enum and class types. |
 | `Ast/ReflectionNamespace` | The namespace used for generated reflection type names. |
 | `Ast/ClassPrefix` | Prepended to every generated AST enum/class type in the group; it does not alter the group's filename formula. |
-| `Ast/File@file` | An AST definition file path relative to `<owning repo>/<syntax folder>/Parser.xml`. Files are compiled together in listed order into one group. Forward type declarations are supported; a symbol used from another AST file must be `@public`. |
+| `Ast/File@file` | An AST definition file path relative to `<owning repo>/<syntax folder>/Parser.xml`. The files form one group and support forward references. `@public` exposes an enum or class throughout that group. A class marked `@public @sealed` can serve as a base only in its defining file. |
 | `Ast/BlockedUtilities` | Optional per-group suppression. Its only accepted children are `Builder`, `Empty`, `Copy`, `Traverse`, and `Json`. `Json` suppresses the C++ pair and its `.d.ts`. Core AST and assembler files cannot be blocked. |
 | `Lexer@file` | Exactly one line-oriented lexer definition, relative to `<owning repo>/<syntax folder>/Parser.xml`. Token declaration order fixes token priority and numeric IDs. |
 | `Syntax@name` | The generated parser class and the suffix of the syntax output pair. The XML CLI exposes one syntax manager even though the underlying library can host several. |
@@ -76,7 +76,9 @@ An AST file declares enums and classes. Class fields can be:
 - a class type, generated as `vl::Ptr<T>`;
 - a class array, generated as `vl::collections::List<vl::Ptr<T>>`.
 
-Classes support single inheritance and generated visitor dispatch. `@public` exposes a declaration to other files in the same group. `@ambiguous` requests generated `ToResolve` support so local parse alternatives can be represented in the typed AST. All AST files are parsed first, declarations are created in one pass, and bases/fields are resolved in a second pass, so forward declarations within the group do not depend on file order.
+A declaration is private to its AST file by default. Use `@public` to expose an enum or class to the other files in its group. A public class can also serve as a base throughout that group. To restrict direct inheritance to its defining file, declare it `@public @sealed`. Other files in the group can use the class in scalar and array fields. Naming it as a base from another file reports `BaseClassIsSealed`.
+
+Class modifiers follow the order `[@public [@sealed]] [@ambiguous]`. Enums accept only the optional `@public` modifier. Classes support single inheritance and generated visitor dispatch. The `@ambiguous` modifier requests a generated `ToResolve` class to represent local parse alternatives. The compiler declares all types before resolving bases and fields, so forward references within a group work in any file order.
 
 ## Lexer definitions
 
@@ -121,7 +123,7 @@ The driver performs these stages in a fixed order:
 2. Parse every AST file with the generated `vl::glr::parsergen::TypeParser`, compile every AST group, assign filenames, and generate AST/assembler text in memory.
 3. Compile the handwritten lexer-definition format, build the combined regex lexer, and generate lexer text in memory.
 4. Parse every syntax file with `vl::glr::parsergen::RuleParser`, resolve and validate it against the AST and tokens, then build the epsilon NFA.
-5. Compact and cross-reference the NFA and pack it into `vl::glr::automaton::Executable` plus diagnostic metadata.
+5. Compact and cross-reference the NFA and pack it into `vl::glr::automaton::Executable` plus diagnostic metadata. Cross-referenced edges and packed tables use the compact NFA's state numbers, including for states that share a diagnostic label.
 6. Generate the typed parser and embedded executable data in memory.
 7. Remove blocked utility entries, create `OutputDir`, compare each remaining output with the existing file, and write only changed UTF-8 files.
 

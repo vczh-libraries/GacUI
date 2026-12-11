@@ -1,6 +1,6 @@
 # Syntax Definition
 
-An AST definition consists of multiple rules. A **@public** can be used before any type definition to make it visible from another AST definition file.
+A syntax definition file declares grammar rules. Prefix a rule with `@public` to make it visible to other syntax files. For visibility of classes and enums in AST files, see [AST Definition](.././vlppparser2/ast.md).
 
 One rule consits of multiple clauses, each clauses is defined by EBNF-like syntax:
 - **RuleOrTokenName:FieldName**: Match the rule or token and store the result to the field. The class type of this clause can be either specified or inferred. **RuleName** here should not be a partial rule.
