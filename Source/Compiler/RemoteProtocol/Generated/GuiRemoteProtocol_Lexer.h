@@ -53,6 +53,7 @@ namespace vl::presentation::remoteprotocol
 	extern const wchar_t* GuiRemoteProtocolTokenId(GuiRemoteProtocolTokens token);
 	extern const wchar_t* GuiRemoteProtocolTokenDisplayText(GuiRemoteProtocolTokens token);
 	extern const wchar_t* GuiRemoteProtocolTokenRegex(GuiRemoteProtocolTokens token);
+	extern const wchar_t* GuiRemoteProtocolTokenEnding(GuiRemoteProtocolTokens token);
 	extern void GuiRemoteProtocolLexerData(vl::stream::IStream& outputStream);
 }
 #endif

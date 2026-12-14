@@ -142,6 +142,47 @@ namespace vl::presentation::remoteprotocol
 		return 0 <= index && index < GuiRemoteProtocolTokenCount ? results[index] : nullptr;
 	}
 
+	const wchar_t* GuiRemoteProtocolTokenEnding(GuiRemoteProtocolTokens token)
+	{
+		static const wchar_t* results[] = {
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+		};
+		vl::vint index = (vl::vint)token;
+		return 0 <= index && index < GuiRemoteProtocolTokenCount ? results[index] : nullptr;
+	}
+
 	void GuiRemoteProtocolLexerData(vl::stream::IStream& outputStream)
 	{
 		static const vl::vint dataLength = 1776; // 21334 bytes before compressing

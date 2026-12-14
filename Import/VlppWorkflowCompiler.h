@@ -4921,6 +4921,7 @@ namespace vl::workflow
 	extern const wchar_t* WorkflowTokenId(WorkflowTokens token);
 	extern const wchar_t* WorkflowTokenDisplayText(WorkflowTokens token);
 	extern const wchar_t* WorkflowTokenRegex(WorkflowTokens token);
+	extern const wchar_t* WorkflowTokenEnding(WorkflowTokens token);
 	extern void WorkflowLexerData(vl::stream::IStream& outputStream);
 }
 #endif

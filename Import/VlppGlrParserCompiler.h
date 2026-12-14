@@ -89,6 +89,7 @@ ParserSymbolManager
 			ERROR_ITEM(BaseClassNotExists,																			fileName, className, typeName)\
 			ERROR_ITEM(BaseClassNotClass,																			fileName, className, typeName)\
 			ERROR_ITEM(BaseClassNotPublic,																			fileName, className, typeName)\
+			ERROR_ITEM(BaseClassIsSealed,																			fileName, className, typeName)\
 			ERROR_ITEM(BaseClassCyclicDependency,																	fileName, className)\
 			ERROR_ITEM(FieldTypeNotExists,																			fileName, className, propName)\
 			ERROR_ITEM(FieldTypeNotClass,																			fileName, className, propName)\
@@ -98,6 +99,9 @@ ParserSymbolManager
 			ERROR_ITEM(DuplicatedToken,																				tokenName)\
 			ERROR_ITEM(DuplicatedTokenByDisplayText,																tokenName)\
 			ERROR_ITEM(InvalidTokenRegex,																			tokenName, errorMessage)\
+			ERROR_ITEM(InvalidTokenReplacer,																		tokenName, errorMessage)\
+			ERROR_ITEM(MissingTokenBegin,																			tokenName)\
+			ERROR_ITEM(MissingTokenEnd,																				tokenName)\
 			ERROR_ITEM(TokenRegexNotPure,																			tokenName)\
 			ERROR_ITEM(DuplicatedTokenFragment,																		fragmentName)\
 			ERROR_ITEM(TokenFragmentNotExists,																		fragmentName)\
@@ -279,6 +283,7 @@ AstSymbol
 				AstSymbol(AstDefFile* _file, const WString& _name);
 			public:
 				bool								isPublic = false;
+				bool								isSealed = false;
 				AstDefFile*							Owner() const { return ownerFile; }
 				const WString&						Name() const { return name; }
 			};
@@ -536,6 +541,7 @@ LexerSymbolManager
 				TokenSymbol(LexerSymbolManager* _ownerManager, const WString& _name);
 			public:
 				WString						regex;
+				WString						replacer;
 				WString						displayText;
 				bool						discarded = false;
 				
@@ -545,17 +551,27 @@ LexerSymbolManager
 
 			class LexerSymbolManager : public Object
 			{
+				friend void CompileLexer(LexerSymbolManager&, const WString&);
 				using TokenMap = collections::Dictionary<WString, TokenSymbol*>;
 			protected:
 				MappedOwning<TokenSymbol>	tokens;
 				TokenMap					tokensByDisplayText;
 				ParserSymbolManager&		global;
 
+				TokenSymbol*				CreateTokenInternal(
+												const WString& name, const WString& regex, const WString* replacer, bool discarded,
+												ParsingTextRange regexRange, ParsingTextRange replacerRange,
+												const collections::List<vint>& regexSourceOffsets = {});
+
 			public:
 				LexerSymbolManager(ParserSymbolManager& _global);
 
 				TokenSymbol*				CreateToken(const WString& _name, const WString& _regex, ParsingTextRange codeRange = {});
 				TokenSymbol*				CreateDiscardedToken(const WString& _name, const WString& _regex, ParsingTextRange codeRange = {});
+
+				TokenSymbol*				CreateExtendedToken(const WString& _name, const WString& _regex, const WString& _replacer, ParsingTextRange codeRange = {});
+				TokenSymbol*				CreateDiscardedExtendedToken(const WString& _name, const WString& _regex, const WString& _replacer, ParsingTextRange codeRange = {});
+				collections::LazyList<regex::RegexTokenDefinition> TokenDefinitions() const;
 
 				const ParserSymbolManager&	Global() const { return global; }
 				const auto&					Tokens() const { return tokens.map; }
@@ -1823,6 +1839,7 @@ namespace vl::glr::parsergen
 	class GlrClass : public GlrType, vl::reflection::Description<GlrClass>
 	{
 	public:
+		vl::glr::ParsingToken attSealed;
 		vl::glr::ParsingToken attAmbiguous;
 		vl::glr::ParsingToken baseClass;
 		vl::collections::List<vl::Ptr<GlrClassProp>> props;
@@ -1896,6 +1913,7 @@ namespace vl::glr::parsergen::builder
 	{
 	public:
 		MakeClass& attAmbiguous(const vl::WString& value);
+		MakeClass& attSealed(const vl::WString& value);
 		MakeClass& baseClass(const vl::WString& value);
 		MakeClass& props(const vl::Ptr<GlrClassProp>& value);
 		MakeClass& attPublic(const vl::WString& value);
@@ -2209,51 +2227,52 @@ namespace vl::glr::parsergen
 		Assignment_value = 6,
 		AstFile_types = 7,
 		Class_attAmbiguous = 8,
-		Class_baseClass = 9,
-		Class_props = 10,
-		ClassProp_name = 11,
-		ClassProp_propType = 12,
-		ClassProp_propTypeName = 13,
-		CreateClause_assignments = 14,
-		CreateClause_syntax = 15,
-		CreateClause_type = 16,
-		Enum_items = 17,
-		EnumItem_name = 18,
-		LoopSyntax_delimiter = 19,
-		LoopSyntax_syntax = 20,
-		NotCondition_condition = 21,
-		OptionalSyntax_priority = 22,
-		OptionalSyntax_syntax = 23,
-		OrCondition_first = 24,
-		OrCondition_second = 25,
-		PartialClause_assignments = 26,
-		PartialClause_syntax = 27,
-		PartialClause_type = 28,
-		PushConditionSyntax_switches = 29,
-		PushConditionSyntax_syntax = 30,
-		RefCondition_name = 31,
-		RefSyntax_field = 32,
-		RefSyntax_literal = 33,
-		RefSyntax_refType = 34,
-		ReuseClause_assignments = 35,
-		ReuseClause_syntax = 36,
-		Rule_attParser = 37,
-		Rule_attPublic = 38,
-		Rule_clauses = 39,
-		Rule_name = 40,
-		Rule_type = 41,
-		SequenceSyntax_first = 42,
-		SequenceSyntax_second = 43,
-		SwitchItem_name = 44,
-		SwitchItem_value = 45,
-		SyntaxFile_rules = 46,
-		SyntaxFile_switches = 47,
-		TestConditionBranch_condition = 48,
-		TestConditionBranch_syntax = 49,
-		TestConditionSyntax_branches = 50,
-		Type_attPublic = 51,
-		Type_name = 52,
-		UseSyntax_name = 53,
+		Class_attSealed = 9,
+		Class_baseClass = 10,
+		Class_props = 11,
+		ClassProp_name = 12,
+		ClassProp_propType = 13,
+		ClassProp_propTypeName = 14,
+		CreateClause_assignments = 15,
+		CreateClause_syntax = 16,
+		CreateClause_type = 17,
+		Enum_items = 18,
+		EnumItem_name = 19,
+		LoopSyntax_delimiter = 20,
+		LoopSyntax_syntax = 21,
+		NotCondition_condition = 22,
+		OptionalSyntax_priority = 23,
+		OptionalSyntax_syntax = 24,
+		OrCondition_first = 25,
+		OrCondition_second = 26,
+		PartialClause_assignments = 27,
+		PartialClause_syntax = 28,
+		PartialClause_type = 29,
+		PushConditionSyntax_switches = 30,
+		PushConditionSyntax_syntax = 31,
+		RefCondition_name = 32,
+		RefSyntax_field = 33,
+		RefSyntax_literal = 34,
+		RefSyntax_refType = 35,
+		ReuseClause_assignments = 36,
+		ReuseClause_syntax = 37,
+		Rule_attParser = 38,
+		Rule_attPublic = 39,
+		Rule_clauses = 40,
+		Rule_name = 41,
+		Rule_type = 42,
+		SequenceSyntax_first = 43,
+		SequenceSyntax_second = 44,
+		SwitchItem_name = 45,
+		SwitchItem_value = 46,
+		SyntaxFile_rules = 47,
+		SyntaxFile_switches = 48,
+		TestConditionBranch_condition = 49,
+		TestConditionBranch_syntax = 50,
+		TestConditionSyntax_branches = 51,
+		Type_attPublic = 52,
+		Type_name = 53,
+		UseSyntax_name = 54,
 	};
 
 	extern const wchar_t* ParserGenTypeName(ParserGenClasses type);
@@ -2325,13 +2344,15 @@ namespace vl::glr::parsergen
 		CONDITIONAL_LITERAL = 32,
 		SPACE = 33,
 		COMMENT = 34,
+		ATT_SEALED = 35,
 	};
 
-	constexpr vl::vint ParserGenTokenCount = 35;
+	constexpr vl::vint ParserGenTokenCount = 36;
 	extern bool ParserGenTokenDeleter(vl::vint token);
 	extern const wchar_t* ParserGenTokenId(ParserGenTokens token);
 	extern const wchar_t* ParserGenTokenDisplayText(ParserGenTokens token);
 	extern const wchar_t* ParserGenTokenRegex(ParserGenTokens token);
+	extern const wchar_t* ParserGenTokenEnding(ParserGenTokens token);
 	extern void ParserGenLexerData(vl::stream::IStream& outputStream);
 }
 #endif
@@ -2410,8 +2431,8 @@ namespace vl::glr::parsergen
 		Enum = 4,
 		classProp = 12,
 		Class = 23,
-		Type = 34,
-		File = 38,
+		Type = 35,
+		File = 39,
 	};
 
 	const wchar_t* TypeParserRuleName(vl::vint index);
@@ -2526,7 +2547,7 @@ EdgeSymbol
 				Epsilon,						// No input is needed to execute this edge.
 				PrefixMergeRule,				// Rule transition that created from accumulated transitions, it is a temporarily mark and will be converted back to Rule, during prefix-merge process
 				PrefixMergeDiscardedRule,		// Rule transition that leads accmuulated transitions, converted to PrefixMergeDiscardedRule during prefix-merge process
-				CrossReferencedToken,			// Token transition that created from accumulated transitions, it is a temporarily mark and will be converted back to Token, during cross-reference process
+				CrossReferencedToken,			// Token shortcut made from accumulated transitions. Converted to Token after prefix merge or cross-reference finishes.
 
 				Ending,							// An epsilon edge that reduces the current rule.
 				LeftRec,						// An epsilon edge that reduces the current rule, which is the first input of one of its left recursive clause.
@@ -2684,6 +2705,7 @@ SyntaxSymbolManager
 				MappedOwning<RuleSymbol>						rules;
 				StateList										states;
 				EdgeList										edges;
+				collections::List<StateSymbol*>					compactStateOrder;
 				ParserSymbolManager&							global;
 				SyntaxPhase										phase = SyntaxPhase::EpsilonNFA;
 
@@ -2867,9 +2889,7 @@ namespace vl
 					{
 						if (!cachedLexer)
 						{
-							auto tokens = From(lexerManager.TokenOrder())
-								.Select([&](const WString& name) { return lexerManager.Tokens()[name]->regex; });
-							cachedLexer = Ptr(new regex::RegexLexer(tokens));
+							cachedLexer = Ptr(new regex::RegexLexer(lexerManager.TokenDefinitions()));
 						}
 						return *cachedLexer.Obj();
 					}
@@ -2878,12 +2898,14 @@ namespace vl
 				using SwitchMap = collections::Dictionary<WString, collections::Pair<bool, GlrSwitchItem*>>;
 				using RuleSwitchMap = collections::Group<RuleSymbol*, WString>;
 				using ClauseSwitchMap = collections::Group<GlrClause*, WString>;
+				using RuleSymbolSet = collections::SortedList<RuleSymbol*>;
 
 				struct VisitorSwitchContext
 				{
 					SwitchMap							switches;
 					ClauseSwitchMap						clauseAffectedSwitches;								// GlrClause -> all switches that affect how it parses
 					RuleSwitchMap						ruleAffectedSwitches;								// RuleSymbol -> all switches that affect how it parses
+					RuleSymbolSet						referencedAffectedRules;							// Affected rules referenced even in disabled branches
 				};
 			}
 

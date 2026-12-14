@@ -82,6 +82,27 @@ namespace vl::presentation::instancequery
 		return 0 <= index && index < GuiInstanceQueryTokenCount ? results[index] : nullptr;
 	}
 
+	const wchar_t* GuiInstanceQueryTokenEnding(GuiInstanceQueryTokens token)
+	{
+		static const wchar_t* results[] = {
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+		};
+		vl::vint index = (vl::vint)token;
+		return 0 <= index && index < GuiInstanceQueryTokenCount ? results[index] : nullptr;
+	}
+
 	void GuiInstanceQueryLexerData(vl::stream::IStream& outputStream)
 	{
 		static const vl::vint dataLength = 232; // 1450 bytes before compressing

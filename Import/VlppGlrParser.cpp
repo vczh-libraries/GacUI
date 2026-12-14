@@ -2895,6 +2895,26 @@ namespace vl::glr::json
 		return 0 <= index && index < JsonTokenCount ? results[index] : nullptr;
 	}
 
+	const wchar_t* JsonTokenEnding(JsonTokens token)
+	{
+		static const wchar_t* results[] = {
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+		};
+		vl::vint index = (vl::vint)token;
+		return 0 <= index && index < JsonTokenCount ? results[index] : nullptr;
+	}
+
 	void JsonLexerData(vl::stream::IStream& outputStream)
 	{
 		static const vl::vint dataLength = 797; // 8654 bytes before compressing
@@ -5076,40 +5096,36 @@ IterateStackWithDependency
 				NEW_MERGE_STACK_MAGIC_COUNTER;
 				auto stackMagicCounter = MergeStack_MagicCounter;
 
-				// traverse through all stacks
+				// Shared fields can be reached at different depths. Finish each dependency
+				// before its owner, even if another path reaches it in fewer steps.
+				List<Pair<InsExec_Stack*, Ref<InsExec_StackRefLink>>> visiting;
+				auto visit = [&](InsExec_Stack* stack)
+				{
+					if (stack->mergeCounter == stackMagicCounter) return;
+					stack->mergeCounter = stackMagicCounter;
+					visiting.Add({ stack, stack->*dependencies });
+				};
+
 				auto currentStackRef = firstStack;
 				while (currentStackRef != nullref)
 				{
 					auto currentStack = GetInsExec_Stack(currentStackRef);
 					currentStackRef = currentStack->previous;
-					if (currentStack->mergeCounter == stackMagicCounter) continue;
-					currentStack->mergeCounter = stackMagicCounter;
-
-					List<InsExec_Stack*> indirectStacks;
-					indirectStacks.Add(currentStack);
-
-					// list all untouched dependencies in order, skipped processed ones
-					for (vint i = 0; i < indirectStacks.Count(); i++)
+					visit(currentStack);
+					while (visiting.Count() > 0)
 					{
-						auto stack = indirectStacks[i];
-						auto currentInsRefLink = stack->*dependencies;
-						while (currentInsRefLink != nullref)
+						auto&& [stack, next] = visiting[visiting.Count() - 1];
+						if (next == nullref)
 						{
-							auto insRefLink = GetInsExec_StackRefLink(currentInsRefLink);
-							currentInsRefLink = insRefLink->previous;
-
-							auto useFromStack = GetInsExec_Stack(insRefLink->id);
-							if (useFromStack->mergeCounter == stackMagicCounter) continue;
-							useFromStack->mergeCounter = stackMagicCounter;
-							indirectStacks.Add(useFromStack);
+							callback(stack);
+							visiting.RemoveAt(visiting.Count() - 1);
 						}
-					}
-
-					// process all listed stacks
-					for (vint i = indirectStacks.Count() - 1; i >= 0; i--)
-					{
-						auto stack = indirectStacks[i];
-						callback(stack);
+						else
+						{
+							auto link = GetInsExec_StackRefLink(next);
+							next = link->previous;
+							visit(GetInsExec_Stack(link->id));
+						}
 					}
 				}
 			}
@@ -5304,8 +5320,6 @@ ResolveAmbiguity
 .\TRACEMANAGER\TMRA_BUILDEXECUTIONORDER.CPP
 ***********************************************************************/
 
-#define DEFINE_EXECUTION_STEP_CONTEXT ExecutionStep*& root, ExecutionStep*& firstLeaf, ExecutionStep*& currentStep, ExecutionStep*& currentLeaf
-#define PASS_EXECUTION_STEP_CONTEXT root, firstLeaf, currentStep, currentLeaf
 
 namespace vl
 {
@@ -5408,7 +5422,7 @@ ExecutionStep Operations
 						{
 							walkingStep = GetExecutionStep(walkingStep->parent);
 
-							if (walkingStep->visitCount++ == walkingStep->copyCount)
+							if (++walkingStep->visitCount == walkingStep->copyCount)
 							{
 								leafList.first = walkingStep;
 							}
@@ -5514,332 +5528,37 @@ CreateResolveAmbiguityStep
 			}
 
 /***********************************************************************
-CollectNestedAmbiguities
+CollectAmbiguityPaths
 ***********************************************************************/
 
-			Ptr<TraceManager::NestedAmbiguityInfo> TraceManager::CollectNestedAmbiguities(TraceAmbiguity* ta)
+			void TraceManager::CollectAmbiguityPaths(BSL_Guidance& paths, Trace* first, BSL_Guidance* enclosing, Trace* exclude)
 			{
-				auto taFirst = GetTrace(ta->firstTrace);
-				auto taBranch = GetTrace(ta->branchTrace);
-
-				Ptr<NestedAmbiguityInfo> nestedTas;
+				// A forward segment is either a merge or the unique successor edge
+				// of a fork. Walk each segment backwards once, skipping its interior.
+				auto begin = GetTrace(GetTraceExec(first->traceExecRef)->branchData.forwardTrace);
+				List<Trace*> pending;
+				pending.Add(GetTrace(paths.active->lastTrace));
+				while (pending.Count())
 				{
-					auto criticalTrace = taFirst;
-					while (criticalTrace && criticalTrace->traceExecRef <= taBranch->traceExecRef)
-					{
-						auto criticalTraceExec = GetTraceExec(criticalTrace->traceExecRef);
-						if (criticalTraceExec->ambiguityBegins != nullref)
-						{
-							auto taLink = GetTraceAmbiguityLink(criticalTraceExec->ambiguityBegins);
-							auto nestedTa = GetTraceAmbiguity(taLink->ambiguity);
-							if (nestedTa != ta)
-							{
-								auto nestedTaLast = GetTrace(nestedTa->lastTrace);
-								if (nestedTaLast->traceExecRef > taBranch->traceExecRef)
-								{
-									if (!nestedTas) nestedTas = Ptr(new NestedAmbiguityInfo);
-									nestedTas->nestedAmbiguities.Add(nestedTa);
-								}
-								else
-								{
-									criticalTrace = GetTrace(nestedTa->mergeTrace);
-									continue;
-								}
-							}
-						}
+					auto trace = pending[pending.Count() - 1];
+					pending.RemoveAt(pending.Count() - 1);
+					auto segment = GetTraceExec(trace->traceExecRef)->branchData.forwardTrace;
+					if (segment == exclude || paths.segments.Contains(segment.handle)) continue;
+					if (enclosing && !enclosing->segments.Contains(segment.handle)) continue;
+					auto head = GetTrace(segment);
+					if (head->traceExecRef < begin->traceExecRef) continue;
+					paths.segments.Add(segment.handle);
+					if (segment == begin) continue;
 
-						auto criticalRef = criticalTraceExec->nextAmbiguityCriticalTrace;
-						criticalTrace = criticalRef == nullref ? nullptr : GetTrace(criticalRef);
+					// This includes earlier merges in the overridedAmbiguity chain.
+					auto predecessor = head->predecessors.first;
+					while (predecessor != nullref)
+					{
+						auto prev = GetTrace(predecessor);
+						pending.Add(prev);
+						predecessor = prev->predecessors.siblingNext;
 					}
 				}
-
-				if (nestedTas)
-				{
-					nestedTas->branchTraces.Add(GetTrace(ta->branchTrace), ta);
-					for (auto nestedTa : nestedTas->nestedAmbiguities)
-					{
-						auto branchTrace = GetTrace(nestedTa->branchTrace);
-						nestedTas->branchTraces.Add(branchTrace, nestedTa);
-					}
-
-					for (auto nestedTa : nestedTas->nestedAmbiguities)
-					{
-						auto currentTraceRef = nestedTa->branchTrace;
-						while (currentTraceRef != nullref)
-						{
-							auto currentTrace = GetTrace(currentTraceRef);
-							if (currentTrace->traceExecRef < taFirst->traceExecRef)
-							{
-								break;
-							}
-
-							if (currentTrace->successors.siblingNext != currentTrace->successors.siblingPrev)
-							{
-								auto predecessor = GetTrace(currentTrace->predecessors.first);
-								if (nestedTas->branchTraces.Keys().Contains(predecessor))
-								{
-									nestedTas->branchSelections.Add(nestedTa, currentTrace);
-								}
-							}
-
-							auto currentTraceExec = GetTraceExec(currentTrace->traceExecRef);
-							if (currentTraceExec->branchData.forwardTrace == currentTrace)
-							{
-								currentTraceRef = currentTrace->predecessors.first;
-							}
-							else
-							{
-								currentTraceRef = currentTraceExec->branchData.forwardTrace;
-							}
-						}
-					}
-				}
-
-				return nestedTas;
-			}
-
-/***********************************************************************
-BuildStepLeafsForAmbiguityBranch
-***********************************************************************/
-
-			void TraceManager::BuildStepLeafsForAmbiguityBranch(
-				TraceAmbiguity* ta,
-				ExecutionStep* lastSharedStep,
-				Trace* ambiguityBranchStartTrace,
-				vint32_t* ambiguityBranchStartIns,
-				ExecutionStepTree& ambiguityStepTree)
-			{
-				auto taFirst = GetTrace(ta->firstTrace);
-				auto taLast = GetTrace(ta->lastTrace);
-				auto taMerge = GetTrace(ta->mergeTrace);
-				auto taFirstExec = GetTraceExec(taFirst->traceExecRef);
-				auto taLastExec = GetTraceExec(taLast->traceExecRef);
-				auto taMergeExec = GetTraceExec(taMerge->traceExecRef);
-				vint32_t prefixExtra = ta->prefix - taFirstExec->insLists.countAll;
-				vint32_t postfixExtra = ta->postfix - taLastExec->insLists.countAll;
-
-				ExecutionStepLinkedList branchList;
-				// Execute the branch
-				{
-					Trace* rawBranchTrace = nullptr;
-					auto steps = BuildStepListUntilFirstRawBranchTrace(
-						ambiguityBranchStartTrace,
-						ambiguityBranchStartIns ? *ambiguityBranchStartIns : (prefixExtra <= 0 ? 0 : prefixExtra),
-						taMerge,
-						(taMergeExec->insLists.countAll - 1 - (postfixExtra <= 0 ? 0 : postfixExtra)),
-						nullptr,
-						&rawBranchTrace
-					);
-
-					if (rawBranchTrace)
-					{
-						if (steps.first)
-						{
-							steps.first->parent = lastSharedStep;
-						}
-
-						auto successorId = rawBranchTrace->successors.first;
-						while (successorId != nullref)
-						{
-							auto successor = GetTrace(successorId);
-							successorId = successor->successors.siblingNext;
-							BuildStepLeafsForAmbiguityBranch(ta, (steps.first ? steps.last : lastSharedStep), successor, nullptr, ambiguityStepTree);
-						}
-						return;
-					}
-					AppendStepsAfterList(steps, branchList);
-				}
-
-				// Execute from taMerge to taLast
-				if (postfixExtra < 0)
-				{
-					auto steps = BuildStepList(
-						taMerge,
-						0,
-						taLast,
-						-postfixExtra - 1,
-						nullptr
-					);
-					AppendStepsAfterList(steps, branchList);
-				}
-
-				// Append RA_BRANCH
-				{
-					auto step = GetExecutionStep(executionSteps.Allocate());
-					step->type = ExecutionType::RA_Branch;
-					step->et_ra.trace = taLast->allocatedIndex;
-					step->et_ra.type = -1;
-					AppendStepsAfterList({ step,step }, branchList);
-				}
-
-				branchList.first->parent = lastSharedStep;
-				AppendLeafToTree(branchList.last, ambiguityStepTree);
-			}
-
-/***********************************************************************
-BuildStepLeafsForNestedAmbiguityBranch
-***********************************************************************/
-
-			void TraceManager::BuildStepLeafsForNestedAmbiguityBranch(
-				TraceAmbiguity* ta,
-				ExecutionStep* lastSharedStep,
-				BSLA_Guidance* guidance,
-				ExecutionStepTree& ambiguityStepTree)
-			{
-				ExecutionStepLinkedList stepsBeforeBranch;
-				auto nta = guidance->nestedTas->nestedAmbiguities[guidance->nextAmbiguityIndex];
-
-				auto taFirst = GetTrace(ta->firstTrace);
-				auto ntaFirst = GetTrace(nta->firstTrace);
-
-				// Execute from taFirst until the nested TraceAmbiguity
-				{
-					auto ntaFirst = GetTrace(nta->firstTrace);
-					auto steps = BuildStepList(
-						taFirst,
-						ta->prefix,
-						ntaFirst,
-						-1,
-						nullptr
-					);
-					AppendStepsAfterList(steps, stepsBeforeBranch);
-				}
-
-				// Execute the nested TraceAmbiguity
-				Trace* currentTrace = ntaFirst;
-				vint32_t currentIns = 0;
-				{
-					auto steps = BuildStepListThroughAmbiguity(
-						currentTrace,
-						currentIns,
-						nta,
-						guidance
-					);
-					AppendStepsAfterList(steps, stepsBeforeBranch);
-				}
-
-
-				// Execute the rest
-				stepsBeforeBranch.first->parent = lastSharedStep;
-				lastSharedStep = stepsBeforeBranch.last;
-				BuildStepLeafsForAmbiguityBranch(
-					ta,
-					lastSharedStep,
-					currentTrace,
-					&currentIns,
-					ambiguityStepTree
-				);
-			}
-
-/***********************************************************************
-BuildStepListForAmbiguity
-***********************************************************************/
-
-			ExecutionStepLinkedList TraceManager::BuildStepListForAmbiguity(
-				TraceAmbiguity* ta,
-				BSLA_Guidance* guidance)
-			{
-				BSLA_Guidance DoNotUse_BSLA_Guidance;
-				BSL_Guidance DoNotUse_BSL_Guidance;
-
-				ExecutionStepLinkedList result;
-				auto taFirst = GetTrace(ta->firstTrace);
-				auto taBranch = GetTrace(ta->branchTrace);
-				auto taFirstExec = GetTraceExec(taFirst->traceExecRef);
-				auto taBranchExec = GetTraceExec(taBranch->traceExecRef);
-				vint32_t prefixExtra = ta->prefix - taFirstExec->insLists.countAll;
-
-				// Find the first nested TraceAmbiguity between taFirst and taBranch
-				bool currentAmbiguityIsNested = guidance != nullptr;
-				if (!guidance && (DoNotUse_BSLA_Guidance.nestedTas = CollectNestedAmbiguities(ta)))
-				{
-					guidance = &DoNotUse_BSLA_Guidance;
-				}
-
-				if (currentAmbiguityIsNested)
-				{
-					guidance->nextAmbiguityIndex++;
-				}
-				bool nestedAmbiguityAvailable = guidance && guidance->nextAmbiguityIndex < guidance->nestedTas->nestedAmbiguities.Count();
-
-				// Append RA_BEGIN
-				{
-					auto step = GetExecutionStep(executionSteps.Allocate());
-					step->type = ExecutionType::RA_Begin;
-					step->et_ra.trace = taFirst->allocatedIndex;
-					step->et_ra.type = -1;
-					AppendStepsAfterList({ step,step }, result);
-				}
-
-				{
-					ExecutionStepTree branchSteps;
-					// If there is a nested TraceAmbiguity, Execute it first
-					if (nestedAmbiguityAvailable)
-					{
-						BuildStepLeafsForNestedAmbiguityBranch(ta, nullptr, guidance, branchSteps);
-					}
-
-					ExecutionStepLinkedList sharedSteps;
-					// Execute from taFirst to taBranch
-					if (prefixExtra < 0)
-					{
-						if (guidance)
-						{
-							DoNotUse_BSL_Guidance = {
-								(currentAmbiguityIsNested ? &guidance->nestedTas->branchSelections[ta] : nullptr),
-								&guidance->nestedTas->nestedAmbiguities,
-							};
-						}
-						sharedSteps = BuildStepList(
-							taFirst,
-							ta->prefix,
-							taBranch,
-							taBranchExec->insLists.countAll - 1,
-							(guidance ? &DoNotUse_BSL_Guidance : nullptr)
-						);
-					}
-
-					// Nested TraceAmbiguity is not implemented, so all successors of taBranch are needed
-					auto successorId = taBranch->successors.first;
-					while (successorId != nullref)
-					{
-						auto successor = GetTrace(successorId);
-						successorId = successor->successors.siblingNext;
-
-						if (guidance)
-						{
-							// Skip visited branches
-							for (vint i = guidance->nextAmbiguityIndex; i < guidance->nestedTas->nestedAmbiguities.Count(); i++)
-							{
-								auto nta = guidance->nestedTas->nestedAmbiguities[i];
-								for (auto selection : guidance->nestedTas->branchSelections[nta])
-								{
-									if (selection == successor)
-									{
-										goto SKIP_CURRENT_SUCCESSOR;
-									}
-								}
-							}
-						}
-						BuildStepLeafsForAmbiguityBranch(ta, sharedSteps.last, successor, nullptr, branchSteps);
-					SKIP_CURRENT_SUCCESSOR:;
-					}
-
-					AppendStepsAfterList(ConvertStepTreeToList(branchSteps), result);
-				}
-
-				if (currentAmbiguityIsNested)
-				{
-					guidance->nextAmbiguityIndex--;
-				}
-
-				// Append RA_END
-				{
-					auto step = CreateResolveAmbiguityStep(ta);
-					AppendStepsAfterList({ step,step }, result);
-				}
-
-				return result;
 			}
 
 /***********************************************************************
@@ -5850,7 +5569,7 @@ BuildStepListThroughAmbiguity
 				Trace*& currentTrace,
 				vint32_t& currentIns,
 				TraceAmbiguity* ta,
-				BSLA_Guidance* guidance
+				BSL_Guidance* enclosing
 			)
 			{
 				ExecutionStepLinkedList result;
@@ -5862,7 +5581,10 @@ BuildStepListThroughAmbiguity
 				vint32_t prefixExtra = ta->prefix - taFirstExec->insLists.countAll;
 				vint32_t postfixExtra = ta->postfix - taLastExec->insLists.countAll;
 
-				if (currentTrace->traceExecRef < taFirst->traceExecRef || currentIns < ta->prefix)
+				// A nested prefix can start inside the same group of successor instructions.
+				auto firstCount = taFirstExec->insLists.countAll;
+				auto consumed = currentTrace == taFirst && currentIns > firstCount ? currentIns - firstCount : 0;
+				if (currentTrace != taFirst || (currentIns < firstCount && currentIns < ta->prefix))
 				{
 					auto step = GetExecutionStep(executionSteps.Allocate());
 					step->et_i.startTrace = currentTrace->allocatedIndex;
@@ -5891,22 +5613,47 @@ BuildStepListThroughAmbiguity
 					AppendStepsAfterList({ step, step }, result);
 				}
 
-				if (prefixExtra > 0)
+				ExecutionStepTree branches;
+				BSL_Guidance paths{ ta,branches };
+				auto successor = taFirst->successors.first;
+				if (enclosing)
 				{
-					// at the moment taFirst should be taBranch
-					// TraceAmbiguity begins at each successors of taBranch, instead of before taBranch
-					auto taFirstSuccessor = GetTrace(taFirst->successors.first);
-					auto step = GetExecutionStep(executionSteps.Allocate());
-					step->et_i.startTrace = taFirstSuccessor->allocatedIndex;
-					step->et_i.startIns = 0;
-					step->et_i.endTrace = taFirstSuccessor->allocatedIndex;
-					step->et_i.endIns = prefixExtra - 1;
-					AppendStepsAfterList({ step, step }, result);
+					CollectAmbiguityPaths(paths, taFirst, enclosing, nullptr);
+					if (prefixExtra >= 0)
+					{
+						while (successor != nullref && !paths.segments.Contains(successor.handle))
+						{
+							successor = GetTrace(successor)->successors.siblingNext;
+						}
+						if (successor == nullref)
+						{
+							throw TraceException(*this, ta, nullptr, TRACE_MAMAGER_PHRASE, L"No successor leads to the ambiguity merge.");
+						}
+					}
 				}
 
-				// Execute the next TraceAmbiguity
-				auto taSteps = BuildStepListForAmbiguity(ta, guidance);
-				AppendStepsAfterList(taSteps, result);
+				if (prefixExtra > consumed)
+				{
+					auto step = GetExecutionStep(executionSteps.Allocate());
+					step->et_i = { successor.handle,consumed,successor.handle,prefixExtra - 1 };
+					AppendStepsAfterList({ step,step }, result);
+				}
+
+				// A prefix ending on the fork belongs to the surrounding object.
+				auto begin = GetExecutionStep(executionSteps.Allocate());
+				begin->type = ExecutionType::RA_Begin;
+				begin->et_ra.trace = prefixExtra < 0 ? taFirst->allocatedIndex : successor.handle;
+				begin->et_ra.type = -1;
+				AppendStepsAfterList({ begin,begin }, result);
+
+				BuildStepList(taFirst, ta->prefix, taLast, -postfixExtra - 1, &paths);
+				if (!branches.firstLeaf || branches.firstLeaf == branches.lastLeaf)
+				{
+					throw TraceException(*this, ta, nullptr, TRACE_MAMAGER_PHRASE, L"Missing ambiguity branches.");
+				}
+				AppendStepsAfterList(ConvertStepTreeToList(branches), result);
+				auto end = CreateResolveAmbiguityStep(ta);
+				AppendStepsAfterList({ end,end }, result);
 
 				// Step (currentTrace, currentIns) forward to right after TraceAmbiguity
 				if (postfixExtra > 0)
@@ -5923,28 +5670,8 @@ BuildStepListThroughAmbiguity
 					AppendStepsAfterList({ step, step }, result);
 				}
 
-				if (ta->postfix == 0)
-				{
-					if (taLast->successors.first == nullref)
-					{
-						currentTrace = nullptr;
-					}
-					else if (taLast->successors.first != taLast->successors.last)
-					{
-						throw TraceException(*this, ta, nullptr, TRACE_MAMAGER_PHRASE, L"The postfix of the TraceAmbiguity is 0, but its lastTrace is a branch trace.");
-					}
-					else
-					{
-						currentTrace = GetTrace(taLast->successors.first);
-						currentIns = 0;
-					}
-				}
-				else
-				{
-					currentTrace = taLast;
-					currentIns = -(postfixExtra <= 0 ? postfixExtra : 0);
-				}
-
+				currentTrace = taLast;
+				currentIns = postfixExtra < 0 ? -postfixExtra : 0;
 				return result;
 			}
 
@@ -5952,203 +5679,171 @@ BuildStepListThroughAmbiguity
 BuildStepList
 ***********************************************************************/
 
-			ExecutionStepLinkedList TraceManager::BuildStepListUntilFirstRawBranchTrace(
-				Trace* startTrace,
-				vint32_t startIns,
-				Trace* endTrace,
-				vint32_t endIns,
-				BSL_Guidance* guidance,
-				Trace** rawBranchTrace)
-			{
-				ExecutionStepLinkedList result;
-				Trace* currentTrace = startTrace;
-				vint32_t currentIns = startIns;
-
-				while (currentTrace)
-				{
-					auto currentTraceExec = GetTraceExec(currentTrace->traceExecRef);
-
-					// Find the next critical trace
-					Trace* criticalTrace = nullptr;
-					if (currentTraceExec->nextAmbiguityCriticalTrace != nullref)
-					{
-						criticalTrace = currentTrace;
-					}
-					else
-					{
-						criticalTrace = GetTrace(currentTraceExec->branchData.forwardTrace);
-					}
-
-					while (criticalTrace && criticalTrace->traceExecRef <= currentTrace->traceExecRef)
-					{
-						auto nextRef = GetTraceExec(criticalTrace->traceExecRef)->nextAmbiguityCriticalTrace;
-						if (nextRef == nullref)
-						{
-							if (criticalTrace->successors.first != criticalTrace->successors.last)
-							{
-								// When there is no more next critical trace before a branch trace
-								auto criticalTraceExec = GetTraceExec(criticalTrace->traceExecRef);
-								if (criticalTraceExec->ambiguityBegins != nullref)
-								{
-									// If it is associated with a TraceAmbiguity, it is a critical trace we are looking for
-									break;
-								}
-								throw TraceException(*this, currentTrace, nullptr, TRACE_MAMAGER_PHRASE, L"Failed to find a TraceAmbiguity between this trace and the next branch trace.");
-							}
-							else
-							{
-								// When there is no more next critical trace, we are about to reach the end
-								// Ignore the current critical trace, stop searching, just run through the end
-								goto NO_CRITICAL_TRACE;
-							}
-						}
-
-						// When it runs past (endTrace, endIns)
-						// Ignore the current critical trace, stop searching, just run through the end
-						criticalTrace = nextRef == nullref ? nullptr : GetTrace(nextRef);
-						if (criticalTrace->traceExecRef >= endTrace->traceExecRef)
-						{
-							goto NO_CRITICAL_TRACE;
-						}
-						else if (endIns < 0 && criticalTrace->successors.first == endTrace)
-						{
-							goto NO_CRITICAL_TRACE;
-						}
-					}
-
-					// If the current critical trace is associated with a TraceAmbiguity
-					// and the TraceAmbiguity is what configured to skip
-					// treat it as an ordinary trace
-					auto criticalTraceExec = GetTraceExec(criticalTrace->traceExecRef);
-					bool ignoreCriticalAmgiguity = false;
-					if (guidance && guidance->ambiguitiesToSkip && criticalTraceExec->ambiguityBegins != nullref)
-					{
-						auto ta = GetTraceAmbiguity(GetTraceAmbiguityLink(criticalTraceExec->ambiguityBegins)->ambiguity);
-						for (auto nestedTa : *guidance->ambiguitiesToSkip)
-						{
-							if (nestedTa == ta)
-							{
-								ignoreCriticalAmgiguity = true;
-								break;
-							}
-						}
-					}
-
-					if (ignoreCriticalAmgiguity || criticalTraceExec->ambiguityBegins == nullref)
-					{
-						// If the current critical trace is a branch trace
-						// and there is a specified successor to execute
-						// treat it as an ordinary trace
-						// otherwise, exit properly
-						Trace* specifieidBranchSelection = nullptr;
-						if (criticalTrace->successors.first != criticalTrace->successors.last)
-						{
-							if (guidance && guidance->branchSelections)
-							{
-								for (auto selection : *guidance->branchSelections)
-								{
-									if (criticalTrace == selection->predecessors.first)
-									{
-										specifieidBranchSelection = selection;
-										break;
-									}
-								}
-							}
-
-							if (!specifieidBranchSelection)
-							{
-								if (rawBranchTrace)
-								{
-									*rawBranchTrace = criticalTrace;
-									endTrace = criticalTrace;
-									endIns = GetTraceExec(endTrace->traceExecRef)->insLists.countAll - 1;
-									goto NO_CRITICAL_TRACE;
-								}
-								else
-								{
-									throw TraceException(*this, currentTrace, criticalTrace, TRACE_MAMAGER_PHRASE, L"The next critical trace after the current trace is not associated with a TraceAmbiguity.");
-								}
-							}
-						}
-
-						// A critical trace could be a predecessor of a merge trace
-						// Execute until here and continue
-						auto step = GetExecutionStep(executionSteps.Allocate());
-						step->et_i.startTrace = currentTrace->allocatedIndex;
-						step->et_i.startIns = currentIns;
-						step->et_i.endTrace = criticalTrace->allocatedIndex;
-						step->et_i.endIns = criticalTraceExec->insLists.countAll - 1;
-						AppendStepsAfterList({ step, step }, result);
-
-						if(specifieidBranchSelection)
-						{
-							currentTrace = specifieidBranchSelection;
-						}
-						else if (criticalTrace->successors.first == nullref)
-						{
-							currentTrace = nullptr;
-						}
-						else
-						{
-							currentTrace = GetTrace(criticalTrace->successors.first);
-							currentIns = 0;
-						}
-						continue;
-					}
-
-					// Execute from (currentTrace, currentIns) until the next TraceAmbiguity
-					auto ta = GetTraceAmbiguity(GetTraceAmbiguityLink(criticalTraceExec->ambiguityBegins)->ambiguity);
-					auto steps = BuildStepListThroughAmbiguity(currentTrace, currentIns, ta, nullptr);
-					AppendStepsAfterList(steps, result);
-				}
-			NO_CRITICAL_TRACE:
-
-				if (endIns < 0 && endIns != GetTraceExec(endTrace->traceExecRef)->insLists.countAll - 1)
-				{
-					// The real endTrace is a predecessor of endTrace, but we need to find out which
-					auto realEndTrace = currentTrace;
-					while (realEndTrace->successors.first != endTrace)
-					{
-						realEndTrace = GetTrace(realEndTrace->successors.first);
-					}
-
-					auto realEndTraceExec = GetTraceExec(realEndTrace->traceExecRef);
-					endTrace = realEndTrace;
-					endIns = realEndTraceExec->insLists.countAll + endIns;
-				}
-
-				if (currentTrace)
-				{
-					if (
-						currentTrace->traceExecRef < endTrace->traceExecRef ||
-						(currentTrace->traceExecRef == endTrace->traceExecRef && currentIns <= endIns)
-						)
-					{
-						// Execute from (currentTrace, currentIns) to (endTrace, endIns)
-						auto step = GetExecutionStep(executionSteps.Allocate());
-						step->et_i.startTrace = currentTrace->allocatedIndex;
-						step->et_i.startIns = currentIns;
-						step->et_i.endTrace = endTrace->allocatedIndex;
-						step->et_i.endIns = endIns;
-						AppendStepsAfterList({ step, step }, result);
-					}
-					else
-					{
-						throw TraceException(*this, currentTrace, endTrace, TRACE_MAMAGER_PHRASE, L"BuildStepList corrupted with a currentTrace after startIns.");
-					}
-				}
-
-				return result;
-			}
-
 			ExecutionStepLinkedList TraceManager::BuildStepList(
 				Trace* startTrace,
 				vint32_t startIns,
 				Trace* endTrace,
 				vint32_t endIns,
-				BSL_Guidance* guidance)
+				BSL_Guidance* guidance,
+				ExecutionStep* parent)
 			{
-				return BuildStepListUntilFirstRawBranchTrace(startTrace, startIns, endTrace, endIns, guidance, nullptr);
+				ExecutionStepLinkedList result;
+				auto current = startTrace;
+				auto ins = startIns;
+				auto appendRange = [&](Trace* last, vint32_t lastIns)
+				{
+					if (current->traceExecRef > last->traceExecRef || (current == last && ins > lastIns + 1))
+					{
+						throw TraceException(*this, current, last, TRACE_MAMAGER_PHRASE, L"Execution range starts past its end.");
+					}
+					if (current == last && ins == lastIns + 1) return;
+					auto step = GetExecutionStep(executionSteps.Allocate());
+					step->et_i = { current->allocatedIndex,ins,last->allocatedIndex,lastIns };
+					AppendStepsAfterList({ step,step }, result);
+				};
+
+				while (current != endTrace)
+				{
+					auto exec = GetTraceExec(current->traceExecRef);
+					auto critical = exec->nextAmbiguityCriticalTrace != nullref ? current : GetTrace(exec->branchData.forwardTrace);
+					while (critical->traceExecRef < current->traceExecRef)
+					{
+						auto next = GetTraceExec(critical->traceExecRef)->nextAmbiguityCriticalTrace;
+						if (next == nullref) break;
+						critical = GetTrace(next);
+					}
+					if (critical->traceExecRef < current->traceExecRef || critical->traceExecRef >= endTrace->traceExecRef) break;
+
+					auto criticalExec = GetTraceExec(critical->traceExecRef);
+					TraceAmbiguity* nested = nullptr;
+					auto link = criticalExec->ambiguityBegins;
+					while (link != nullref)
+					{
+						auto entry = GetTraceAmbiguityLink(link);
+						link = entry->previous;
+						auto ta = GetTraceAmbiguity(entry->ambiguity);
+						// A shared prefix can contain the active region and other
+						// independent regions with the same start or fork.
+						if (guidance && ta == guidance->active) continue;
+						if (current == critical && ins > ta->prefix) continue;
+
+						// An intermediate merge can report the end of an object
+						// on a sibling arm, or beyond a later join. Only resolve
+						// independently if every path to that end goes through it.
+						auto last = GetTrace(ta->lastTrace);
+						auto merge = GetTrace(ta->mergeTrace);
+						auto segment = GetTrace(GetTraceExec(last->traceExecRef)->branchData.forwardTrace);
+						while (segment && segment->traceExecRef > merge->traceExecRef)
+						{
+							segment = StepForward(segment);
+						}
+						if (segment != merge) continue;
+						if (guidance)
+						{
+							if (last->traceExecRef >= endTrace->traceExecRef) continue;
+
+							// A merge immediately before the same result slot is
+							// another group of peer candidates for that slot.
+							if (ta->postfix == 0 && endIns == -1 && last->successorCount == 1 && last->successors.first == endTrace) continue;
+							if (guidance->segments.Count() == 0)
+							{
+								CollectAmbiguityPaths(*guidance, GetTrace(guidance->active->firstTrace), nullptr, nullptr);
+							}
+							if (!guidance->segments.Contains(ta->mergeTrace.handle)) continue;
+						}
+						nested = ta;
+						break;
+					}
+
+					if (nested)
+					{
+						if (guidance)
+						{
+							// Paths through the nested merge form one object. Replay
+							// the remaining paths with their own copy of this prefix.
+							BSL_Guidance bypass{ guidance->active,guidance->branches };
+							CollectAmbiguityPaths(bypass, critical, guidance, GetTrace(nested->mergeTrace));
+							if (bypass.segments.Contains(criticalExec->branchData.forwardTrace.handle))
+							{
+								if (result.first) result.first->parent = parent;
+								auto shared = result.last ? result.last : parent;
+								auto from = current;
+								auto fromIns = ins;
+								auto steps = BuildStepListThroughAmbiguity(current, ins, nested, guidance);
+								steps.first->parent = shared;
+								BuildStepList(current, ins, endTrace, endIns, guidance, steps.last);
+								BuildStepList(from, fromIns, endTrace, endIns, &bypass, shared);
+								return {};
+							}
+						}
+						auto steps = BuildStepListThroughAmbiguity(current, ins, nested, guidance);
+						AppendStepsAfterList(steps, result);
+						continue;
+					}
+
+					auto count = criticalExec->insLists.countAll;
+					if (critical->successorCount > 1)
+					{
+						if (!guidance)
+						{
+							throw TraceException(*this, current, critical, TRACE_MAMAGER_PHRASE, L"Unclaimed branch outside an ambiguity.");
+						}
+						auto extra = current == critical && ins > count ? ins - count : 0;
+						if (!extra) appendRange(critical, count - 1);
+						if (result.first) result.first->parent = parent;
+						auto successor = critical->successors.first;
+						bool found = false;
+						while (successor != nullref)
+						{
+							auto next = GetTrace(successor);
+							if (guidance->segments.Count() == 0 || guidance->segments.Contains(successor.handle))
+							{
+								found = true;
+								BuildStepList(next, extra, endTrace, endIns, guidance, result.last ? result.last : parent);
+							}
+							successor = next->successors.siblingNext;
+						}
+						if (!found)
+						{
+							throw TraceException(*this, critical, endTrace, TRACE_MAMAGER_PHRASE, L"No branch reaches the selected merge.");
+						}
+						return {};
+					}
+
+					if (critical->successors.first == nullref)
+					{
+						throw TraceException(*this, critical, endTrace, TRACE_MAMAGER_PHRASE, L"Missing successor before the end of an execution range.");
+					}
+					// A postfix shared by the predecessors ends on the selected
+					// incoming arm, even if the preceding segment contained forks.
+					if (endIns < -1 && critical->successors.first == endTrace)
+					{
+						endTrace = critical;
+						endIns += count;
+						break;
+					}
+					appendRange(critical, count - 1);
+					current = GetTrace(critical->successors.first);
+					ins = 0;
+				}
+
+				if (endIns < -1)
+				{
+					throw TraceException(*this, current, endTrace, TRACE_MAMAGER_PHRASE, L"Missing predecessor for an ambiguity postfix.");
+				}
+				appendRange(endTrace, endIns);
+				if (guidance)
+				{
+					auto leaf = GetExecutionStep(executionSteps.Allocate());
+					leaf->type = ExecutionType::RA_Branch;
+					leaf->et_ra.trace = guidance->active->lastTrace.handle;
+					leaf->et_ra.type = -1;
+					AppendStepsAfterList({ leaf,leaf }, result);
+					result.first->parent = parent;
+					AppendLeafToTree(leaf, guidance->branches);
+					return {};
+				}
+				return result;
 			}
 
 /***********************************************************************
@@ -6180,8 +5875,6 @@ BuildExecutionOrder
 	}
 }
 
-#undef PASS_EXECUTION_STEP_CONTEXT
-#undef DEFINE_EXECUTION_STEP_CONTEXT
 
 /***********************************************************************
 .\TRACEMANAGER\TMRA_CHECKMERGETRACES.CPP
@@ -6246,7 +5939,7 @@ CheckAmbiguityResolution
 				for (vint32_t i = 0; i < prefix; i++)
 				{
 					auto&& insBaseline = ReadInstruction(i, baselineTraceExec->insLists);
-					auto&& insComming = ReadInstruction(i, baselineTraceExec->insLists);
+					auto&& insComming = ReadInstruction(i, commingTraceExec->insLists);
 					if (insBaseline != insComming) return false;
 				}
 
@@ -6259,7 +5952,7 @@ CheckAmbiguityResolution
 				for (vint32_t i = 0; i < postfix; i++)
 				{
 					auto&& insBaseline = ReadInstruction(baselineTraceExec->insLists.countAll - i - 1, baselineTraceExec->insLists);
-					auto&& insComming = ReadInstruction(baselineTraceExec->insLists.countAll - i - 1, baselineTraceExec->insLists);
+					auto&& insComming = ReadInstruction(commingTraceExec->insLists.countAll - i - 1, commingTraceExec->insLists);
 					if (insBaseline != insComming) return false;
 				}
 
@@ -6274,7 +5967,7 @@ CheckAmbiguityResolution
 				// StackBegin that create objects must be
 				//   the same instruction in the same trace
 				//   in different trace
-				//     these traces share the same predecessor
+				//     these traces start at the same branch, possibly after empty continuations
 				//     prefix in these traces are the same
 				//
 				// StackEnd that end objects must be
@@ -6285,17 +5978,30 @@ CheckAmbiguityResolution
 
 				// initialize TraceAmbiguity
 				Trace* first = nullptr;
+				Trace* firstBranch = nullptr;
 				Trace* last = nullptr;
 				TraceExec* firstTraceExec = nullptr;
-				TraceExec* lastTraceExec = nullptr;
-
-				vint firstTraceCount = 0;
-				vint firstSameTraceCount = 0;
-				vint firstSamePredecessorCount = 0;
 
 				bool foundEndSame = false;
 				bool foundEndPostfix = false;
 				bool succeeded = false;
+
+				// A prefix-merged token can defer all AST work to a continuation.
+				// Only an empty prefix can start beyond the branch's direct successors.
+				auto findBranch = [&](Trace* trace) -> Trace*
+				{
+					if (trace->predecessorCount != 1) return nullptr;
+					auto predecessor = GetTrace(trace->predecessors.first);
+					if (ta->prefix == 0)
+					{
+						while (predecessor->predecessorCount == 1 && predecessor->successorCount == 1)
+						{
+							if (GetTraceExec(predecessor->traceExecRef)->insLists.countAll != 0) break;
+							predecessor = GetTrace(predecessor->predecessors.first);
+						}
+					}
+					return predecessor;
+				};
 
 				// iterate all top objects
 				if (failureReasons)
@@ -6326,51 +6032,32 @@ CheckAmbiguityResolution
 								failureReasons->Add(L"  This is the first object in the list.");
 							}
 						}
-						else
+						else if (ta->prefix != ieObject->summarizing.earliestInsRef.ins)
 						{
-							firstTraceCount++;
-
-							if (first == createTrace)
+							if (failureReasons)
 							{
-								// check if two instruction is the same
-								if (ta->prefix != ieObject->summarizing.earliestInsRef.ins)
-								{
-									if (failureReasons)
-									{
-										failureReasons->Add(L"  It has a different prefix, stopped.");
-									}
-									return false;
-								}
-								firstSameTraceCount++;
+								failureReasons->Add(L"  The objects start at different instruction offsets, stopped.");
 							}
-
-							if (first->predecessors.first == createTrace->predecessors.first)
-							{
-								// check if two instruction shares the same prefix
-								if (first->predecessors.first != createTrace->predecessors.first)
-								{
-								}
-								auto createTraceExec = GetTraceExec(createTrace->traceExecRef);
-								if (!ComparePrefix(firstTraceExec, createTraceExec, ta->prefix))
-								{
-									if (failureReasons)
-									{
-										failureReasons->Add(L"  They has a different postfix, stopped");
-									}
-									return false;
-								}
-								firstSamePredecessorCount++;
-							}
-
-							if (first != createTrace && first->predecessors.first != createTrace->predecessors.first)
+							return false;
+						}
+						else if (first != createTrace)
+						{
+							if (!firstBranch) firstBranch = findBranch(first);
+							if (!firstBranch || firstBranch != findBranch(createTrace))
 							{
 								if (failureReasons)
 								{
-									failureReasons->Add(L"  The predecessor of the trace where the earliestInsRef of the first object is " +
-										itow(first->predecessors.first.handle) +
-										L", meanwhile the one for the current object is " +
-										itow(createTrace->predecessors.first.handle) +
-										L", they are different, stopped.");
+									failureReasons->Add(L"  The starts in traces " + itow(first->allocatedIndex) +
+										L" and " + itow(createTrace->allocatedIndex) + L" do not share a branch, stopped.");
+								}
+								return false;
+							}
+							auto createTraceExec = GetTraceExec(createTrace->traceExecRef);
+							if (!ComparePrefix(firstTraceExec, createTraceExec, ta->prefix))
+							{
+								if (failureReasons)
+								{
+									failureReasons->Add(L"  The traces have different instruction prefixes, stopped.");
 								}
 								return false;
 							}
@@ -6561,14 +6248,6 @@ CheckAmbiguityResolution
 
 				// ensure the statistics result is compatible
 				if (last && !foundEndSame && !foundEndPostfix) foundEndSame = true;
-				if (firstTraceCount != firstSameTraceCount && firstTraceCount != firstSamePredecessorCount)
-				{
-					if (failureReasons)
-					{
-						failureReasons->Add(L"Some StackBegin instructions share the same trace while some share the same predecessor, stopped.");
-					}
-					return false;
-				}
 				if (foundEndSame == foundEndPostfix)
 				{
 					if (failureReasons)
@@ -6579,12 +6258,10 @@ CheckAmbiguityResolution
 				}
 
 				// fix prefix if necessary
-				if (firstTraceCount != firstSameTraceCount)
+				if (firstBranch)
 				{
-					auto first = GetTrace(GetTrace(ta->firstTrace)->predecessors.first);
-					auto traceExec = GetTraceExec(first->traceExecRef);
-					ta->firstTrace = first;
-					ta->prefix += traceExec->insLists.countAll;
+					ta->firstTrace = firstBranch;
+					ta->prefix += GetTraceExec(firstBranch->traceExecRef)->insLists.countAll;
 				}
 
 				// fix postfix if necessary
@@ -7030,77 +6707,19 @@ CheckMergeTraces
 					}
 					traceExec->ambiguityDetected = ta;
 
-					// record branch and merge trace
+					// The nearest fork on each arm can be a different nested fork.
+					// Their common segment ends at the branch that owns this merge.
 					ta->mergeTrace = trace;
+					auto branch = traceExec->branchData.commonForwardBranch;
+					while (branch != nullref && GetTrace(branch)->successorCount < 2)
 					{
-						auto currentBranchTrace = trace;
-						auto predecessorRef = trace->predecessors.first;
-						while (predecessorRef != nullref)
-						{
-							// when traces look like this
-							// the first predecessor locates B while the correct one should be A
-							// so all predecessors need to test
-							// 
-							//   A
-							//   |
-							// +-+-+
-							// |   |
-							// B   C
-							// |   |
-							// +-+ |
-							// | | |
-							// D E F
-							// | | |
-							// +-+-+
-							// |
-							// G
-
-							auto predecessor = GetTrace(predecessorRef);
-							predecessorRef = predecessor->predecessors.siblingNext;
-
-							Trace* branchTrace = nullptr;
-							auto predecessorForward = GetTrace(GetTraceExec(predecessor->traceExecRef)->branchData.forwardTrace);
-							if (predecessorForward->predecessors.first == predecessorForward->predecessors.last)
-							{
-								branchTrace = predecessorForward;
-							}
-							else
-							{
-								branchTrace = GetTrace(GetTraceExec(predecessorForward->traceExecRef)->branchData.commonForwardBranch);
-							}
-
-							// when traces look like this
-							// some branchTrace may be the root, ignores
-							// 
-							//   A
-							//   |
-							// +-+-+
-							// | | |
-							// B C D
-							// | | |
-							// +-+ |
-							// |   |
-							// E   F
-							// |   |
-							// +---+
-							// |
-							// G
-
-							if (branchTrace->predecessors.first != nullref)
-							{
-								branchTrace = GetTrace(branchTrace->predecessors.first);
-								if (currentBranchTrace->traceExecRef > branchTrace->traceExecRef)
-								{
-									currentBranchTrace = branchTrace;
-								}
-							}
-						}
-						ta->branchTrace = currentBranchTrace;
+						branch = GetTraceExec(GetTrace(branch)->traceExecRef)->nextAmbiguityCriticalTrace;
 					}
-					if (ta->firstTrace == ta->mergeTrace)
+					if (branch == nullref || ta->firstTrace == ta->mergeTrace)
 					{
 						throw TraceException(*this, trace, nullptr, TRACE_MAMAGER_PHRASE, L"Failed to find TraceAmbiguity::branchTrace.");
 					}
+					ta->branchTrace = branch;
 
 					// check if existing TraceAmbiguity in firstTrace are compatible
 					CheckTraceAmbiguity(ta);
@@ -9797,6 +9416,27 @@ namespace vl::glr::xml
 			L"/</!/[CDATA/[([^/]]|/][^/]]|/]/]+[^/]>])*/]/]+/>",
 			L"([^<>=\"\' /r/n/ta-zA-Z0-9:._/-])+|\"|\'",
 			L"/s+",
+		};
+		vl::vint index = (vl::vint)token;
+		return 0 <= index && index < XmlTokenCount ? results[index] : nullptr;
+	}
+
+	const wchar_t* XmlTokenEnding(XmlTokens token)
+	{
+		static const wchar_t* results[] = {
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
+			nullptr,
 		};
 		vl::vint index = (vl::vint)token;
 		return 0 <= index && index < XmlTokenCount ? results[index] : nullptr;

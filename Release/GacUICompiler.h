@@ -1041,6 +1041,7 @@ namespace vl::presentation::instancequery
 	extern const wchar_t* GuiInstanceQueryTokenId(GuiInstanceQueryTokens token);
 	extern const wchar_t* GuiInstanceQueryTokenDisplayText(GuiInstanceQueryTokens token);
 	extern const wchar_t* GuiInstanceQueryTokenRegex(GuiInstanceQueryTokens token);
+	extern const wchar_t* GuiInstanceQueryTokenEnding(GuiInstanceQueryTokens token);
 	extern void GuiInstanceQueryLexerData(vl::stream::IStream& outputStream);
 }
 #endif
@@ -1745,6 +1746,7 @@ namespace vl::presentation::remoteprotocol
 	extern const wchar_t* GuiRemoteProtocolTokenId(GuiRemoteProtocolTokens token);
 	extern const wchar_t* GuiRemoteProtocolTokenDisplayText(GuiRemoteProtocolTokens token);
 	extern const wchar_t* GuiRemoteProtocolTokenRegex(GuiRemoteProtocolTokens token);
+	extern const wchar_t* GuiRemoteProtocolTokenEnding(GuiRemoteProtocolTokens token);
 	extern void GuiRemoteProtocolLexerData(vl::stream::IStream& outputStream);
 }
 #endif
