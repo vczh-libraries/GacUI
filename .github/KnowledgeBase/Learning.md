@@ -2,26 +2,28 @@
 
 # Orders
 
-- Proactively remove code made redundant by refactoring [37]
+- Proactively remove code made redundant by refactoring [38]
+- Verify generated artifacts with downstream consumer checks [38]
 - Keep design documentation aligned with code after refactoring [35]
-- Verify generated artifacts with downstream consumer checks [35]
-- Process staged tasks one by one with verification [28]
+- Process staged tasks one by one with verification [29]
 - Extract abstractions only for real shared behavior [27]
 - Port fixes from imports to source repositories [23]
 - Verify and localize portability on every target OS [22]
 - Fix behavior at the owning state instead of patching symptoms [18]
 - Crash early instead of adding error-tolerance fallbacks [18]
-- Validate expectations against implementation and existing tests [16]
+- Validate expectations against implementation and existing tests [17]
 - Make `Stop()` drain asynchronous work before returning [8]
 - Respect explicitly limited verification scope [7]
 - Treat environment correlation as evidence, not a cause [6]
 - Do not assume async callback owners are heap allocated [5]
+- Use `vl::Exception` for expected semantic failures and `CHECK_ERROR` for invariants [5]
+- Isolate traversal costs in performance comparisons [5]
 - Use `WString::IndexOf` with `wchar_t` (not `const wchar_t*`) [4]
 - Use `collections::BinarySearchLambda` on contiguous buffers (guard empty) [4]
-- Use `vl::Exception` for expected semantic failures and `CHECK_ERROR` for invariants [4]
 - Use explicit positive compiler and platform guards [4]
 - Use RAII scope cleanup instead of manual catch cleanup [4]
-- Isolate traversal costs in performance comparisons [4]
+- Sort serialization metadata by deterministic keys, not pointer addresses [4]
+- Exercise each distinct semantic and runtime failure independently [4]
 - Don't assume observable changes are batched [3]
 - Keep encoding and exception adapters at the C++/JavaScript boundary [3]
 - Treat Debug memory leak dumps as required failures [3]
@@ -34,13 +36,12 @@
 - Prefer well-defined tests over ambiguous edge cases [2]
 - Prefer raw pointers unless shared ownership is required [2]
 - Start async callbacks after most-derived construction [2]
-- Sort serialization metadata by deterministic keys, not pointer addresses [2]
 - Reuse existing library algorithms before writing local equivalents [2]
 - Guard optional Workflow values with explicit conditionals [2]
 - Avoid references into containers when mutating them [2]
 - Preserve an existing `Ptr` counter across asynchronous ownership handoffs [2]
 - Group non-template C++ implementations by class in `.cpp` files [2]
-- Exercise each distinct semantic and runtime failure independently [2]
+- Reuse established MSBuild project configurations [2]
 - Prefer `operator<=> = default` for lexicographic key structs [1]
 - Prefer two-pointer merge for sorted range maps [1]
 - Use named sentinel constants instead of raw values [1]
@@ -63,7 +64,6 @@
 - Keep generator compilation independent from runtime-backed tests [1]
 - Normalize checkout line endings at golden comparison boundaries [1]
 - Preserve ordered HTTP messages at upload and completion boundaries [1]
-- Reuse established MSBuild project configurations [1]
 - Revalidate mutable external state immediately before mutation [1]
 - Retain browser workers through asynchronous initialization [1]
 - Minimize browser fixture manifests and audit consumed inputs [1]
@@ -77,6 +77,7 @@
 - Validate invariants after complete update transactions [1]
 - Preserve active browser hosts during DOM reconciliation [1]
 - Distinguish a missing remote snapshot from a valid empty snapshot [1]
+- Check the decoder for generated UTF-8 input on Windows [1]
 
 # Refinements
 
@@ -210,6 +211,8 @@ Before porting a reported fix into a downstream sample, inspect its authored han
 
 When a compiler crashes on a composition of documented expressions, check the language manual and use an equivalent simpler expression as a control. Compare the observable results through each supported execution backend, including cases where the language specifies different behavior for the two forms.
 
+Write the expected output for a new golden test from the input and the contract before comparing it with the generated result. A round trip alone can reproduce the same mistake in both directions.
+
 ## Prefer `operator<=> = default` for lexicographic key structs
 
 When a struct is a pure lexicographic key (e.g. `{begin, end}`), prefer `auto operator<=>(const T&) const = default;` to generate a correct, consistent ordering and equality set automatically, instead of hand-writing `<`, `==`, etc.
@@ -261,6 +264,8 @@ When passing string literals to a function parameter typed as `Nullable<WString>
 ## Sort serialization metadata by deterministic keys, not pointer addresses
 
 When serializing metadata into stable binary output, do not let pointer-address ordering decide indices or item order. Collect items for membership checks if needed, then sort the serialized lists by deterministic keys such as type names or owner-qualified member signatures before assigning indices and writing the stream. This applies to type descriptors, methods, properties, events, and generated custom-type lists whose order would otherwise depend on allocation order or ASLR.
+
+A stable sort on a nonunique label preserves any variation in discovery order. When numbering a graph, visit distinct parents in a reproducible order before assigning indices to equally labelled descendants. Reuse those indices in later passes that only add edges. Build equivalent graphs in opposite insertion orders and compare the indices and serialized bytes.
 
 ## Start async callbacks after most-derived construction
 
@@ -328,6 +333,8 @@ Include the optimized amalgamated downstream application when verifying conversi
 
 For a packaged application, verify the final deployment through its own launcher and route after all builds and staging finish. A development launcher can install dependencies that the public launcher omits. Compare deployed artifacts with the final verified inputs, and repeat deployment verification if a later build replaces the staged output.
 
+Check which generated files the consumer actually loads. A passing schema build can omit the changed artifact. For a new variant or a widened field, pass real examples of each shape through the generated reader and writer, then type-check those examples against the regenerated declarations.
+
 ## `vl::regex` separator regex: `L"[\\/\\\\]+"`
 
 In `vl::regex::Regex`, both `/` and `\\` are escaping characters, and incorrect escaping inside `[]` can throw errors like `Illegal character set definition.`
@@ -345,6 +352,8 @@ When a failure is part of the public or script-visible semantics and tests are e
 At script-visible reflection boundaries, translate recoverable collection operation failures into `vl::Exception` so Workflow `catch` blocks and RPC exception transport can observe them normally; do not expose `vl::Error` for expected user-data access failures.
 
 Generated parsers and deserializers should also throw `vl::Exception` for malformed external input, including unknown or duplicate fields, wrong value kinds, unknown discriminants, and incompatible nested types. Keep `CHECK_ERROR` for generator or runtime states that valid generated code cannot reach.
+
+A compiler must diagnose invalid user input through its normal error reporting path. A source file that crashes the compiler exposes a bug even if the source is invalid. Calling an internal API with a violated precondition is a separate case.
 
 ## Compare type descriptors by pointer when descriptor identity is available
 
@@ -387,6 +396,8 @@ Consolidate shared helper compilation in the existing shared inventory after che
 When several overloads need the same policy, implement it in the general overload and make convenience overloads delegate. Remove duplicated post-processing from the convenience path so copying or validation happens once for every caller.
 
 When removing a broad pre-change hook, trace its call sites and remove the flags, accessors and guards that served it alone. Preserve independently used operations and ordinary post-change events. Use existing observation points to uphold the surviving public contract.
+
+Keep useful diagnostics when replacing an algorithm. Update them to show the decisions the replacement actually makes, guard any diagnostic-only work with the logging switch and check that enabling it leaves generated output unchanged.
 
 ## Keep design documentation aligned with code after refactoring
 
@@ -576,6 +587,8 @@ Map each new rejection or runtime-failure branch to a reachable assertion and it
 
 When multiple parser branches call one error helper, check the callers as well as the shared throw. One-shot debugger breakpoints and the call stack can establish which public entry point exercised each failure. Give uncovered branches individual fixtures that assert the diagnostic and its source offset.
 
+To check that a restriction applies only at a particular boundary, place several legal uses before one illegal use and assert the first diagnostic's kind, arguments and source location. Test other invalid forms separately so an earlier error cannot hide them.
+
 ## Respect explicitly limited verification scope
 
 When a behavior-preserving refactor explicitly requests minimum limited testing, reuse the existing focused regression and extend only the assertions needed to preserve that behavior. Complete the generation, architecture builds and metadata checks required by the changed inputs, plus any specifically requested downstream consumer. Do not expand the task to unrelated runtime suites, and still inspect the complete execution log for failures after the passing summary.
@@ -620,6 +633,12 @@ Prepare the fixture and inputs before timing, and start each traversal with fres
 
 For attribution, vary one part of the algorithm at a time. Interleave repeated runs on the same machine, rotate their order and compare medians. Collect operation counts and verify output equivalence in a separate instrumented run so instrumentation cannot distort timing.
 
+Count speculative work as well as surviving results. Double the input size and compare peak concurrency and cumulative allocations to distinguish a fixed setup cost from growth per item. Compare completed runs on identical inputs and report early failures separately.
+
 ## Distinguish a missing remote snapshot from a valid empty snapshot
 
 When a connection can substitute a remote service for a local one, define when the remote value becomes authoritative. A complete snapshot with zero items can be a valid remote value. On replacement, invalidate the previous connection’s snapshot and pending writers even if a disconnect event was skipped. Install the new state before notifying listeners so a synchronous read inside the callback observes the selected source.
+
+## Check the decoder for generated UTF-8 input on Windows
+
+When non-ASCII text breaks parsing, compare the original bytes with the decoded text before changing the lexer. `vl::filesystem::File::ReadAllLinesByBom` in `<VlppOS repo>/Source/FileSystem.cpp` uses `vl::stream::BomDecoder` in `<VlppOS repo>/Source/Encoding/CharFormat/BomEncoding.cpp`. Without a byte order mark it falls back to the multibyte decoder, which uses the Windows thread code page. For a producer that promises UTF-8 to this reader, validate the bytes strictly before conversion and emit the UTF-8 BOM. A control that changes only the BOM can isolate a decoding failure.

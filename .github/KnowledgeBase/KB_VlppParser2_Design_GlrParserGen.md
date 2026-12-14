@@ -113,6 +113,8 @@ The two declarations can appear in either order with other definitions between t
 
 Syntax files declare EBNF-like rules over token names, fixed literals, and other rules. Clauses can create an AST class with `as Type`, reuse an object through `!Rule`, assign matched values to fields with `Name:field`, assign enum fields at a clause end, and use alternatives, sequences, optionals, and loops. Partial rules are compile-time grammar fragments. Switch declarations specialize grammar branches before automaton construction.
 
+A rule with no callers keeps its name and uses declared switch defaults. The compiler uses those values to discover which specializations its callees need and to rewrite the rule itself. A switch-dependent rule referenced only in disabled branches contributes no generated rule or symbol.
+
 `@public` controls cross-file visibility. `@parser` asks the generator to expose typed `ParseRule` overloads; an unmarked rule still participates in the automaton but has no public generated wrapper. Clause result types and field assignments are checked against the compiled AST model before any output is written.
 
 # Generation Pipeline
@@ -123,7 +125,7 @@ The driver performs these stages in a fixed order:
 2. Parse every AST file with the generated `vl::glr::parsergen::TypeParser`, compile every AST group, assign filenames, and generate AST/assembler text in memory.
 3. Compile the handwritten lexer-definition format, build the combined regex lexer, and generate lexer text in memory.
 4. Parse every syntax file with `vl::glr::parsergen::RuleParser`, resolve and validate it against the AST and tokens, then build the epsilon NFA.
-5. Compact and cross-reference the NFA and pack it into `vl::glr::automaton::Executable` plus diagnostic metadata. Cross-referenced edges and packed tables use the compact NFA's state numbers, including for states that share a diagnostic label.
+5. Compact and cross-reference the NFA and pack it into `vl::glr::automaton::Executable` plus diagnostic metadata. Compact state discovery visits targets in label order so duplicate continuation labels reached through different parents receive reproducible numbers. Cross-referenced edges and packed tables reuse the compact NFA's state numbers.
 6. Generate the typed parser and embedded executable data in memory.
 7. Remove blocked utility entries, create `OutputDir`, compare each remaining output with the existing file, and write only changed UTF-8 files.
 
