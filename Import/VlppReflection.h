@@ -6121,65 +6121,50 @@ Enumerable Wrappers
 			class TypedEnumerator : public Object, public collections::IEnumerator<T>
 			{
 			private:
-				Ptr<IValueEnumerable>		enumerable;
 				Ptr<IValueEnumerator>		enumerator;
-				vint						index;
+				vint						index = -1;
 				T							value;
 
 			public:
-				TypedEnumerator(Ptr<IValueEnumerable> _enumerable, vint _index, const T& _value)
-					:enumerable(_enumerable)
-					,index(_index)
-					,value(_value)
+				TypedEnumerator(Ptr<IValueEnumerator> _enumerator)
+					: enumerator(std::move(_enumerator))
 				{
-					enumerator=enumerable->CreateEnumerator();
-					vint current=-1;
-					while(current++<index)
-					{
-						enumerator->Next();
-					}
 				}
 
-				TypedEnumerator(Ptr<IValueEnumerable> _enumerable)
-					:enumerable(_enumerable)
-					,index(-1)
-				{
-					Reset();
-				}
-
-				collections::IEnumerator<T>* Clone()const override
-				{
-					return new TypedEnumerator<T>(enumerable, index, value);
-				}
-
-				const T& Current()const override
+				const T& Current() const override
 				{
 					return value;
 				}
 
-				vint Index()const override
+				vint Index() const override
 				{
 					return index;
 				}
 
 				bool Next() override
 				{
-					if(enumerator->Next())
-					{
-						index++;
-						value=UnboxParameter<T>(enumerator->GetCurrent()).Ref();
-						return true;
-					}
-					else
-					{
-						return false;
-					}
+					if (!enumerator->Next()) return false;
+					value = UnboxParameter<T>(enumerator->GetCurrent()).Ref();
+					index++;
+					return true;
+				}
+			};
+
+			template<typename T>
+			class TypedEnumerable : public collections::EnumerableBase<T>
+			{
+			private:
+				Ptr<IValueEnumerable>		enumerable;
+
+			public:
+				TypedEnumerable(Ptr<IValueEnumerable> _enumerable)
+					: enumerable(std::move(_enumerable))
+				{
 				}
 
-				void Reset() override
+				collections::IEnumerator<T>* CreateEnumerator() const override
 				{
-					index=-1;
-					enumerator=enumerable->CreateEnumerator();
+					return new TypedEnumerator<T>(enumerable->CreateEnumerator());
 				}
 			};
 
@@ -6190,7 +6175,7 @@ Enumerable Wrappers
 			template<typename T>
 			collections::LazyList<T> GetLazyList(Ptr<IValueEnumerable> value)
 			{
-				return collections::LazyList<T>(new TypedEnumerator<T>(value));
+				return Ptr(new TypedEnumerable<T>(std::move(value)));
 			}
 
 			/// <summary>Convert a reflectable container to a lazy list to the known element type.</summary>

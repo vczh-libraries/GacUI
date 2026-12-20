@@ -1683,6 +1683,17 @@ Tokenizer
 			void*										argument = nullptr;
 		};
 
+		/// <summary>A lexer cursor that can save its current position and processed lookahead.</summary>
+		/// <typeparam name="T">The encoded code-unit type of the tokenized text.</typeparam>
+		template<typename T>
+		class IRegexTokenCursor_ : public virtual collections::IEnumerator<RegexToken_<T>>
+		{
+		public:
+			/// <summary>Copy the current token and pending lookahead without running the token callback again.</summary>
+			/// <returns>An independent cursor. The lexer and input buffer must outlive both cursors.</returns>
+			virtual IRegexTokenCursor_<T>*				Copy() const = 0;
+		};
+
 		/// <summary>Token collection representing the result from the lexical analyzer. Call <see cref="RegexLexer::Parse"/> to create this object.</summary>
 		/// <typeparam name="T">The encoded code-unit type of the tokenized text.</typeparam>
 		/// <example><![CDATA[
@@ -1722,6 +1733,9 @@ Tokenizer
 
 			collections::IEnumerator<RegexToken_<T>>*	CreateEnumerator() const override;
 
+			/// <summary>Create a token reader that supports copying its current position.</summary>
+			IRegexTokenCursor_<T>*						CreateCursor() const;
+
 			/// <summary>Copy all tokens.</summary>
 			/// <param name="tokens">Returns all tokens.</param>
 			/// <param name="discard">A callback to decide which kind of tokens to discard. The input is [F:vl.regex.RegexToken.token]. Returns true to discard this kind of tokens.</param>
@@ -1753,6 +1767,7 @@ Tokenizer
 
 		using RegexToken = RegexToken_<wchar_t>;
 		using RegexProc = RegexProc_<wchar_t>;
+		using IRegexTokenCursor = IRegexTokenCursor_<wchar_t>;
 		using RegexTokens = RegexTokens_<wchar_t>;
 	}
 

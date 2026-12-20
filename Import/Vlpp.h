@@ -1550,6 +1550,300 @@ Traits
 #endif
 
 /***********************************************************************
+.\PRIMITIVES\FUNCTION.H
+***********************************************************************/
+/***********************************************************************
+Author: Zihan Chen (vczh)
+Licensed under https://github.com/vczh-libraries/License
+***********************************************************************/
+
+#ifndef VCZH_FUNCTION
+#define VCZH_FUNCTION
+#include <memory.h>
+namespace vl
+{
+	template<typename T>
+	class Func;
+ 
+/***********************************************************************
+vl::Func<R(TArgs...)>
+***********************************************************************/
+
+	namespace internal_invokers
+	{
+		template<typename R, typename ...TArgs>
+		class Invoker : public Object
+		{
+		public:
+			virtual R Invoke(TArgs&& ...args) = 0;
+		};
+
+		//------------------------------------------------------
+		
+		template<typename R, typename ...TArgs>
+		class StaticInvoker : public Invoker<R, TArgs...>
+		{
+		protected:
+			R(*function)(TArgs ...args);
+
+		public:
+			StaticInvoker(R(*_function)(TArgs...))
+				:function(_function)
+			{
+			}
+
+			R Invoke(TArgs&& ...args)override
+			{
+				return function(std::forward<TArgs>(args)...);
+			}
+		};
+
+		//------------------------------------------------------
+		
+		template<typename C, typename R, typename ...TArgs>
+		class MemberInvoker : public Invoker<R, TArgs...>
+		{
+		protected:
+			C*							sender;
+			R(C::*function)(TArgs ...args);
+
+		public:
+			MemberInvoker(C* _sender, R(C::*_function)(TArgs ...args))
+				:sender(_sender)
+				,function(_function)
+			{
+			}
+
+			R Invoke(TArgs&& ...args)override
+			{
+				return (sender->*function)(std::forward<TArgs>(args)...);
+			}
+		};
+
+		//------------------------------------------------------
+
+		template<typename C, typename R, typename ...TArgs>
+		class ObjectInvoker : public Invoker<R, TArgs...>
+		{
+		protected:
+			C							function;
+
+		public:
+			ObjectInvoker(const C& _function)
+				:function(_function)
+			{
+			}
+
+			ObjectInvoker(C&& _function)
+				:function(std::move(_function))
+			{
+			}
+
+			R Invoke(TArgs&& ...args)override
+			{
+				return function(std::forward<TArgs>(args)...);
+			}
+		};
+
+		//------------------------------------------------------
+
+		template<typename C, typename ...TArgs>
+		class ObjectInvoker<C, void, TArgs...> : public Invoker<void, TArgs...>
+		{
+		protected:
+			C							function;
+
+		public:
+			ObjectInvoker(const C& _function)
+				:function(_function)
+			{
+			}
+
+			ObjectInvoker(C&& _function)
+				:function(std::move(_function))
+			{
+			}
+
+			void Invoke(TArgs&& ...args)override
+			{
+				function(std::forward<TArgs>(args)...);
+			}
+		};
+	}
+
+	/// <summary>A type for functors.</summary>
+	/// <typeparam name="R">The return type.</typeparam>
+	/// <typeparam name="TArgs">Types of parameters.</typeparam>
+	template<typename R, typename ...TArgs>
+	class Func<R(TArgs...)> : public Object
+	{
+	protected:
+		Ptr<internal_invokers::Invoker<R, TArgs...>>		invoker;
+
+		template<typename R2, typename ...TArgs2>
+		static bool IsEmptyFunc(const Func<R2(TArgs2...)>& function)
+		{
+			return !function;
+		}
+
+		template<typename R2, typename ...TArgs2>
+		static bool IsEmptyFunc(Func<R2(TArgs2...)>& function)
+		{
+			return !function;
+		}
+
+		template<typename C>
+		static bool IsEmptyFunc(C&&)
+		{
+			return false;
+		}
+	public:
+		typedef R FunctionType(TArgs...);
+		typedef R ResultType;
+
+		/// <summary>Create a null functor.</summary>
+		Func() = default;
+
+		/// <summary>Copy a functor.</summary>
+		/// <param name="function">The functor to copy.</param>
+		Func(const Func<R(TArgs...)>& function) = default;
+
+		/// <summary>Move a functor.</summary>
+		/// <param name="function">The functor to move.</param>
+		Func(Func<R(TArgs...)>&& function) = default;
+
+		/// <summary>Create a functor from a function pointer.</summary>
+		/// <param name="function">The function pointer.</param>
+		Func(R(*function)(TArgs...))
+		{
+			invoker = Ptr(new internal_invokers::StaticInvoker<R, TArgs...>(function));
+		}
+
+		/// <summary>Create a functor from a method.</summary>
+		/// <typeparam name="C">Type of the class that this method belongs to.</typeparam>
+		/// <param name="sender">The object that this method belongs to.</param>
+		/// <param name="function">The method pointer.</param>
+		template<typename C>
+		Func(C* sender, R(C::*function)(TArgs...))
+		{
+			invoker = Ptr(new internal_invokers::MemberInvoker<C, R, TArgs...>(sender, function));
+		}
+
+		/// <summary>Create a functor from another compatible functor.</summary>
+		/// <typeparam name="C">Type of the functor to copy.</typeparam>
+		/// <param name="function">The functor to copy. It could be a lambda expression, or any types that has operator() members.</param>
+		template<typename C>
+			requires(!std::is_same_v<std::remove_cvref_t<C>, Func<R(TArgs...)>>)
+		Func(C&& function)
+			requires (
+				std::is_invocable_v<C, TArgs...>
+			) && (
+				std::is_same_v<void, R> ||
+				std::is_convertible_v<decltype(std::declval<C>()(std::declval<TArgs>()...)), R>
+			)
+		{
+			if (!IsEmptyFunc(function))
+			{
+				invoker = Ptr(new internal_invokers::ObjectInvoker<std::remove_cvref_t<C>, R, TArgs...>(std::forward<C&&>(function)));
+			}
+		}
+
+		/// <summary>Create a functor from another compatible functor.</summary>
+		/// <typeparam name="C">Type of the functor to copy.</typeparam>
+		/// <param name="function">The functor to copy. It could be a lambda expression, or any types that has operator() members.</param>
+		template<typename C>
+		Func(C* function)
+			requires (
+				std::is_invocable_v<C*, TArgs...>
+			) && (
+				std::is_same_v<void, R> ||
+				std::is_convertible_v<decltype(std::declval<C*>()(std::declval<TArgs>()...)), R>
+			)
+		{
+			if (!IsEmptyFunc(function))
+			{
+				invoker = Ptr(new internal_invokers::ObjectInvoker<C*, R, TArgs...>(function));
+			}
+		}
+
+		/// <summary>Invoke the function.</summary>
+		/// <returns>Returns the function result. It crashes when the functor is null.</returns>
+		/// <param name="args">Arguments to invoke the function.</param>
+		R operator()(TArgs ...args)const
+		{
+			return invoker->Invoke(std::forward<TArgs>(args)...);
+		}
+
+		Func<R(TArgs...)>& operator=(const Func<R(TArgs...)>& function)
+		{
+			invoker = function.invoker;
+			return *this;
+		}
+
+		Func<R(TArgs...)>& operator=(const Func<R(TArgs...)>&& function)
+		{
+			invoker = std::move(function.invoker);
+			return *this;
+		}
+
+		bool operator==(const Func<R(TArgs...)>& function)const
+		{
+			return invoker == function.invoker;
+		}
+
+		bool operator!=(const Func<R(TArgs...)>& function)const
+		{
+			return invoker != function.invoker;
+		}
+
+		/// <summary>Test is the functor is non-null.</summary>
+		/// <returns>Returns true if the functor is non-null.</returns>
+		operator bool()const
+		{
+			return invoker;
+		}
+	};
+ 
+/***********************************************************************
+vl::function_lambda::LambdaRetriveType<R(TArgs...)>
+***********************************************************************/
+ 
+	namespace function_lambda
+	{
+		template<typename T>
+		struct LambdaRetriveType
+		{
+		};
+
+		template<typename TObject, typename R, typename ...TArgs>
+		struct LambdaRetriveType<R(__thiscall TObject::*)(TArgs...)const>
+		{
+			typedef R(FunctionType)(TArgs...);
+			typedef R ResultType;
+			typedef TypeTuple<TArgs...> ParameterTypes;
+		};
+
+		template<typename TObject, typename R, typename ...TArgs>
+		struct LambdaRetriveType<R(__thiscall TObject::*)(TArgs...)>
+		{
+			typedef R(FunctionType)(TArgs...);
+			typedef R ResultType;
+			typedef TypeTuple<TArgs...> ParameterTypes;
+		};
+	}
+
+	template<typename C>
+	Func(C&&) -> Func<typename function_lambda::LambdaRetriveType<decltype(&C::operator())>::FunctionType>;
+
+	template<typename R, typename... TArgs>
+	Func(R(*)(TArgs...)) -> Func<R(TArgs...)>;
+
+	template<typename C, typename R, typename... TArgs>
+	Func(C*, R(C::*)(TArgs...)) -> Func<R(TArgs...)>;
+}
+#endif
+
+/***********************************************************************
 .\COLLECTIONS\INTERFACES.H
 ***********************************************************************/
 /***********************************************************************
@@ -1587,14 +1881,11 @@ Interfaces
 		public:
 			typedef T									ElementType;
 
-			/// <summary>Copy the enumerator with the current state.</summary>
-			/// <returns>The copied enumerator.</returns>
-			virtual IEnumerator<T>*						Clone()const=0;
 			/// <summary>Get the reference to the current value in the enumerator.</summary>
 			/// <returns>The reference to the current value.</returns>
 			/// <remarks>
 			/// After calling <see cref="IEnumerable`1::CreateEnumerator"/>, <see cref="Next"/> need to be called to make the first value available.
-			/// Return value of <see cref="Current"/> will be changed after each time <see cref="Next"/> is called.
+			/// The reference remains valid until this enumerator advances or is destroyed.
 			/// If <see cref="Next"/> returns false, the behavior of <see cref="Current"/> is undefined.
 			/// </remarks>
 			virtual const T&							Current()const=0;
@@ -1608,14 +1899,33 @@ Interfaces
 			/// <summary>Prepare for the next value.</summary>
 			/// <returns>Returns false if there is no more value.</returns>
 			virtual bool								Next()=0;
-			/// <summary>Reset the enumerator.</summary>
-			virtual void								Reset()=0;
 			/// <summary>Test if all values of this enumerator have been evaluated.</summary>
 			/// <returns>Returns true if all values have been evaluated.</returns>
 			/// <remarks>An evaluated enumerator typically means, there will be no more calculation happens in <see cref="Next"/> regardless if all values have been read or not.</remarks>
 			virtual bool								Evaluated()const{return false;}
 		};
 		
+		template<typename T>
+		class IEnumerable;
+
+		template<typename T>
+		class LazyList;
+
+		namespace operation_internal
+		{
+			template<typename T>
+			struct Stream;
+		}
+
+		/// <summary>The collection borrowed by a query and its optional owning reader factory.</summary>
+		template<typename T>
+		struct EnumerableSource
+		{
+			const IEnumerable<T>*						collection = nullptr;
+			Func<operation_internal::Stream<T>()>			factory;
+			bool										evaluated = false;
+		};
+
 		/// <summary>
 		/// An enumerable interface representing all types that provide multiple values in order.
 		/// range-based for-loop is available on enumerable yet.
@@ -1666,6 +1976,12 @@ Interfaces
 			/// </remarks>
 			/// <returns>The enumerator.</returns>
 			virtual IEnumerator<T>*						CreateEnumerator() const = 0;
+
+			/// <summary>Capture a source for deferred enumeration. A query retains its definition even through an enumerable reference.</summary>
+			virtual EnumerableSource<T> GetEnumerableSource() const
+			{
+				return { this, {}, false };
+			}
 
 			/// <summary>Get the underlying collection object.</summary>
 			/// <returns>The underlying collection object, could be nullptr.</returns>
@@ -1822,6 +2138,7 @@ Memory Management
 			template<typename T>
 			void CallCopyCtors(T* items, const T* source, vint count)
 			{
+				if (count == 0) return;
 				if constexpr (!std::is_trivially_copy_constructible_v<T>)
 				{
 					for (vint i = 0; i < count; i++)
@@ -1838,6 +2155,7 @@ Memory Management
 			template<typename T>
 			void CallMoveCtors(T* items, T* source, vint count)
 			{
+				if (count == 0) return;
 				if constexpr (!std::is_trivially_move_constructible_v<T>)
 				{
 					for (vint i = 0; i < count; i++)
@@ -1852,6 +2170,29 @@ Memory Management
 			}
 
 			template<typename T>
+			void MoveAssign(T& target, T& source)
+			{
+				if constexpr (std::is_move_assignable_v<T>)
+				{
+					target = std::move(source);
+				}
+				else
+				{
+					// Pairs of references must be rebound, not assigned through.
+					target.~T();
+					new(&target)T(std::move(source));
+				}
+			}
+
+			template<typename T>
+			void Swap(T& a, T& b)
+			{
+				T temp(std::move(a));
+				MoveAssign(a, b);
+				MoveAssign(b, temp);
+			}
+
+			template<typename T>
 			void CallMoveAssignmentsOverlapped(T* items, T* source, vint count)
 			{
 				if constexpr (!std::is_trivially_move_assignable_v<T>)
@@ -1860,14 +2201,14 @@ Memory Management
 					{
 						for (vint i = 0; i < count; i++)
 						{
-							items[i] = std::move(source[i]);
+							MoveAssign(items[i], source[i]);
 						}
 					}
 					else if (items > source)
 					{
 						for (vint i = count - 1; i >= 0; i--)
 						{
-							items[i] = std::move(source[i]);
+							MoveAssign(items[i], source[i]);
 						}
 					}
 				}
@@ -1991,8 +2332,159 @@ Memory Management
 		}
 
 /***********************************************************************
+Quick Sort
+***********************************************************************/
+
+		namespace sorting_internal
+		{
+			template<bool MiddlePivot, typename T, typename F>
+			void QuickSort(T* items, vint length, F& orderer)
+			{
+				while (true)
+				{
+					if (length < 2) return;
+					if constexpr (MiddlePivot)
+					{
+						memory_management::Swap(items[0], items[length / 2]);
+					}
+					vint pivot = 0;
+					vint left = 0;
+					vint right = 0;
+
+					{
+						bool flag = false;
+						while (left + right + 1 != length)
+						{
+							vint& mine = (flag ? left : right);
+							vint& theirs = (flag ? right : left);
+							vint candidate = (flag ? left : length - right - 1);
+							vint factor = (flag ? -1 : 1);
+
+							auto ordering = orderer(items[pivot], items[candidate]);
+							if constexpr (std::is_same_v<decltype(ordering), std::partial_ordering>)
+							{
+								CHECK_ERROR(ordering != std::partial_ordering::unordered, L"vl::collections::SortLambda(T*, vint, F&&)#This function could not apply on elements in partial ordering.");
+							}
+
+							if ((factor == 1 && ordering <= 0) || (factor == -1 && ordering >= 0))
+							{
+								mine++;
+							}
+							else
+							{
+								theirs++;
+								memory_management::Swap(items[pivot], items[candidate]);
+								pivot = candidate;
+								flag = !flag;
+							}
+						}
+					}
+
+					{
+						vint reading = left - 1;
+						vint writing = reading;
+						while (reading >= 0)
+						{
+							auto ordering = orderer(items[pivot], items[reading]);
+							if constexpr (std::is_same_v<decltype(ordering), std::partial_ordering>)
+							{
+								CHECK_ERROR(ordering != std::partial_ordering::unordered, L"vl::collections::SortLambda(T*, vint, F&&)#This function could not apply on elements in partial ordering.");
+							}
+
+							if (ordering == 0)
+							{
+								if (reading != writing)
+								{
+									memory_management::Swap(items[reading], items[writing]);
+								}
+								writing--;
+							}
+							reading--;
+						}
+						left = writing + 1;
+					}
+
+					{
+						vint reading = length - right;
+						vint writing = reading;
+						while (reading < length)
+						{
+							if (orderer(items[pivot], items[reading]) == 0)
+							{
+								if (reading != writing)
+								{
+									memory_management::Swap(items[reading], items[writing]);
+								}
+								writing++;
+							}
+							reading++;
+						}
+						right = length - writing;
+					}
+
+					if (left < right)
+					{
+						QuickSort<MiddlePivot>(items, left, orderer);
+						items += length - right;
+						length = right;
+					}
+					else
+					{
+						QuickSort<MiddlePivot>(items + length - right, right, orderer);
+						length = left;
+					}
+				}
+			}
+		}
+
+		/// <summary>Quick sort.</summary>
+		/// <typeparam name="T">Type of elements.</typeparam>
+		/// <typeparam name="F">Type of the comparer.</typeparam>
+		/// <param name="items">Pointer to element array to sort.</param>
+		/// <param name="length">The number of elements to sort.</param>
+		/// <param name="orderer">
+		/// The comparer for two elements returning std::(strong|weak|partial)_ordering.
+		/// </param>
+		template<typename T, typename F>
+		void SortLambda(T* items, vint length, F&& orderer)
+		{
+			// Existing custom comparers rely on the partition order for equivalent keys.
+			sorting_internal::QuickSort<false>(items, length, orderer);
+		}
+
+		/// <summary>Quick sort.</summary>
+		/// <typeparam name="T">Type of elements.</typeparam>
+		/// <param name="items">Pointer to element array to sort.</param>
+		/// <param name="length">The number of elements to sort.</param>
+		/// <param name="orderer">
+		/// The comparer for two elements returning std::(strong|weak|partial)_ordering.
+		/// </param>
+		template<typename T, typename F>
+		void Sort(T* items, vint length, F&& orderer)
+		{
+			SortLambda(items, length, orderer);
+		}
+
+		/// <summary>Quick sort.</summary>
+		/// <typeparam name="T">Type of elements.</typeparam>
+		/// <param name="items">Pointer to element array to sort.</param>
+		/// <param name="length">The number of elements to sort.</param>
+		template<typename T>
+		void Sort(T* items, vint length)
+		{
+			auto orderer = [](const T& a, const T& b) { return a <=> b; };
+			sorting_internal::QuickSort<true>(items, length, orderer);
+		}
+
+/***********************************************************************
 ArrayBase
 ***********************************************************************/
+
+		template<typename T>
+		class ListBase;
+
+		template<typename T>
+		class SortedList;
 
 		/// <summary>Base type of all linear container.</summary>
 		/// <typeparam name="T">Type of elements.</typeparam>
@@ -2007,15 +2499,10 @@ ArrayBase
 				vint							index;
 
 			public:
-				Enumerator(const ArrayBase<T>* _container, vint _index = -1)
+				Enumerator(const ArrayBase<T>* _container)
+					: container(_container)
+					, index(-1)
 				{
-					container = _container;
-					index = _index;
-				}
-
-				IEnumerator<T>* Clone()const override
-				{
-					return new Enumerator(container, index);
 				}
 
 				const T& Current()const override
@@ -2034,11 +2521,6 @@ ArrayBase
 					return index >= 0 && index < container->Count();
 				}
 
-				void Reset() override
-				{
-					index = -1;
-				}
-
 				bool Evaluated()const override
 				{
 					return true;
@@ -2049,9 +2531,33 @@ ArrayBase
 			vint					count = 0;
 
 			ArrayBase() = default;
-		public:
+			ArrayBase(const ArrayBase<T>&) = delete;
+			ArrayBase<T>& operator=(const ArrayBase<T>&) = delete;
 
-			IEnumerator<T>* CreateEnumerator()const
+			ArrayBase(ArrayBase<T>&& source)
+				: buffer(std::exchange(source.buffer, nullptr))
+				, count(std::exchange(source.count, 0))
+			{
+			}
+
+			ArrayBase<T>& operator=(ArrayBase<T>&& source)
+			{
+				if (this != &source)
+				{
+					memory_management::CallDtors(buffer, count);
+					memory_management::DeallocateBuffer(buffer);
+					buffer = std::exchange(source.buffer, nullptr);
+					count = std::exchange(source.count, 0);
+				}
+				return *this;
+			}
+		public:
+			EnumerableSource<T> GetEnumerableSource() const override
+			{
+				return { this, {}, true };
+			}
+
+			IEnumerator<T>* CreateEnumerator()const override
 			{
 				return new Enumerator(this);
 			}
@@ -2121,34 +2627,24 @@ Array
 
 			~Array()
 			{
-				if (this->buffer)
-				{
-					memory_management::CallDtors(this->buffer, this->count);
-					memory_management::DeallocateBuffer(this->buffer);
-				}
+				memory_management::CallDtors(this->buffer, this->count);
+				memory_management::DeallocateBuffer(this->buffer);
 			}
 
-			Array(const Array<T>&) = delete;
-			Array(Array<T>&& _move)
+			Array(Array<T>&& source) : ArrayBase<T>(std::move(source)) {}
+			Array<T>& operator=(Array<T>&&) = default;
+
+			/// <summary>Take a list's storage without moving its elements.</summary>
+			Array(ListBase<T>&& source)
+				: ArrayBase<T>(std::move(source))
 			{
-				this->buffer = _move.buffer;
-				this->count = _move.count;
-				_move.buffer = nullptr;
-				_move.count = 0;
+				source.capacity = 0;
 			}
 
-			Array<T>& operator=(const Array<T>&) = delete;
-			Array<T>& operator=(Array<T>&& _move)
+			Array<T>& operator=(ListBase<T>&& source)
 			{
-				if (this->buffer)
-				{
-					memory_management::CallDtors(this->buffer, this->count);
-					memory_management::DeallocateBuffer(this->buffer);
-				}
-				this->buffer = _move.buffer;
-				this->count = _move.count;
-				_move.buffer = nullptr;
-				_move.count = 0;
+				ArrayBase<T>::operator=(std::move(source));
+				source.capacity = 0;
 				return *this;
 			}
 
@@ -2245,43 +2741,41 @@ ListBase
 		protected:
 			vint					capacity = 0;
 
-		public:
+			friend class Array<T>;
+
 			ListBase() = default;
+			ListBase(ListBase<T>&& source)
+				: ArrayBase<T>(std::move(source))
+				, capacity(std::exchange(source.capacity, 0))
+			{
+			}
+
+			ListBase<T>& operator=(ListBase<T>&& source)
+			{
+				ArrayBase<T>::operator=(std::move(source));
+				capacity = std::exchange(source.capacity, 0);
+				return *this;
+			}
+
+			ListBase(Array<T>&& source)
+				: ArrayBase<T>(std::move(source))
+				, capacity(this->count)
+			{
+			}
+
+			ListBase<T>& operator=(Array<T>&& source)
+			{
+				ArrayBase<T>::operator=(std::move(source));
+				capacity = this->count;
+				return *this;
+			}
+		public:
+			// Destroy elements here. Deferring to ~ArrayBase adds one active stack
+			// frame per list while releasing deep trees of reference-counted objects.
 			~ListBase()
 			{
-				if (this->buffer)
-				{
-					memory_management::CallDtors(this->buffer, this->count);
-					memory_management::DeallocateBuffer(this->buffer);
-				}
-			}
-
-			ListBase(const ListBase<T>&) = delete;
-			ListBase(ListBase<T>&& _move)
-			{
-				this->buffer = _move.buffer;
-				this->count = _move.count;
-				this->capacity = _move.capacity;
-				_move.buffer = nullptr;
-				_move.count = 0;
-				_move.capacity = 0;
-			}
-
-			ListBase<T>& operator=(const ListBase<T>&) = delete;
-			ListBase<T>& operator=(ListBase<T>&& _move)
-			{
-				if (this->buffer)
-				{
-					memory_management::CallDtors(this->buffer, this->count);
-					memory_management::DeallocateBuffer(this->buffer);
-				}
-				this->buffer = _move.buffer;
-				this->count = _move.count;
-				this->capacity = _move.capacity;
-				_move.buffer = nullptr;
-				_move.count = 0;
-				_move.capacity = 0;
-				return *this;
+				memory_management::CallDtors(this->buffer, this->count);
+				memory_management::DeallocateBuffer(this->buffer);
 			}
 
 			/// <summary>Remove an element at a specified position.</summary>
@@ -2339,8 +2833,24 @@ List
 		public:
 			/// <summary>Create an empty list.</summary>
 			List() = default;
-			List(List<T>&& container) : ListBase<T>(std::move(container)) {}
-			List<T>& operator=(List<T>&& _move) = default;
+			List(List<T>&& source) : ListBase<T>(std::move(source)) {}
+			List<T>& operator=(List<T>&&) = default;
+
+			/// <summary>Take the storage of an array or sorted list in its current order.</summary>
+			template<typename C>
+				requires(std::same_as<C, Array<T>> || std::same_as<C, SortedList<T>>)
+			List(C&& source)
+				: ListBase<T>(std::move(source))
+			{
+			}
+
+			template<typename C>
+				requires(std::same_as<C, Array<T>> || std::same_as<C, SortedList<T>>)
+			List<T>& operator=(C&& source)
+			{
+				ListBase<T>::operator=(std::move(source));
+				return *this;
+			}
 
 			/// <summary>Test does the list contain a value or not.</summary>
 			/// <returns>Returns true if the list contains the specified value.</returns>
@@ -2474,7 +2984,7 @@ SortedList
 		/// this argument returns either the greatest element that less than the specified value,
 		/// or the least element that greater than the specified value.
 		/// </param>
-		/// <param name="orderer">The comparar for two elements returning std::(strong|weak)_ordering.</param>
+		/// <param name="orderer">The comparer for two elements returning std::(strong|weak)_ordering.</param>
 		template<typename T, typename K, typename F>
 		vint BinarySearchLambda(const T* buffer, vint count, const K& item, vint& index, F&& orderer)
 		{
@@ -2589,12 +3099,23 @@ SortedList
 		public:
 			/// <summary>Create an empty list.</summary>
 			SortedList() = default;
-			SortedList(SortedList<T>&& container) : ListBase<T>(std::move(container)) {}
-			SortedList<T>& operator=(SortedList<T> && _move) = default;
+			SortedList(SortedList<T>&& source) : ListBase<T>(std::move(source)) {}
+			SortedList<T>& operator=(SortedList<T>&&) = default;
 
-			SortedList(const SortedList<T>&xs)
-				: ListBase<T>(std::move(const_cast<ListBase<T>&>(static_cast<const ListBase<T>&>(xs))))
+			/// <summary>Take the storage of an array or list and sort the elements in place.</summary>
+			template<typename C>
+				requires(std::same_as<C, Array<T>> || std::same_as<C, List<T>>)
+			SortedList(C&& source)
+				: ListBase<T>(std::move(source))
 			{
+				Sort(this->buffer, this->count);
+			}
+
+			template<typename C>
+				requires(std::same_as<C, Array<T>> || std::same_as<C, List<T>>)
+			SortedList<T>& operator=(C&& source)
+			{
+				return *this = SortedList<T>(std::move(source));
 			}
 
 			/// <summary>Test does the list contain a value or not.</summary>
@@ -2779,6 +3300,13 @@ Random Access
 		namespace randomaccess_internal
 		{
 			template<typename T>
+			struct RandomAccessable<ArrayBase<T>>
+			{
+				static const bool							CanRead = true;
+				static const bool							CanResize = false;
+			};
+
+			template<typename T>
 			struct RandomAccessable<Array<T>>
 			{
 				static const bool							CanRead = true;
@@ -2842,26 +3370,13 @@ namespace vl
 			{
 			private:
 				const Dictionary<KT, VT>*			container;
-				vint								index;
+				vint								index = -1;
 				Nullable<KVPair>					current;
 
-				void UpdateCurrent()
-				{
-					if(index<container->Count())
-					{
-						current = { container->Keys().Get(index),container->Values().Get(index) };
-					}
-				}
 			public:
-				Enumerator(const Dictionary<KT, VT>* _container, vint _index=-1)
+				Enumerator(const Dictionary<KT, VT>* _container)
+					: container(_container)
 				{
-					container=_container;
-					index=_index;
-				}
-				
-				IEnumerator<KVPair>* Clone()const override
-				{
-					return new Enumerator(container, index);
 				}
 
 				const KVPair& Current()const override
@@ -2876,15 +3391,10 @@ namespace vl
 
 				bool Next() override
 				{
+					if (index + 1 >= container->Count()) return false;
 					index++;
-					UpdateCurrent();
-					return index>=0 && index<container->Count();
-				}
-
-				void Reset() override
-				{
-					index=-1;
-					UpdateCurrent();
+					current = { container->Keys().Get(index), container->Values().Get(index) };
+					return true;
 				}
 
 				bool Evaluated()const override
@@ -2949,7 +3459,12 @@ namespace vl
 				return* this;
 			}
 
-			IEnumerator<KVPair>* CreateEnumerator()const
+			EnumerableSource<KVPair> GetEnumerableSource() const override
+			{
+				return { this, {}, true };
+			}
+
+			IEnumerator<KVPair>* CreateEnumerator()const override
 			{
 				return new Enumerator(this);
 			}
@@ -3094,32 +3609,15 @@ namespace vl
 			{
 			private:
 				const Group<KT, VT>*				container;
-				vint								keyIndex;
-				vint								valueIndex;
+				vint								keyIndex = 0;
+				vint								valueIndex = -1;
+				vint								index = -1;
 				Nullable<KVPair>					current;
 
-				void UpdateCurrent()
-				{
-					if (keyIndex < container->Count())
-					{
-						const ValueContainer& values = container->GetByIndex(keyIndex);
-						if (valueIndex < values.Count())
-						{
-							current = { container->Keys().Get(keyIndex) ,values.Get(valueIndex) };
-						}
-					}
-				}
 			public:
-				Enumerator(const Group<KT, VT>* _container, vint _keyIndex=-1, vint _valueIndex=-1)
+				Enumerator(const Group<KT, VT>* _container)
+					: container(_container)
 				{
-					container=_container;
-					keyIndex=_keyIndex;
-					valueIndex=_valueIndex;
-				}
-				
-				IEnumerator<KVPair>* Clone()const override
-				{
-					return new Enumerator(container, keyIndex, valueIndex);
 				}
 
 				const KVPair& Current()const override
@@ -3129,50 +3627,24 @@ namespace vl
 
 				vint Index()const override
 				{
-					if(0<=keyIndex && keyIndex<container->Count())
-					{
-						vint index=0;
-						for(vint i=0;i<keyIndex;i++)
-						{
-							index+=container->GetByIndex(i).Count();
-						}
-						return index+valueIndex;
-					}
-					else
-					{
-						return -1;
-					}
+					return index;
 				}
 
 				bool Next() override
 				{
-					if(keyIndex==-1)
+					while (keyIndex < container->Count())
 					{
-						keyIndex=0;
-					}
-					while(keyIndex<container->Count())
-					{
-						valueIndex++;
-						const ValueContainer& values=container->GetByIndex(keyIndex);
-						if(valueIndex<values.Count())
+						auto&& values = container->GetByIndex(keyIndex);
+						if (++valueIndex < values.Count())
 						{
-							UpdateCurrent();
+							index++;
+							current = { container->Keys().Get(keyIndex), values.Get(valueIndex) };
 							return true;
 						}
-						else
-						{
-							keyIndex++;
-							valueIndex=-1;
-						}
+						keyIndex++;
+						valueIndex = -1;
 					}
 					return false;
-				}
-
-				void Reset() override
-				{
-					keyIndex=-1;
-					valueIndex=-1;
-					UpdateCurrent();
 				}
 
 				bool Evaluated()const override
@@ -3230,7 +3702,12 @@ namespace vl
 				return*this;
 			}
 
-			IEnumerator<KVPair>* CreateEnumerator()const
+			EnumerableSource<KVPair> GetEnumerableSource() const override
+			{
+				return { this, {}, true };
+			}
+
+			IEnumerator<KVPair>* CreateEnumerator()const override
 			{
 				return new Enumerator(this);
 			}
@@ -3564,9 +4041,9 @@ Random Access
 					return t.Count();
 				}
 
-				static Pair<KT, VT> GetValue(const Dictionary<KT, VT>& t, vint index)
+				static Pair<const KT&, const VT&> GetValue(const Dictionary<KT, VT>& t, vint index)
 				{
-					return Pair<KT, VT>(t.Keys().Get(index), t.Values().Get(index));
+					return { t.Keys().Get(index), t.Values().Get(index) };
 				}
 
 				static void AppendValue(Dictionary<KT, VT>& t, const Pair<KT, VT>& value)
@@ -3584,6 +4061,469 @@ Random Access
 }
 
 #endif
+
+/***********************************************************************
+.\COLLECTIONS\OPERATIONENUMERABLE.H
+***********************************************************************/
+/***********************************************************************
+Author: Zihan Chen (vczh)
+Licensed under https://github.com/vczh-libraries/License
+***********************************************************************/
+
+#ifndef VCZH_COLLECTIONS_OPERATIONENUMERABLE
+#define VCZH_COLLECTIONS_OPERATIONENUMERABLE
+
+#include <coroutine>
+#include <exception>
+
+/***********************************************************************
+Operator frames
+***********************************************************************/
+
+namespace vl::collections::operation_internal
+{
+	struct Promise
+	{
+		std::exception_ptr					failure;
+
+		std::suspend_always initial_suspend() const noexcept { return {}; }
+		std::suspend_always final_suspend() const noexcept { return {}; }
+		void return_void() const noexcept {}
+		void unhandled_exception() noexcept { failure = std::current_exception(); }
+		void await_transform() = delete;
+	};
+
+	template<typename P>
+	class Frame
+	{
+	private:
+		std::coroutine_handle<P>			handle;
+		std::exception_ptr					failure;
+
+	public:
+		Frame(std::coroutine_handle<P> _handle = {})
+			: handle(_handle)
+		{
+		}
+
+		Frame(Frame&& other) noexcept
+			: handle(std::exchange(other.handle, {}))
+			, failure(std::move(other.failure))
+		{
+		}
+
+		Frame& operator=(Frame&& other) noexcept
+		{
+			std::swap(handle, other.handle);
+			std::swap(failure, other.failure);
+			return *this;
+		}
+
+		~Frame()
+		{
+			if (handle) handle.destroy();
+		}
+
+		P& State() const
+		{
+			return handle.promise();
+		}
+
+		bool Next()
+		{
+			if (handle)
+			{
+				handle.resume();
+				if (!handle.done()) return true;
+				failure = std::move(handle.promise().failure);
+				std::exchange(handle, {}).destroy();
+			}
+			if (failure) std::rethrow_exception(failure);
+			return false;
+		}
+	};
+
+	// An operator gets a fresh frame per traversal. The yielded expression lives
+	// until the next resume, so a filter can forward even a non-copyable value.
+	template<typename T>
+	struct Stream
+	{
+		struct promise_type : Promise
+		{
+			const T*						current = nullptr;
+
+			Stream get_return_object()
+			{
+				return { std::coroutine_handle<promise_type>::from_promise(*this) };
+			}
+
+			std::suspend_always yield_value(const T& value) noexcept
+			{
+				current = &value;
+				return {};
+			}
+		};
+
+		Frame<promise_type>					frame;
+
+		const T* Next()
+		{
+			return frame.Next() ? frame.State().current : nullptr;
+		}
+	};
+}
+
+namespace vl
+{
+	namespace collections
+	{
+
+/***********************************************************************
+EmptyEnumerable
+***********************************************************************/
+
+		template<typename T>
+		class EmptyEnumerator : public Object, public virtual IEnumerator<T>
+		{
+			const T& Current()const override
+			{
+				CHECK_FAIL(L"EmptyEnumerable<T>::Enumerator::Current()#This collection is empty.");
+			}
+
+			vint Index()const override
+			{
+				return -1;
+			}
+
+			bool Next()override
+			{
+				return false;
+			}
+
+			bool Evaluated()const override
+			{
+				return true;
+			}
+		};
+
+/***********************************************************************
+Collection access
+***********************************************************************/
+
+		namespace randomaccess_internal
+		{
+			template<typename T>
+			struct AssociativeAccess
+			{
+				static constexpr bool					Enabled = false;
+			};
+
+			template<typename K, typename V>
+			struct AssociativeAccess<Pair<const K&, const V&>>
+			{
+				static constexpr bool					Enabled = true;
+				const Dictionary<K, V>*					dictionary = nullptr;
+				const Group<K, V>*						group = nullptr;
+			};
+
+			// Inspect a source once. Only the original collection can supply these shortcuts.
+			template<typename T>
+			struct CollectionView : AssociativeAccess<T>
+			{
+				using Access = AssociativeAccess<T>;
+
+				const IEnumerable<T>&					source;
+				const ArrayBase<T>*						array = nullptr;
+				const Func<operation_internal::Stream<T>()>* factory = nullptr;
+
+				template<typename C>
+				CollectionView(const C& collection)
+					: source(collection)
+				{
+					if constexpr (std::is_base_of_v<ArrayBase<T>, C>)
+					{
+						array = &collection;
+					}
+					else if constexpr (requires(Access& access) { access.dictionary = &collection; })
+					{
+						this->dictionary = &collection;
+					}
+					else if constexpr (requires(Access& access) { access.group = &collection; })
+					{
+						this->group = &collection;
+					}
+					else
+					{
+						const IEnumerable<T>* object;
+						if constexpr (std::same_as<C, LazyList<T>>)
+						{
+							object = collection.source.collection;
+							if (!object && collection.source.factory)
+							{
+								factory = &collection.source.factory;
+							}
+						}
+						else
+						{
+							object = collection.GetEnumerableSource().collection;
+						}
+						if (!object) return;
+						array = dynamic_cast<const ArrayBase<T>*>(object);
+						if constexpr (Access::Enabled)
+						{
+							if (!array)
+							{
+								this->dictionary = dynamic_cast<decltype(this->dictionary)>(object);
+								if (!this->dictionary)
+								{
+									this->group = dynamic_cast<decltype(this->group)>(object);
+								}
+							}
+						}
+					}
+				}
+
+				bool Ordered() const
+				{
+					if constexpr (Access::Enabled)
+					{
+						if (this->dictionary) return true;
+					}
+					return array && dynamic_cast<const SortedList<T>*>(array);
+				}
+
+				vint Count() const
+				{
+					if (array) return array->Count();
+					if constexpr (Access::Enabled)
+					{
+						if (this->dictionary) return this->dictionary->Count();
+						if (this->group)
+						{
+							vint count = 0;
+							for (vint i = 0; i < this->group->Count(); i++)
+							{
+								count += this->group->GetByIndex(i).Count();
+							}
+							return count;
+						}
+					}
+					return -1;
+				}
+
+				class Reader
+				{
+				private:
+					const CollectionView&				view;
+					IEnumerator<T>*						enumerator = nullptr;
+					operation_internal::Stream<T>		stream;
+					vint								index = 0;
+					vint								keyIndex = 0;
+					struct NoCurrent {};
+					std::conditional_t<Access::Enabled, Nullable<T>, NoCurrent> current;
+
+				public:
+					NOT_COPYABLE(Reader);
+
+					Reader(const CollectionView& _view)
+						: view(_view)
+						, stream(view.factory ? (*view.factory)() : operation_internal::Stream<T>{})
+					{
+					}
+
+					~Reader()
+					{
+						delete enumerator;
+					}
+
+					bool Skip(vint count)
+					{
+						if (count <= 0) return true;
+						if (view.array)
+						{
+							index = count;
+							return true;
+						}
+						if constexpr (Access::Enabled)
+						{
+							if (view.dictionary)
+							{
+								index = count;
+								return true;
+							}
+							if (auto group = view.group)
+							{
+								while (keyIndex < group->Count())
+								{
+									auto size = group->GetByIndex(keyIndex).Count();
+									if (count < size) break;
+									count -= size;
+									keyIndex++;
+								}
+								index = count;
+								return true;
+							}
+						}
+						for (vint i = 0; i < count; i++)
+						{
+							if (!Next()) return false;
+						}
+						return true;
+					}
+
+					// Pairwise checks both known limits before it advances either input.
+					bool AtEnd() const
+					{
+						if (view.array) return index >= view.array->Count();
+						if constexpr (Access::Enabled)
+						{
+							if (view.dictionary) return index >= view.dictionary->Count();
+							if (view.group) return keyIndex >= view.group->Count();
+						}
+						return false;
+					}
+
+					const T* Next()
+					{
+						if (view.array)
+						{
+							return index < view.array->Count() ? &view.array->Get(index++) : nullptr;
+						}
+						if constexpr (Access::Enabled)
+						{
+							if (auto dictionary = view.dictionary)
+							{
+								if (index >= dictionary->Count()) return nullptr;
+								current = { dictionary->Keys()[index], dictionary->Values()[index] };
+								index++;
+								return &current.Value();
+							}
+							if (auto group = view.group)
+							{
+								if (keyIndex >= group->Count()) return nullptr;
+								auto&& values = group->GetByIndex(keyIndex);
+								current = { group->Keys()[keyIndex], values[index] };
+								if (++index == values.Count())
+								{
+									keyIndex++;
+									index = 0;
+								}
+								return &current.Value();
+							}
+						}
+						if (view.factory) return stream.Next();
+						if (!enumerator) enumerator = view.source.CreateEnumerator();
+						return enumerator->Next() ? &enumerator->Current() : nullptr;
+					}
+				};
+
+				Reader Read() const
+				{
+					return Reader(*this);
+				}
+
+				template<typename F>
+				T Aggregate(F&& f) const
+				{
+					auto reader = Read();
+					auto first = reader.Next();
+					CHECK_ERROR(first, L"LazyList<T>::Aggregate(F)#Aggregate failed to calculate from an empty container.");
+					T result = *first;
+					while (auto item = reader.Next())
+					{
+						if constexpr (std::is_move_assignable_v<T>)
+						{
+							result = f(result, *item);
+						}
+						else
+						{
+							T next = f(result, *item);
+							memory_management::MoveAssign(result, next);
+						}
+					}
+					return result;
+				}
+
+				Nullable<T> Endpoint(bool last) const
+				{
+					if (array)
+					{
+						if (array->Count() == 0) return {};
+						return array->Get(last ? array->Count() - 1 : 0);
+					}
+					if constexpr (Access::Enabled)
+					{
+						if (auto dictionary = this->dictionary)
+						{
+							if (dictionary->Count() == 0) return {};
+							auto i = last ? dictionary->Count() - 1 : 0;
+							return T(dictionary->Keys()[i], dictionary->Values()[i]);
+						}
+						if (auto group = this->group)
+						{
+							if (group->Count() == 0) return {};
+							auto i = last ? group->Count() - 1 : 0;
+							auto&& values = group->GetByIndex(i);
+							return T(group->Keys()[i], values[last ? values.Count() - 1 : 0]);
+						}
+					}
+					auto reader = Read();
+					Nullable<T> result;
+					while (auto item = reader.Next())
+					{
+						result = *item;
+						if (!last) break;
+					}
+					return result;
+				}
+			};
+		}
+
+/***********************************************************************
+CompareEnumerable
+***********************************************************************/
+
+		/// <summary>Compare two enumerables.</summary>
+		/// <typeparam name="T">Type of elements in the first enumerable.</typeparam>
+		/// <typeparam name="U">Type of elements in the second enumerable.</typeparam>
+		/// <returns>
+		/// Returns a positive value when the first enumerable is greater than the second enumerable.
+		/// Returns a negative value when the first enumerable is lesser than the second enumerable.
+		/// Returns zero when the two enumerables equal.
+		/// </returns>
+		/// <param name="a">The first enumerable to compare.</param>
+		/// <param name="b">The second enumerable to compare.</param>
+		/// <remarks>
+		/// The comparison result is similar to comparing two strings.
+		/// When an enumerable contains no value but another one does, the empty one is lesser.
+		/// When an enumerable is the prefix of another one, the prefix is lesser.
+		/// When two enumerable contain the same values in the same order, they equals.
+		/// In other cases, the results represents the comparison result of the first pair of inequal values in enumerables.
+		/// </remarks>
+		template<typename T, typename U>
+		auto CompareEnumerable(const IEnumerable<T>& a, const IEnumerable<U>& b) -> decltype(std::declval<T>() <=> std::declval<U>())
+		{
+			randomaccess_internal::CollectionView<T> left(a);
+			randomaccess_internal::CollectionView<U> right(b);
+			auto first = left.Read();
+			auto second = right.Read();
+			while (true)
+			{
+				auto x = first.Next();
+				auto y = second.Next();
+				if (!x && !y) return std::strong_ordering::equal;
+				if (!x) return std::strong_ordering::less;
+				if (!y) return std::strong_ordering::greater;
+				auto ordering = *x <=> *y;
+				if (ordering != 0) return ordering;
+			}
+		}
+
+	}
+}
+
+#endif
+
 
 /***********************************************************************
 .\COLLECTIONS\OPERATIONCOPYFROM.H
@@ -3608,88 +4548,30 @@ Copy Functions for Containers
 
 		namespace copyfrom_internal
 		{
-			using namespace randomaccess_internal;
-
-			template<typename Ds, typename Ss, bool DsRA, bool SsRA>
-			struct CopyFromAlgorithm
-			{
-			};
-
 			template<typename Ds, typename Ss>
-			struct CopyFromAlgorithm<Ds, Ss, true, true>
+			void CopyIndexed(Ds& ds, const Ss& ss, bool append)
 			{
-				static void Perform(Ds& ds, const Ss& ss, bool append)
+				using D = randomaccess_internal::RandomAccess<Ds>;
+				using S = randomaccess_internal::RandomAccess<Ss>;
+				auto count = S::GetCount(ss);
+				if constexpr (randomaccess_internal::RandomAccessable<Ds>::CanResize)
 				{
-					vint copyCount=RandomAccess<Ss>::GetCount(ss);
-					vint index=(append?RandomAccess<Ds>::GetCount(ds):0);
-					vint resizeCount=index+copyCount;
-					RandomAccess<Ds>::SetCount(ds, resizeCount);
-					for(vint i=0;i<copyCount;i++)
+					auto index = append ? D::GetCount(ds) : 0;
+					D::SetCount(ds, index + count);
+					for (vint i = 0; i < count; i++)
 					{
-						RandomAccess<Ds>::SetValue(ds, index+i, RandomAccess<Ss>::GetValue(ss, i));
+						D::SetValue(ds, index + i, S::GetValue(ss, i));
 					}
 				}
-			};
-
-			template<typename Ds, typename Ss>
-			struct CopyFromAlgorithm<Ds, Ss, false, true>
-			{
-				static void Perform(Ds& ds, const Ss& ss, bool append)
+				else
 				{
-					if(!append)
+					if (!append) ds.Clear();
+					for (vint i = 0; i < count; i++)
 					{
-						ds.Clear();
-					}
-					vint copyCount=RandomAccess<Ss>::GetCount(ss);
-					for(vint i=0;i<copyCount;i++)
-					{
-						RandomAccess<Ds>::AppendValue(ds, RandomAccess<Ss>::GetValue(ss, i));
+						D::AppendValue(ds, S::GetValue(ss, i));
 					}
 				}
-			};
-
-			template<typename Ds, typename Ss>
-			struct CopyFromAlgorithm<Ds, Ss, true, false>
-			{
-				static void Perform(Ds& ds, const Ss& ss, bool append)
-				{
-					Ptr<IEnumerator<typename Ss::ElementType>> enumerator;
-					vint copyCount=0;
-
-					enumerator = Ptr(ss.CreateEnumerator());
-					while(enumerator->Next())
-					{
-						copyCount++;
-					}
-
-					vint index=(append?RandomAccess<Ds>::GetCount(ds):0);
-					vint resizeCount=index+copyCount;
-					RandomAccess<Ds>::SetCount(ds, resizeCount);
-
-					enumerator = Ptr(ss.CreateEnumerator());
-					while(enumerator->Next())
-					{
-						RandomAccess<Ds>::SetValue(ds, index++, enumerator->Current());
-					}
-				}
-			};
-
-			template<typename Ds, typename Ss>
-			struct CopyFromAlgorithm<Ds, Ss, false, false>
-			{
-				static void Perform(Ds& ds, const Ss& ss, bool append)
-				{
-					if (!append)
-					{
-						ds.Clear();
-					}
-					auto enumerator = Ptr(ss.CreateEnumerator());
-					while (enumerator->Next())
-					{
-						RandomAccess<Ds>::AppendValue(ds, enumerator->Current());
-					}
-				}
-			};
+			}
 
 			template<typename T>
 			struct Slice
@@ -3732,7 +4614,47 @@ Copy Functions for Containers
 		template<typename Ds, typename Ss>
 		void CopyFrom(Ds& ds, const Ss& ss, bool append = false)
 		{
-			copyfrom_internal::CopyFromAlgorithm<Ds, Ss, randomaccess_internal::RandomAccessable<Ds>::CanResize, randomaccess_internal::RandomAccessable<Ss>::CanRead>::Perform(ds, ss, append);
+			if constexpr (randomaccess_internal::RandomAccessable<Ss>::CanRead)
+			{
+				copyfrom_internal::CopyIndexed(ds, ss, append);
+			}
+			else
+			{
+				using T = typename Ss::ElementType;
+				randomaccess_internal::CollectionView<T> view(ss);
+				if (view.array)
+				{
+					return copyfrom_internal::CopyIndexed(ds, *view.array, append);
+				}
+				if constexpr (randomaccess_internal::AssociativeAccess<T>::Enabled)
+				{
+					if (view.dictionary)
+					{
+						return copyfrom_internal::CopyIndexed(ds, *view.dictionary, append);
+					}
+				}
+
+				auto reader = view.Read();
+				if constexpr (randomaccess_internal::RandomAccessable<Ds>::CanResize)
+				{
+					// The query may still be reading ds. Replace its storage only after the last item.
+					List<typename Ds::ElementType> items;
+					if (append) copyfrom_internal::CopyIndexed(items, ds, false);
+					while (auto item = reader.Next())
+					{
+						items.Add(*item);
+					}
+					ds = std::move(items);
+				}
+				else
+				{
+					if (!append) ds.Clear();
+					while (auto item = reader.Next())
+					{
+						randomaccess_internal::RandomAccess<Ds>::AppendValue(ds, *item);
+					}
+				}
+			}
 		}
 		
 		/// <summary>Copy containers.</summary>
@@ -3762,955 +4684,6 @@ Copy Functions for Containers
 			copyfrom_internal::Slice<S> slice = { begin, end - begin };
 			CopyFrom(ds, slice, append);
 		}
-	}
-}
-
-#endif
-
-/***********************************************************************
-.\COLLECTIONS\OPERATIONENUMERABLE.H
-***********************************************************************/
-/***********************************************************************
-Author: Zihan Chen (vczh)
-Licensed under https://github.com/vczh-libraries/License
-***********************************************************************/
-
-#ifndef VCZH_COLLECTIONS_OPERATIONENUMERABLE
-#define VCZH_COLLECTIONS_OPERATIONENUMERABLE
-
-
-namespace vl
-{
-	namespace collections
-	{
-
-/***********************************************************************
-EmptyEnumerable
-***********************************************************************/
-
-		template<typename T>
-		class EmptyEnumerator : public Object, public virtual IEnumerator<T>
-		{
-			IEnumerator<T>* Clone()const override
-			{
-				return new EmptyEnumerator<T>();
-			}
-
-			const T& Current()const override
-			{
-				CHECK_FAIL(L"EmptyEnumerable<T>::Enumerator::Current()#This collection is empty.");
-			}
-
-			vint Index()const override
-			{
-				return -1;
-			}
-
-			bool Next()override
-			{
-				return false;
-			}
-
-			void Reset()override
-			{
-			}
-
-			bool Evaluated()const override
-			{
-				return true;
-			}
-		};
-
-/***********************************************************************
-RangeEnumerator
-***********************************************************************/
-
-		template<typename T>
-		class RangeEnumerator : public Object, public virtual IEnumerator<T>
-		{
-		protected:
-			T			start;
-			T			count;
-			T			current;
-		public:
-			RangeEnumerator(T _start, T _count, T _current)
-				:start(_start)
-				,count(_count)
-				,current(_current)
-			{
-			}
-
-			RangeEnumerator(T _start, T _count)
-				:start(_start)
-				,count(_count)
-				,current(_start-1)
-			{
-			}
-
-			IEnumerator<T>* Clone()const override
-			{
-				return new RangeEnumerator(start, count, current);
-			}
-
-			const T& Current()const override
-			{
-				return current;
-			}
-
-			T Index()const override
-			{
-				return current-start;
-			}
-
-			bool Next()override
-			{
-				if(start-1<=current && current<start+count-1)
-				{
-					current++;
-					return true;
-				}
-				else
-				{
-					return false;
-				}
-			}
-
-			void Reset()override
-			{
-				current=start-1;
-			}
-
-			bool Evaluated()const override
-			{
-				return true;
-			}
-		};
-
-/***********************************************************************
-ContainerEnumerator
-***********************************************************************/
-
-		template<typename T, typename TContainer>
-		class ContainerEnumerator : public Object, public virtual IEnumerator<T>
-		{
-		private:
-			Ptr<TContainer>					container;
-			vint							index;
-
-		public:
-			ContainerEnumerator(Ptr<TContainer> _container, vint _index=-1)
-			{
-				container=_container;
-				index=_index;
-			}
-
-			IEnumerator<T>* Clone()const override
-			{
-				return new ContainerEnumerator(container, index);
-			}
-
-			const T& Current()const override
-			{
-				return container->Get(index);
-			}
-
-			vint Index()const override
-			{
-				return index;
-			}
-
-			bool Next()override
-			{
-				index++;
-				return index>=0 && index<container->Count();
-			}
-
-			void Reset()override
-			{
-				index=-1;
-			}
-
-			bool Evaluated()const override
-			{
-				return true;
-			}
-		};
-
-/***********************************************************************
-CompareEnumerable
-***********************************************************************/
-
-		/// <summary>Compare two enumerables.</summary>
-		/// <typeparam name="T">Type of elements in the first enumerable.</typeparam>
-		/// <typeparam name="U">Type of elements in the second enumerable.</typeparam>
-		/// <returns>
-		/// Returns a positive value when the first enumerable is greater than the second enumerable.
-		/// Returns a negative value when the first enumerable is lesser than the second enumerable.
-		/// Returns zero when the two enumerables equal.
-		/// </returns>
-		/// <param name="a">The first enumerable to compare.</param>
-		/// <param name="b">The second enumerable to compare.</param>
-		/// <remarks>
-		/// The comparison result is similar to comparing two strings.
-		/// When an enumerable contains no value but another one does, the empty one is lesser.
-		/// When an enumerable is the prefix of another one, the prefix is lesser.
-		/// When two enumerable contain the same values in the same order, they equals.
-		/// In other cases, the results represents the comparison result of the first pair of inequal values in enumerables.
-		/// </remarks>
-		template<typename T, typename U>
-		auto CompareEnumerable(const IEnumerable<T>& a, const IEnumerable<U>& b) -> decltype(std::declval<T>() <=> std::declval<T>())
-		{
-			auto ator = Ptr(a.CreateEnumerator());
-			auto btor = Ptr(b.CreateEnumerator());
-			while (true)
-			{
-				bool a = ator->Next();
-				bool b = btor->Next();
-				if (a && !b) return std::strong_ordering::greater;
-				if (!a&&b) return std::strong_ordering::less;
-				if (!a && !b) break;
-
-				const T& ac = ator->Current();
-				const U& bc = btor->Current();
-				auto ordering = ac <=> bc;
-				if (ordering != 0) return ordering;
-			}
-			return std::strong_ordering::equal;
-		}
-
-		template<typename T>
-		struct SortedListOperations
-		{
-			static bool Contains(const SortedList<T>& items, const T& item)
-			{
-				return items.Contains(item);
-			}
-		};
-
-		template<typename T>
-		struct SortedListOperations<Ptr<T>>
-		{
-			static bool Contains(const SortedList<Ptr<T>>& items, const Ptr<T>& item)
-			{
-				return items.Contains(item.Obj());
-			}
-		};
-	}
-}
-
-#endif
-
-
-/***********************************************************************
-.\COLLECTIONS\OPERATIONCONCAT.H
-***********************************************************************/
-/***********************************************************************
-Author: Zihan Chen (vczh)
-Licensed under https://github.com/vczh-libraries/License
-***********************************************************************/
-
-#ifndef VCZH_COLLECTIONS_OPERATIONCONCAT
-#define VCZH_COLLECTIONS_OPERATIONCONCAT
-
-
-namespace vl
-{
-	namespace collections
-	{
-
-/***********************************************************************
-Concat
-***********************************************************************/
-
-		template<typename T>
-		class ConcatEnumerator : public virtual IEnumerator<T>
-		{
-		protected:
-			IEnumerator<T>*					enumerator1;
-			IEnumerator<T>*					enumerator2;
-			vint							index;
-			bool							turned;
-		public:
-			ConcatEnumerator(IEnumerator<T>* _enumerator1, IEnumerator<T>* _enumerator2, vint _index=-1, bool _turned=false)
-				:enumerator1(_enumerator1)
-				,enumerator2(_enumerator2)
-				,index(_index)
-				,turned(_turned)
-			{
-			}
-
-			~ConcatEnumerator()
-			{
-				delete enumerator1;
-				delete enumerator2;
-			}
-
-			IEnumerator<T>* Clone()const override
-			{
-				return new ConcatEnumerator(enumerator1->Clone(), enumerator2->Clone(), index, turned);
-			}
-
-			const T& Current()const override
-			{
-				if(turned)
-				{
-					return enumerator2->Current();
-				}
-				else
-				{
-					return enumerator1->Current();
-				}
-			}
-
-			vint Index()const override
-			{
-				return index;
-			}
-
-			bool Next()override
-			{
-				index++;
-				if(turned)
-				{
-					return enumerator2->Next();
-				}
-				else
-				{
-					if(enumerator1->Next())
-					{
-						return true;
-					}
-					else
-					{
-						turned=true;
-						return enumerator2->Next();
-					}
-				}
-			}
-
-			void Reset()override
-			{
-				enumerator1->Reset();
-				enumerator2->Reset();
-				index=-1;
-				turned=false;
-			}
-
-			bool Evaluated()const override
-			{
-				return enumerator1->Evaluated() && enumerator2->Evaluated();
-			}
-		};
-	}
-}
-
-#endif
-
-/***********************************************************************
-.\COLLECTIONS\OPERATIONPAIR.H
-***********************************************************************/
-/***********************************************************************
-Author: Zihan Chen (vczh)
-Licensed under https://github.com/vczh-libraries/License
-***********************************************************************/
-
-#ifndef VCZH_COLLECTIONS_OPERATIONPAIR
-#define VCZH_COLLECTIONS_OPERATIONPAIR
-
-
-namespace vl
-{
-	namespace collections
-	{
-
-/***********************************************************************
-Pairwise
-***********************************************************************/
-
-		template<typename S, typename T>
-		class PairwiseEnumerator : public virtual IEnumerator<Pair<S, T>>
-		{
-		protected:
-			IEnumerator<S>*					enumerator1;
-			IEnumerator<T>*					enumerator2;
-			Nullable<Pair<S, T>>			current;
-		public:
-			PairwiseEnumerator(IEnumerator<S>* _enumerator1, IEnumerator<T>* _enumerator2, Nullable<Pair<S, T>> _current = {})
-				:enumerator1(_enumerator1)
-				,enumerator2(_enumerator2)
-				,current(_current)
-			{
-			}
-
-			~PairwiseEnumerator()
-			{
-				delete enumerator1;
-				delete enumerator2;
-			}
-
-			IEnumerator<Pair<S, T>>* Clone()const override
-			{
-				return new PairwiseEnumerator(enumerator1->Clone(), enumerator2->Clone(), current);
-			}
-
-			const Pair<S, T>& Current()const override
-			{
-				return current.Value();
-			}
-
-			vint Index()const override
-			{
-				return enumerator1->Index();
-			}
-
-			bool Next()override
-			{
-				if (enumerator1->Next() && enumerator2->Next())
-				{
-					current = Pair<S, T>(enumerator1->Current(), enumerator2->Current());
-					return true;
-				}
-				else
-				{
-					return false;
-				}
-			}
-
-			void Reset()override
-			{
-				enumerator1->Reset();
-				enumerator2->Reset();
-			}
-
-			bool Evaluated()const override
-			{
-				return enumerator1->Evaluated() && enumerator2->Evaluated();
-			}
-		};
-	}
-}
-
-#endif
-
-/***********************************************************************
-.\COLLECTIONS\OPERATIONSEQUENCE.H
-***********************************************************************/
-/***********************************************************************
-Author: Zihan Chen (vczh)
-Licensed under https://github.com/vczh-libraries/License
-***********************************************************************/
-
-#ifndef VCZH_COLLECTIONS_OPERATIONSEQUENCE
-#define VCZH_COLLECTIONS_OPERATIONSEQUENCE
-
-
-namespace vl
-{
-	namespace collections
-	{
-
-/***********************************************************************
-Take
-***********************************************************************/
-
-		template<typename T>
-		class TakeEnumerator : public virtual IEnumerator<T>
-		{
-		protected:
-			IEnumerator<T>*			enumerator;
-			vint					count;
-		public:
-			TakeEnumerator(IEnumerator<T>* _enumerator, vint _count)
-				:enumerator(_enumerator)
-				,count(_count)
-			{
-			}
-
-			~TakeEnumerator()
-			{
-				delete enumerator;
-			}
-
-			IEnumerator<T>* Clone()const override
-			{
-				return new TakeEnumerator(enumerator->Clone(), count);
-			}
-
-			const T& Current()const override
-			{
-				return enumerator->Current();
-			}
-
-			vint Index()const override
-			{
-				return enumerator->Index();
-			}
-
-			bool Next()override
-			{
-				if(enumerator->Index()>=count-1) return false;
-				return enumerator->Next();
-			}
-
-			void Reset()override
-			{
-				enumerator->Reset();
-			}
-
-			bool Evaluated()const override
-			{
-				return enumerator->Evaluated();
-			}
-		};
-
-/***********************************************************************
-Skip
-***********************************************************************/
-
-		template<typename T>
-		class SkipEnumerator : public virtual IEnumerator<T>
-		{
-		protected:
-			IEnumerator<T>*			enumerator;
-			vint					count;
-			bool					skipped;
-		public:
-			SkipEnumerator(IEnumerator<T>* _enumerator, vint _count, bool _skipped=false)
-				:enumerator(_enumerator)
-				,count(_count)
-				,skipped(_skipped)
-			{
-			}
-
-			~SkipEnumerator()
-			{
-				delete enumerator;
-			}
-
-			IEnumerator<T>* Clone()const override
-			{
-				return new SkipEnumerator(enumerator->Clone(), count, skipped);
-			}
-
-			const T& Current()const override
-			{
-				return enumerator->Current();
-			}
-
-			vint Index()const override
-			{
-				return enumerator->Index()-count;
-			}
-
-			bool Next()override
-			{
-				if(!skipped)
-				{
-					skipped=true;
-					for(vint i=0;i<count;i++)
-					{
-						if(!enumerator->Next())
-						{
-							return false;
-						}
-					}
-				}
-				return enumerator->Next();
-			}
-
-			void Reset()override
-			{
-				enumerator->Reset();
-				skipped=false;
-			}
-
-			bool Evaluated()const override
-			{
-				return enumerator->Evaluated();
-			}
-		};
-
-/***********************************************************************
-Repeat
-***********************************************************************/
-
-		template<typename T>
-		class RepeatEnumerator : public virtual IEnumerator<T>
-		{
-		protected:
-			IEnumerator<T>*			enumerator;
-			vint					count;
-			vint					index;
-			vint					repeatedCount;
-		public:
-			RepeatEnumerator(IEnumerator<T>* _enumerator, vint _count, vint _index=-1, vint _repeatedCount=0)
-				:enumerator(_enumerator)
-				,count(_count)
-				,index(_index)
-				,repeatedCount(_repeatedCount)
-			{
-			}
-
-			~RepeatEnumerator()
-			{
-				delete enumerator;
-			}
-
-			IEnumerator<T>* Clone()const override
-			{
-				return new RepeatEnumerator(enumerator->Clone(), count, index, repeatedCount);
-			}
-
-			const T& Current()const override
-			{
-				return enumerator->Current();
-			}
-
-			vint Index()const override
-			{
-				return index;
-			}
-
-			bool Next()override
-			{
-				while(repeatedCount<count)
-				{
-					if(enumerator->Next())
-					{
-						index++;
-						return true;
-					}
-					repeatedCount++;
-					enumerator->Reset();
-				}
-				return false;
-			}
-
-			void Reset()override
-			{
-				enumerator->Reset();
-				index=-1;
-				repeatedCount=0;
-			}
-
-			bool Evaluated()const override
-			{
-				return enumerator->Evaluated();
-			}
-		};
-
-/***********************************************************************
-Distinct
-***********************************************************************/
-
-		template<typename T>
-		class DistinctEnumerator : public virtual IEnumerator<T>
-		{
-		protected:
-			IEnumerator<T>*		enumerator;
-			SortedList<T>		distinct;
-			Nullable<T>			lastValue;
-
-		public:
-			DistinctEnumerator(IEnumerator<T>* _enumerator)
-				:enumerator(_enumerator)
-			{
-			}
-
-			DistinctEnumerator(const DistinctEnumerator& _enumerator)
-				:lastValue(_enumerator.lastValue)
-			{
-				enumerator = _enumerator.enumerator->Clone();
-				CopyFrom(distinct, _enumerator.distinct);
-			}
-
-			~DistinctEnumerator()
-			{
-				delete enumerator;
-			}
-
-			IEnumerator<T>* Clone()const override
-			{
-				return new DistinctEnumerator(*this);
-			}
-
-			const T& Current()const override
-			{
-				return lastValue.Value();
-			}
-
-			vint Index()const override
-			{
-				return distinct.Count()-1;
-			}
-
-			bool Next()override
-			{
-				while (enumerator->Next())
-				{
-					const T& current = enumerator->Current();
-					if (!SortedListOperations<T>::Contains(distinct, current))
-					{
-						lastValue = current;
-						distinct.Add(current);
-						return true;
-					}
-				}
-				return false;
-			}
-
-			void Reset()override
-			{
-				enumerator->Reset();
-				distinct.Clear();
-			}
-		};
-
-/***********************************************************************
-Reverse
-***********************************************************************/
-
-		template<typename T>
-		class ReverseEnumerator : public virtual IEnumerator<T>
-		{
-		protected:
-			List<T>						cache;
-			vint						index;
-		public:
-			ReverseEnumerator(const IEnumerable<T>& enumerable)
-				:index(-1)
-			{
-				CopyFrom(cache, enumerable);
-			}
-
-			ReverseEnumerator(const ReverseEnumerator& _enumerator)
-				:index(_enumerator.index)
-			{
-				CopyFrom(cache, _enumerator.cache);
-			}
-
-			~ReverseEnumerator()
-			{
-			}
-
-			IEnumerator<T>* Clone()const override
-			{
-				return new ReverseEnumerator(*this);
-			}
-
-			const T& Current()const override
-			{
-				return cache.Get(cache.Count()-1-index);
-			}
-
-			vint Index()const override
-			{
-				return index;
-			}
-
-			bool Next()override
-			{
-				index++;
-				return index<cache.Count();
-			}
-
-			void Reset()override
-			{
-				index=-1;
-			}
-
-			bool Evaluated()const override
-			{
-				return true;
-			}
-		};
-
-/***********************************************************************
-FromIterator
-***********************************************************************/
-
-		template<typename T, typename I>
-		class FromIteratorEnumerable : public EnumerableBase<T>
-		{
-		private:
-			class Enumerator : public Object, public IEnumerator<T>
-			{
-			private:
-				I				begin;
-				I				end;
-				I				current;
-
-			public:
-				Enumerator(I _begin, I _end, I _current)
-					:begin(_begin)
-					,end(_end)
-					,current(_current)
-				{
-				}
-
-				IEnumerator<T>* Clone()const override
-				{
-					return new Enumerator(begin, end, current);
-				}
-
-				const T& Current()const override
-				{
-					return *current;
-				}
-
-				vint Index()const override
-				{
-					return current-begin;
-				}
-
-				bool Next()override
-				{
-					current++;
-					return begin<=current && current<end;
-				}
-
-				void Reset()override
-				{
-					current=begin-1;
-				}
-
-				bool Evaluated()const override
-				{
-					return true;
-				}
-			};
-		private:
-			I					begin;
-			I					end;
-		public:
-			IEnumerator<T>* CreateEnumerator()const
-			{
-				return new Enumerator(begin, end, begin - 1);
-			}
-
-			FromIteratorEnumerable(I _begin, I _end)
-				:begin(_begin)
-				,end(_end)
-			{
-			}
-
-			FromIteratorEnumerable(const FromIteratorEnumerable<T, I>& enumerable)
-				:begin(enumerable.begin)
-				,end(enumerable.end)
-			{
-			}
-		};
-
-		template<typename T>
-		class FromIterator
-		{
-		public:
-			template<typename I>
-			static FromIteratorEnumerable<T, I> Wrap(I begin, I end)
-			{
-				return FromIteratorEnumerable<T, I>(begin, end);
-			}
-		};
-
-		template<typename T>
-		FromIteratorEnumerable<T, const T*> FromPointer(const T* begin, const T* end)
-		{
-			return FromIteratorEnumerable<T, const T*>(begin, end);
-		}
-
-		template<typename T, int size>
-		FromIteratorEnumerable<T, T*> FromArray(T (&items)[size])
-		{
-			return FromIteratorEnumerable<T, T*>(&items[0], &items[size]);
-		}
-	}
-}
-
-#endif
-
-/***********************************************************************
-.\COLLECTIONS\OPERATIONSET.H
-***********************************************************************/
-/***********************************************************************
-Author: Zihan Chen (vczh)
-Licensed under https://github.com/vczh-libraries/License
-***********************************************************************/
-
-#ifndef VCZH_COLLECTIONS_OPERATIONSET
-#define VCZH_COLLECTIONS_OPERATIONSET
-
-
-namespace vl
-{
-	namespace collections
-	{
-
-/***********************************************************************
-Intersect/Except
-***********************************************************************/
-
-		template<typename T, bool Intersect>
-		class IntersectExceptEnumerator : public virtual IEnumerator<T>
-		{
-		protected:
-			IEnumerator<T>*				enumerator;
-			SortedList<T>				reference;
-			vint						index;
-
-		public:
-			IntersectExceptEnumerator(IEnumerator<T>* _enumerator, const IEnumerable<T>& _reference)
-				:enumerator(_enumerator)
-				,index(-1)
-			{
-				CopyFrom(reference, _reference);
-			}
-
-			IntersectExceptEnumerator(const IntersectExceptEnumerator& _enumerator)
-			{
-				enumerator=_enumerator.enumerator->Clone();
-				CopyFrom(reference, _enumerator.reference);
-				index=_enumerator.index;
-			}
-
-			~IntersectExceptEnumerator()
-			{
-				delete enumerator;
-			}
-
-			IEnumerator<T>* Clone()const override
-			{
-				return new IntersectExceptEnumerator(*this);
-			}
-
-			const T& Current()const override
-			{
-				return enumerator->Current();
-			}
-
-			vint Index()const override
-			{
-				return index;
-			}
-
-			bool Next()override
-			{
-				while(enumerator->Next())
-				{
-					if(SortedListOperations<T>::Contains(reference, enumerator->Current())==Intersect)
-					{
-						index++;
-						return true;
-					}
-				}
-				return false;
-			}
-
-			void Reset()override
-			{
-				enumerator->Reset();
-				index=-1;
-			}
-		};
 	}
 }
 
@@ -5205,459 +5178,6 @@ Partial Ordering
 
 
 /***********************************************************************
-.\PRIMITIVES\FUNCTION.H
-***********************************************************************/
-/***********************************************************************
-Author: Zihan Chen (vczh)
-Licensed under https://github.com/vczh-libraries/License
-***********************************************************************/
-
-#ifndef VCZH_FUNCTION
-#define VCZH_FUNCTION
-#include <memory.h>
-namespace vl
-{
-	template<typename T>
-	class Func;
- 
-/***********************************************************************
-vl::Func<R(TArgs...)>
-***********************************************************************/
-
-	namespace internal_invokers
-	{
-		template<typename R, typename ...TArgs>
-		class Invoker : public Object
-		{
-		public:
-			virtual R Invoke(TArgs&& ...args) = 0;
-		};
-
-		//------------------------------------------------------
-		
-		template<typename R, typename ...TArgs>
-		class StaticInvoker : public Invoker<R, TArgs...>
-		{
-		protected:
-			R(*function)(TArgs ...args);
-
-		public:
-			StaticInvoker(R(*_function)(TArgs...))
-				:function(_function)
-			{
-			}
-
-			R Invoke(TArgs&& ...args)override
-			{
-				return function(std::forward<TArgs>(args)...);
-			}
-		};
-
-		//------------------------------------------------------
-		
-		template<typename C, typename R, typename ...TArgs>
-		class MemberInvoker : public Invoker<R, TArgs...>
-		{
-		protected:
-			C*							sender;
-			R(C::*function)(TArgs ...args);
-
-		public:
-			MemberInvoker(C* _sender, R(C::*_function)(TArgs ...args))
-				:sender(_sender)
-				,function(_function)
-			{
-			}
-
-			R Invoke(TArgs&& ...args)override
-			{
-				return (sender->*function)(std::forward<TArgs>(args)...);
-			}
-		};
-
-		//------------------------------------------------------
-
-		template<typename C, typename R, typename ...TArgs>
-		class ObjectInvoker : public Invoker<R, TArgs...>
-		{
-		protected:
-			C							function;
-
-		public:
-			ObjectInvoker(const C& _function)
-				:function(_function)
-			{
-			}
-
-			ObjectInvoker(C&& _function)
-				:function(std::move(_function))
-			{
-			}
-
-			R Invoke(TArgs&& ...args)override
-			{
-				return function(std::forward<TArgs>(args)...);
-			}
-		};
-
-		//------------------------------------------------------
-
-		template<typename C, typename ...TArgs>
-		class ObjectInvoker<C, void, TArgs...> : public Invoker<void, TArgs...>
-		{
-		protected:
-			C							function;
-
-		public:
-			ObjectInvoker(const C& _function)
-				:function(_function)
-			{
-			}
-
-			ObjectInvoker(C&& _function)
-				:function(std::move(_function))
-			{
-			}
-
-			void Invoke(TArgs&& ...args)override
-			{
-				function(std::forward<TArgs>(args)...);
-			}
-		};
-	}
-
-	/// <summary>A type for functors.</summary>
-	/// <typeparam name="R">The return type.</typeparam>
-	/// <typeparam name="TArgs">Types of parameters.</typeparam>
-	template<typename R, typename ...TArgs>
-	class Func<R(TArgs...)> : public Object
-	{
-	protected:
-		Ptr<internal_invokers::Invoker<R, TArgs...>>		invoker;
-
-		template<typename R2, typename ...TArgs2>
-		static bool IsEmptyFunc(const Func<R2(TArgs2...)>& function)
-		{
-			return !function;
-		}
-
-		template<typename R2, typename ...TArgs2>
-		static bool IsEmptyFunc(Func<R2(TArgs2...)>& function)
-		{
-			return !function;
-		}
-
-		template<typename C>
-		static bool IsEmptyFunc(C&&)
-		{
-			return false;
-		}
-	public:
-		typedef R FunctionType(TArgs...);
-		typedef R ResultType;
-
-		/// <summary>Create a null functor.</summary>
-		Func() = default;
-
-		/// <summary>Copy a functor.</summary>
-		/// <param name="function">The functor to copy.</param>
-		Func(const Func<R(TArgs...)>& function) = default;
-
-		/// <summary>Move a functor.</summary>
-		/// <param name="function">The functor to move.</param>
-		Func(Func<R(TArgs...)>&& function) = default;
-
-		/// <summary>Create a functor from a function pointer.</summary>
-		/// <param name="function">The function pointer.</param>
-		Func(R(*function)(TArgs...))
-		{
-			invoker = Ptr(new internal_invokers::StaticInvoker<R, TArgs...>(function));
-		}
-
-		/// <summary>Create a functor from a method.</summary>
-		/// <typeparam name="C">Type of the class that this method belongs to.</typeparam>
-		/// <param name="sender">The object that this method belongs to.</param>
-		/// <param name="function">The method pointer.</param>
-		template<typename C>
-		Func(C* sender, R(C::*function)(TArgs...))
-		{
-			invoker = Ptr(new internal_invokers::MemberInvoker<C, R, TArgs...>(sender, function));
-		}
-
-		/// <summary>Create a functor from another compatible functor.</summary>
-		/// <typeparam name="C">Type of the functor to copy.</typeparam>
-		/// <param name="function">The functor to copy. It could be a lambda expression, or any types that has operator() members.</param>
-		template<typename C>
-			requires(!std::is_same_v<std::remove_cvref_t<C>, Func<R(TArgs...)>>)
-		Func(C&& function)
-			requires (
-				std::is_invocable_v<C, TArgs...>
-			) && (
-				std::is_same_v<void, R> ||
-				std::is_convertible_v<decltype(std::declval<C>()(std::declval<TArgs>()...)), R>
-			)
-		{
-			if (!IsEmptyFunc(function))
-			{
-				invoker = Ptr(new internal_invokers::ObjectInvoker<std::remove_cvref_t<C>, R, TArgs...>(std::forward<C&&>(function)));
-			}
-		}
-
-		/// <summary>Create a functor from another compatible functor.</summary>
-		/// <typeparam name="C">Type of the functor to copy.</typeparam>
-		/// <param name="function">The functor to copy. It could be a lambda expression, or any types that has operator() members.</param>
-		template<typename C>
-		Func(C* function)
-			requires (
-				std::is_invocable_v<C*, TArgs...>
-			) && (
-				std::is_same_v<void, R> ||
-				std::is_convertible_v<decltype(std::declval<C*>()(std::declval<TArgs>()...)), R>
-			)
-		{
-			if (!IsEmptyFunc(function))
-			{
-				invoker = Ptr(new internal_invokers::ObjectInvoker<C*, R, TArgs...>(function));
-			}
-		}
-
-		/// <summary>Invoke the function.</summary>
-		/// <returns>Returns the function result. It crashes when the functor is null.</returns>
-		/// <param name="args">Arguments to invoke the function.</param>
-		R operator()(TArgs ...args)const
-		{
-			return invoker->Invoke(std::forward<TArgs>(args)...);
-		}
-
-		Func<R(TArgs...)>& operator=(const Func<R(TArgs...)>& function)
-		{
-			invoker = function.invoker;
-			return *this;
-		}
-
-		Func<R(TArgs...)>& operator=(const Func<R(TArgs...)>&& function)
-		{
-			invoker = std::move(function.invoker);
-			return *this;
-		}
-
-		bool operator==(const Func<R(TArgs...)>& function)const
-		{
-			return invoker == function.invoker;
-		}
-
-		bool operator!=(const Func<R(TArgs...)>& function)const
-		{
-			return invoker != function.invoker;
-		}
-
-		/// <summary>Test is the functor is non-null.</summary>
-		/// <returns>Returns true if the functor is non-null.</returns>
-		operator bool()const
-		{
-			return invoker;
-		}
-	};
- 
-/***********************************************************************
-vl::function_lambda::LambdaRetriveType<R(TArgs...)>
-***********************************************************************/
- 
-	namespace function_lambda
-	{
-		template<typename T>
-		struct LambdaRetriveType
-		{
-		};
-
-		template<typename TObject, typename R, typename ...TArgs>
-		struct LambdaRetriveType<R(__thiscall TObject::*)(TArgs...)const>
-		{
-			typedef R(FunctionType)(TArgs...);
-			typedef R ResultType;
-			typedef TypeTuple<TArgs...> ParameterTypes;
-		};
-
-		template<typename TObject, typename R, typename ...TArgs>
-		struct LambdaRetriveType<R(__thiscall TObject::*)(TArgs...)>
-		{
-			typedef R(FunctionType)(TArgs...);
-			typedef R ResultType;
-			typedef TypeTuple<TArgs...> ParameterTypes;
-		};
-	}
-
-	template<typename C>
-	Func(C&&) -> Func<typename function_lambda::LambdaRetriveType<decltype(&C::operator())>::FunctionType>;
-
-	template<typename R, typename... TArgs>
-	Func(R(*)(TArgs...)) -> Func<R(TArgs...)>;
-
-	template<typename C, typename R, typename... TArgs>
-	Func(C*, R(C::*)(TArgs...)) -> Func<R(TArgs...)>;
-}
-#endif
-
-/***********************************************************************
-.\COLLECTIONS\OPERATIONSELECT.H
-***********************************************************************/
-/***********************************************************************
-Author: Zihan Chen (vczh)
-Licensed under https://github.com/vczh-libraries/License
-***********************************************************************/
-
-#ifndef VCZH_COLLECTIONS_OPERATIONSELECT
-#define VCZH_COLLECTIONS_OPERATIONSELECT
-
-
-namespace vl
-{
-	namespace collections
-	{
-
-/***********************************************************************
-Select
-***********************************************************************/
-
-		template<typename T, typename K>
-		class SelectEnumerator : public virtual IEnumerator<K>
-		{
-		protected:
-			IEnumerator<T>*		enumerator;
-			Func<K(T)>			selector;
-			Nullable<K>			current;
-		public:
-			SelectEnumerator(IEnumerator<T>* _enumerator, const Func<K(T)>& _selector, Nullable<K> _current = {})
-				:enumerator(_enumerator)
-				,selector(_selector)
-				,current(_current)
-			{
-			}
-
-			~SelectEnumerator()
-			{
-				delete enumerator;
-			}
-
-			IEnumerator<K>* Clone()const override
-			{
-				return new SelectEnumerator(enumerator->Clone(), selector, current);
-			}
-
-			const K& Current()const override
-			{
-				return current.Value();
-			}
-
-			vint Index()const override
-			{
-				return enumerator->Index();
-			}
-
-			bool Next()override
-			{
-				if (enumerator->Next())
-				{
-					current = selector(enumerator->Current());
-					return true;
-				}
-				else
-				{
-					return false;
-				}
-			}
-
-			void Reset()override
-			{
-				enumerator->Reset();
-			}
-		};
-	}
-}
-
-#endif
-
-/***********************************************************************
-.\COLLECTIONS\OPERATIONWHERE.H
-***********************************************************************/
-/***********************************************************************
-Author: Zihan Chen (vczh)
-Licensed under https://github.com/vczh-libraries/License
-***********************************************************************/
-
-#ifndef VCZH_COLLECTIONS_OPERATIONWHERE
-#define VCZH_COLLECTIONS_OPERATIONWHERE
-
-
-namespace vl
-{
-	namespace collections
-	{
-/***********************************************************************
-Where
-***********************************************************************/
-
-		template<typename T>
-		class WhereEnumerator : public virtual IEnumerator<T>
-		{
-		protected:
-			IEnumerator<T>*			enumerator;
-			Func<bool(T)>			selector;
-			vint					index;
-
-		public:
-			WhereEnumerator(IEnumerator<T>* _enumerator, const Func<bool(T)>& _selector, vint _index=-1)
-				:enumerator(_enumerator)
-				,selector(_selector)
-				,index(_index)
-			{
-			}
-
-			~WhereEnumerator()
-			{
-				delete enumerator;
-			}
-
-			IEnumerator<T>* Clone()const override
-			{
-				return new WhereEnumerator(enumerator->Clone(), selector, index);
-			}
-
-			const T& Current()const override
-			{
-				return enumerator->Current();
-			}
-
-			vint Index()const override
-			{
-				return index;
-			}
-
-			bool Next()override
-			{
-				while(enumerator->Next())
-				{
-					if(selector(enumerator->Current()))
-					{
-						index++;
-						return true;
-					}
-				}
-				return false;
-			}
-
-			void Reset()override
-			{
-				enumerator->Reset();
-				index=-1;
-			}
-		};
-	}
-}
-
-#endif
-
-/***********************************************************************
 .\PRIMITIVES\EVENT.H
 ***********************************************************************/
 /***********************************************************************
@@ -6129,16 +5649,22 @@ Range-Based For-Loop Iterator
 		private:
 			IEnumerator<T>*			iterator;
 
+			RangeBasedForLoopIterator(IEnumerator<T>* _iterator)
+				: iterator(_iterator)
+			{
+			}
 		public:
+			NOT_COPYABLE(RangeBasedForLoopIterator);
+
 			RangeBasedForLoopIterator(const IEnumerable<T>& enumerable)
-				: iterator(enumerable.CreateEnumerator())
+				: RangeBasedForLoopIterator(enumerable.CreateEnumerator())
 			{
 				operator++();
 			}
 
 			~RangeBasedForLoopIterator()
 			{
-				if (iterator) delete iterator;
+				delete iterator;
 			}
 
 			void operator++()
@@ -6193,58 +5719,26 @@ Range-Based For-Loop Iterator with Index
 ***********************************************************************/
 
 		template<typename T>
-		struct RangeBasedForLoopIteratorWithIndex
+		struct RangeBasedForLoopIteratorWithIndex : public RangeBasedForLoopIterator<T>
 		{
 		private:
-			IEnumerator<T>*			iterator;
-			vint					index;
+			vint					index = 0;
 
 		public:
 			RangeBasedForLoopIteratorWithIndex(const IEnumerable<T>& enumerable)
-				: iterator(enumerable.CreateEnumerator())
-				, index(-1)
+				: RangeBasedForLoopIterator<T>(enumerable)
 			{
-				operator++();
-			}
-
-			~RangeBasedForLoopIteratorWithIndex()
-			{
-				if (iterator) delete iterator;
 			}
 
 			void operator++()
 			{
-				if (!iterator->Next())
-				{
-					delete iterator;
-					iterator = nullptr;
-				}
+				RangeBasedForLoopIterator<T>::operator++();
 				index++;
 			}
 
 			Tuple<const T&, vint> operator*() const
 			{
-				return { iterator->Current(),index };
-			}
-
-			bool operator==(const RangeBasedForLoopEnding&) const
-			{
-				return iterator == nullptr;
-			}
-
-			bool operator!=(const RangeBasedForLoopEnding&) const
-			{
-				return iterator != nullptr;
-			}
-
-			friend bool operator==(const RangeBasedForLoopEnding&, const RangeBasedForLoopIteratorWithIndex<T>& iterator)
-			{
-				return iterator.iterator == nullptr;
-			}
-
-			friend bool operator!=(const RangeBasedForLoopEnding&, const RangeBasedForLoopIteratorWithIndex<T>& iterator)
-			{
-				return iterator.iterator != nullptr;
+				return { RangeBasedForLoopIterator<T>::operator*(), index };
 			}
 		};
 
@@ -7696,7 +7190,7 @@ Functions:
 	[T]			.Where(T->bool) => [T]
 	[Ptr<T>]	.Cast<K>() => [Ptr<K>]
 	[Ptr<T>]	.FindType<K>() => [Ptr<K>]
-	[T]			.OrderBy(T->T->std::strong_order) => [T]
+	[T]			.OrderBy(T->T->std::strong_ordering) => [T]
 	[T]			.OrderByKey(T->U) => [T]
 	[T]			.OrderBySelf() => [T]
 
@@ -7707,9 +7201,9 @@ Functions:
 	[T]			.Max() => T
 	[T]			.Min() => T
 	[T]			.First() => T
-	[T]			.FirstOrDefault(T) => T
+	[T]			.First(T) => T
 	[T]			.Last() => T
-	[T]			.LastOrDefault(T) => T
+	[T]			.Last(T) => T
 	[T]			.Count() => vint
 	[T]			.IsEmpty() => bool
 
@@ -7749,142 +7243,6 @@ namespace vl
 	{
 
 /***********************************************************************
-Quick Sort
-***********************************************************************/
-
-		/// <summary>Quick sort.</summary>
-		/// <typeparam name="T">Type of elements.</typeparam>
-		/// <typeparam name="F">Type of the comparer.</typeparam>
-		/// <param name="items">Pointer to element array to sort.</param>
-		/// <param name="length">The number of elements to sort.</param>
-		/// <param name="orderer">
-		/// The comparar for two elements returning std::(strong|weak|partial)_ordering.
-		/// </param>
-		template<typename T, typename F>
-		void SortLambda(T* items, vint length, F&& orderer)
-		{
-			while (true)
-			{
-				if (length == 0) return;
-				vint pivot = 0;
-				vint left = 0;
-				vint right = 0;
-
-				{
-					bool flag = false;
-					while (left + right + 1 != length)
-					{
-						vint& mine = (flag ? left : right);
-						vint& theirs = (flag ? right : left);
-						vint candidate = (flag ? left : length - right - 1);
-						vint factor = (flag ? -1 : 1);
-
-						auto ordering = orderer(items[pivot], items[candidate]);
-						if constexpr (std::is_same_v<decltype(ordering), std::partial_ordering>)
-						{
-							CHECK_ERROR(ordering != std::partial_ordering::unordered, L"vl::collections::SortLambda(T*, vint, F&&)#This function could not apply on elements in partial ordering.");
-						}
-
-						if ((factor == 1 && ordering <= 0) || (factor == -1 && ordering >= 0))
-						{
-							mine++;
-						}
-						else
-						{
-							theirs++;
-							T temp = items[pivot];
-							items[pivot] = items[candidate];
-							items[candidate] = temp;
-							pivot = candidate;
-							flag = !flag;
-						}
-					}
-				}
-
-				{
-					vint reading = left - 1;
-					vint writing = reading;
-					while (reading >= 0)
-					{
-						auto ordering = orderer(items[pivot], items[reading]);
-						if constexpr (std::is_same_v<decltype(ordering), std::partial_ordering>)
-						{
-							CHECK_ERROR(ordering != std::partial_ordering::unordered, L"vl::collections::SortLambda(T*, vint, F&&)#This function could not apply on elements in partial ordering.");
-						}
-
-						if (ordering == 0)
-						{
-							if (reading != writing)
-							{
-								T temp = items[reading];
-								items[reading] = items[writing];
-								items[writing] = temp;
-							}
-							writing--;
-						}
-						reading--;
-					}
-					left = writing + 1;
-				}
-
-				{
-					vint reading = length - right;
-					vint writing = reading;
-					while (reading < length)
-					{
-						if (orderer(items[pivot], items[reading]) == 0)
-						{
-							if (reading != writing)
-							{
-								T temp = items[reading];
-								items[reading] = items[writing];
-								items[writing] = temp;
-							}
-							writing++;
-						}
-						reading++;
-					}
-					right = length - writing;
-				}
-
-				if (left < right)
-				{
-					SortLambda(items, left, orderer);
-					items += length - right;
-					length = right;
-				}
-				else
-				{
-					SortLambda(items + length - right, right, orderer);
-					length = left;
-				}
-			}
-		}
-
-		/// <summary>Quick sort.</summary>
-		/// <typeparam name="T">Type of elements.</typeparam>
-		/// <param name="items">Pointer to element array to sort.</param>
-		/// <param name="length">The number of elements to sort.</param>
-		/// <param name="orderer">
-		/// The comparar for two elements returning std::(strong|weak|partial)_ordering.
-		/// </param>
-		template<typename T, typename F>
-		void Sort(T* items, vint length, F&& orderer)
-		{
-			SortLambda(items, length, orderer);
-		}
-
-		/// <summary>Quick sort.</summary>
-		/// <typeparam name="T">Type of elements.</typeparam>
-		/// <param name="items">Pointer to element array to sort.</param>
-		/// <param name="length">The number of elements to sort.</param>
-		template<typename T>
-		void Sort(T* items, vint length)
-		{
-			SortLambda(items, length, [](const T& a, const T& b) { return a <=> b; });
-		}
-
-/***********************************************************************
 LazyList
 ***********************************************************************/
 
@@ -7892,102 +7250,81 @@ LazyList
 		/// <typeparam name="T">The type of elements.</typeparam>
 		/// <remarks>
 		/// <p>A lazy list is usually created directly from a container source, or from a calculation on a source.</p>
-		/// <p>Typically the lazy list cannot be used after the source is deleted.</p>
+		/// <p>Each traversal of an ordinary query runs its filters and projections independently.</p>
+		/// <p>A function returning a lazy list with co_yield runs once. Readers share the values yielded so far and keep independent positions.</p>
+		/// <p>Containers, buffers and references borrowed by a query must live through its traversal.</p>
 		/// <p>
 		/// If this lazy list needs to be used after the source is deleted,
 		/// you are recommended to use [F:vl.collections.LazyList`1.Evaluate], <b>with forceCopy set to true</b>.
 		/// </p>
-		/// <p>In this way you get a lazy list with all values copied, they do not rely on other objects.</p>
+		/// <p>This copies values. References inside a value still borrow their original objects.</p>
 		/// </remarks>
 		template<typename T>
 		class LazyList : public EnumerableBase<T>
 		{
 		protected:
-			Ptr<IEnumerator<T>>			enumeratorPrototype;
+			friend struct randomaccess_internal::CollectionView<T>;
+			using TInput = const T&;
 
-			IEnumerator<T>* xs()const
-			{
-				if (enumeratorPrototype)
-				{
-					return enumeratorPrototype->Clone();
-				}
-				else
-				{
-					return new EmptyEnumerator<T>();
-				}
-			}
+			EnumerableSource<T>				source = { nullptr, {}, true };
 
-			using TInput = decltype(std::declval<IEnumerator<T>>().Current());
 		public:
-			/// <summary>Create a lazy list from an enumerator. This enumerator will be deleted when this lazy list is deleted.</summary>
-			/// <param name="enumerator">The enumerator.</param>
-			LazyList(IEnumerator<T>* enumerator)
-				:enumeratorPrototype(enumerator)
+			struct promise_type;
+
+			/// <summary>Create an empty lazy list.</summary>
+			LazyList() = default;
+
+			/// <summary>Create a query from a source that can make independent readers.</summary>
+			explicit LazyList(EnumerableSource<T> _source)
+				: source(std::move(_source))
 			{
-			}
-			
-			/// <summary>Create a lazy list from an enumerator.</summary>
-			/// <param name="enumerator">The enumerator.</param>
-			LazyList(Ptr<IEnumerator<T>> enumerator)
-				:enumeratorPrototype(enumerator)
-			{
-			}
-			
-			/// <summary>Create a lazy list from an enumerable.</summary>
-			/// <param name="enumerable">The enumerable.</param>
-			LazyList(const IEnumerable<T>& enumerable)
-				:enumeratorPrototype(enumerable.CreateEnumerator())
-			{
-			}
-			
-			/// <summary>Create a lazy list from another lazy list.</summary>
-			/// <param name="lazyList">The lazy list.</param>
-			LazyList(const LazyList<T>& lazyList)
-				:enumeratorPrototype(lazyList.enumeratorPrototype)
-			{
-				// no need to clone enumeratorPrototype as it will never be iterated
 			}
 
-			/// <summary>Create a lazy list from another lazy list.</summary>
-			/// <param name="lazyList">The lazy list.</param>
+			/// <summary>Borrow a collection or retain a query's definition.</summary>
+			LazyList(const IEnumerable<T>& enumerable)
+				: source(enumerable.GetEnumerableSource())
+			{
+			}
+
+			/// <summary>Share the definition of another query.</summary>
+			LazyList(const LazyList<T>& lazyList)
+				: source(lazyList.source)
+			{
+			}
+
 			LazyList(LazyList<T>&& lazyList)
-				:enumeratorPrototype(lazyList.enumeratorPrototype)
+				: source(std::move(lazyList.source))
 			{
-				lazyList.enumeratorPrototype = nullptr;
+				lazyList.source = { nullptr, {}, true };
 			}
-			
-			/// <summary>Create a lazy list from a container. It is very useful to <see cref="Ptr`1"/> a container as an intermediate result and then put in a lazy list.</summary>
-			/// <typeparam name="TContainer">Type of the container.</typeparam>
-			/// <param name="container">The container.</param>
-			template<typename TContainer>
-			LazyList(Ptr<TContainer> container)
-				:enumeratorPrototype(new ContainerEnumerator<T, TContainer>(container))
-			{
-			}
-			
-			/// <summary>Create an empty lazy list.</summary>
-			LazyList()
-			{
-			}
+
+			/// <summary>Keep the container alive for the query and each of its readers.</summary>
+			template<typename C>
+				requires std::is_convertible_v<C*, const IEnumerable<T>*>
+			LazyList(Ptr<C> container);
 
 			LazyList<T>& operator=(const LazyList<T>& lazyList)
 			{
-				// no need to clone enumeratorPrototype as it will never be iterated
-				enumeratorPrototype = lazyList.enumeratorPrototype;
+				source = lazyList.source;
 				return *this;
 			}
 
 			LazyList<T>& operator=(LazyList<T>&& lazyList)
 			{
-				enumeratorPrototype = lazyList.enumeratorPrototype;
-				lazyList.enumeratorPrototype = nullptr;
+				if (this != &lazyList)
+				{
+					source = std::move(lazyList.source);
+					lazyList.source = { nullptr, {}, true };
+				}
 				return *this;
 			}
 
-			IEnumerator<T>* CreateEnumerator()const
+			EnumerableSource<T> GetEnumerableSource() const override
 			{
-				return xs();
+				return source;
 			}
+
+			IEnumerator<T>* CreateEnumerator() const override;
 
 			//-------------------------------------------------------
 
@@ -8004,11 +7341,8 @@ LazyList
 			/// }
 			/// ]]></example>
 			template<typename F>
-			auto Select(F&& f) const -> LazyList<decltype(f(std::declval<TInput>()))>
-			{
-				return new SelectEnumerator<T, decltype(f(std::declval<TInput>()))>(xs(), f);
-			}
-			
+			auto Select(F&& f) const -> LazyList<decltype(f(std::declval<TInput>()))>;
+
 			/// <summary>Create a new lazy list with all elements filtered.</summary>
 			/// <typeparam name="F">Type of the filter.</typeparam>
 			/// <returns>The created lazy list.</returns>
@@ -8022,10 +7356,7 @@ LazyList
 			/// }
 			/// ]]></example>
 			template<typename F>
-			LazyList<T> Where(F&& f)const
-			{
-				return new WhereEnumerator<T>(xs(), f);
-			}
+			LazyList<T> Where(F&& f) const;
 
 			/// <summary>Create a new lazy list with all elements casted to a new type.</summary>
 			/// <typeparam name="U">The new type.</typeparam>
@@ -8036,12 +7367,8 @@ LazyList
 			/// If some elements fail to cast, they become empty shared pointers.
 			/// </remarks>
 			template<typename U>
-			LazyList<Ptr<U>> Cast()const
-			{
-				Func<Ptr<U>(T)> f = [](T t)->Ptr<U> {return t.template Cast<U>(); };
-				return new SelectEnumerator<T, Ptr<U>>(xs(), f);
-			}
-			
+			LazyList<Ptr<U>> Cast() const;
+
 			/// <summary>Create a new lazy list with only elements that successfully casted to a new type.</summary>
 			/// <typeparam name="U">The new type.</typeparam>
 			/// <returns>The created lazy list.</returns>
@@ -8051,11 +7378,8 @@ LazyList
 			/// If some elements fail to cast, they are eliminated from the result.
 			/// </remarks>
 			template<typename U>
-			LazyList<Ptr<U>> FindType()const
-			{
-				return Cast<U>().Where([](Ptr<U> t) {return t; });
-			}
-			
+			LazyList<Ptr<U>> FindType() const;
+
 			/// <summary>Create a new lazy list with all elements sorted.</summary>
 			/// <typeparam name="F">Type of the comparer.</typeparam>
 			/// <returns>The created lazy list.</returns>
@@ -8071,19 +7395,7 @@ LazyList
 			/// }
 			/// ]]></example>
 			template<typename F>
-			LazyList<T> OrderBy(F&& f)const
-			{
-				auto sorted = Ptr(new List<T>);
-				CopyFrom(*sorted.Obj(), *this);
-				if (sorted->Count() > 0)
-				{
-					SortLambda(
-						&sorted->operator[](0), sorted->Count(),
-						f
-					);
-				}
-				return sorted;
-			}
+			LazyList<T> OrderBy(F&& f) const;
 
 			/// <summary>Create a new lazy list with all elements sorted.</summary>
 			/// <returns>The created lazy list.</returns>
@@ -8099,19 +7411,7 @@ LazyList
 			/// }
 			/// ]]></example>
 			template<typename F>
-			LazyList<T> OrderByKey(F&& f)const
-			{
-				auto sorted = Ptr(new List<T>);
-				CopyFrom(*sorted.Obj(), *this);
-				if (sorted->Count() > 0)
-				{
-					SortLambda(
-						&sorted->operator[](0), sorted->Count(),
-						[f](const T& a, const T& b) { return f(a) <=> f(b); }
-					);
-				}
-				return sorted;
-			}
+			LazyList<T> OrderByKey(F&& f) const;
 
 			/// <summary>Create a new lazy list with all elements sorted.</summary>
 			/// <returns>The created lazy list.</returns>
@@ -8123,22 +7423,10 @@ LazyList
 			///     for (auto y : ys) Console::Write(itow(y) + L" ");
 			/// }
 			/// ]]></example>
-			LazyList<T> OrderBySelf()const
-			{
-				auto sorted = Ptr(new List<T>);
-				CopyFrom(*sorted.Obj(), *this);
-				if (sorted->Count() > 0)
-				{
-					SortLambda(
-						&sorted->operator[](0), sorted->Count(),
-						[](const T& a, const T& b) { return a <=> b; }
-					);
-				}
-				return sorted;
-			}
+			LazyList<T> OrderBySelf() const;
 
 			//-------------------------------------------------------
-			
+
 			/// <summary>Aggregate a lazy list. It will crash if the lazy list is empty.</summary>
 			/// <typeparam name="F">Type of the aggregator.</typeparam>
 			/// <returns>The aggregated value.</returns>
@@ -8158,21 +7446,8 @@ LazyList
 			/// }
 			/// ]]></example>
 			template<typename F>
-			T Aggregate(F&& f)const
-			{
-				auto enumerator = Ptr(CreateEnumerator());
-				if (!enumerator->Next())
-				{
-					throw Error(L"LazyList<T>::Aggregate(F)#Aggregate failed to calculate from an empty container.");
-				}
-				T result = enumerator->Current();
-				while (enumerator->Next())
-				{
-					result = f(result, enumerator->Current());
-				}
-				return result;
-			}
-			
+			T Aggregate(F&& f) const;
+
 			/// <summary>Aggregate a lazy list.</summary>
 			/// <typeparam name="I">Type of the initial value.</typeparam>
 			/// <typeparam name="F">Type of the aggregator.</typeparam>
@@ -8193,14 +7468,7 @@ LazyList
 			/// }
 			/// ]]></example>
 			template<typename I, typename F>
-			I Aggregate(I init, F&& f)const
-			{
-				for (auto& t : *this)
-				{
-					init = f(init, t);
-				}
-				return init;
-			}
+			I Aggregate(I init, F&& f) const;
 
 			/// <summary>Test if all elements in the lazy list satisfy a filter.</summary>
 			/// <typeparam name="F">Type of the filter.</typeparam>
@@ -8215,11 +7483,8 @@ LazyList
 			/// }
 			/// ]]></example>
 			template<typename F>
-			bool All(F&& f)const
-			{
-				return Select(f).Aggregate(true, [](bool a, bool b) { return a && b; });
-			}
-			
+			bool All(F&& f) const;
+
 			/// <summary>Test if any elements in the lazy list satisfy a filter.</summary>
 			/// <typeparam name="F">Type of the filter.</typeparam>
 			/// <returns>Returns true if there is at least one element satisfies the filter.</returns>
@@ -8233,10 +7498,7 @@ LazyList
 			/// }
 			/// ]]></example>
 			template<typename F>
-			bool Any(F&& f)const
-			{
-				return Select(f).Aggregate(false, [](bool a, bool b) { return a || b; });
-			}
+			bool Any(F&& f) const;
 
 			/// <summary>Get the maximum value in the lazy list. It will crash if the lazy list is empty.</summary>
 			/// <returns>The maximum value.</returns>
@@ -8248,11 +7510,8 @@ LazyList
 			///     Console::WriteLine(itow(ys));
 			/// }
 			/// ]]></example>
-			T Max()const
-			{
-				return Aggregate([](T a, T b) { return a > b ? a : b; });
-			}
-			
+			T Max() const;
+
 			/// <summary>Get the minimum value in the lazy list. It will crash if the lazy list is empty.</summary>
 			/// <returns>The minimum value.</returns>
 			/// <example><![CDATA[
@@ -8263,89 +7522,33 @@ LazyList
 			///     Console::WriteLine(itow(ys));
 			/// }
 			/// ]]></example>
-			T Min()const
-			{
-				return Aggregate([](T a, T b) { return a < b ? a : b; });
-			}
-			
+			T Min() const;
+
 			/// <summary>Get the first value in the lazy list. It will crash if the lazy list is empty.</summary>
 			/// <returns>The first value.</returns>
-			T First()const
-			{
-				auto enumerator = Ptr(CreateEnumerator());
-				if (!enumerator->Next())
-				{
-					throw Error(L"LazyList<T>::First(F)#First failed to calculate from an empty container.");
-				}
-				return enumerator->Current();
-			}
-			
+			T First() const;
+
 			/// <summary>Get the first value in the lazy list.</summary>
 			/// <returns>The first value. If the lazy list is empty, the argument is returned.</returns>
 			/// <param name="defaultValue">The argument to return if the lazy list is empty.</param>
-			T First(T defaultValue)const
-			{
-				auto enumerator = Ptr(CreateEnumerator());
-				if (!enumerator->Next())
-				{
-					return defaultValue;
-				}
-				return enumerator->Current();
-			}
+			T First(T defaultValue) const;
 
 			/// <summary>Get the last value in the lazy list. It will crash if the lazy list is empty.</summary>
 			/// <returns>The last value.</returns>
-			T Last()const
-			{
-				auto enumerator = Ptr(CreateEnumerator());
-				if (!enumerator->Next())
-				{
-					throw Error(L"LazyList<T>::Last(F)#Last failed to calculate from an empty container.");
-				}
-				else
-				{
-					T value = enumerator->Current();
-					while (enumerator->Next())
-					{
-						value = enumerator->Current();
-					}
-					return value;
-				}
-			}
+			T Last() const;
 
 			/// <summary>Get the last value in the lazy list.</summary>
 			/// <returns>The last value. If the lazy list is empty, the argument is returned.</returns>
 			/// <param name="defaultValue">The argument to return if the lazy list is empty.</param>
-			T Last(T defaultValue)const
-			{
-				auto enumerator = Ptr(CreateEnumerator());
-				while (enumerator->Next())
-				{
-					defaultValue = enumerator->Current();
-				}
-				return defaultValue;
-			}
+			T Last(T defaultValue) const;
 
 			/// <summary>Get the number of elements in the lazy list.</summary>
 			/// <returns>The number of elements.</returns>
-			vint Count()const
-			{
-				vint result = 0;
-				auto enumerator = Ptr(CreateEnumerator());
-				while (enumerator->Next())
-				{
-					result++;
-				}
-				return result;
-			}
+			vint Count() const;
 
 			/// <summary>Test if the lazy list is empty.</summary>
 			/// <returns>Returns true if the lazy list is empty.</returns>
-			bool IsEmpty()const
-			{
-				auto enumerator = Ptr(CreateEnumerator());
-				return !enumerator->Next();
-			}
+			bool IsEmpty() const;
 
 			//-------------------------------------------------------
 
@@ -8361,10 +7564,7 @@ LazyList
 			///     for (auto z : zs) Console::Write(itow(z) + L" ");
 			/// }
 			/// ]]></example>
-			LazyList<T> Concat(const IEnumerable<T>& remains)const
-			{
-				return new ConcatEnumerator<T>(xs(), remains.CreateEnumerator());
-			}
+			LazyList<T> Concat(const IEnumerable<T>& remains) const;
 
 			/// <summary>Create a new lazy list with a prefix of the lazy list.</summary>
 			/// <returns>The created lazy list.</returns>
@@ -8377,11 +7577,8 @@ LazyList
 			///     for (auto y : ys) Console::Write(itow(y) + L" ");
 			/// }
 			/// ]]></example>
-			LazyList<T> Take(vint count)const
-			{
-				return new TakeEnumerator<T>(xs(), count);
-			}
-			
+			LazyList<T> Take(vint count) const;
+
 			/// <summary>Create a new lazy list with a postfix of the lazy list.</summary>
 			/// <returns>The created lazy list.</returns>
 			/// <param name="count">The number of elements to skip.</param>
@@ -8393,14 +7590,12 @@ LazyList
 			///     for (auto y : ys) Console::Write(itow(y) + L" ");
 			/// }
 			/// ]]></example>
-			LazyList<T> Skip(vint count)const
-			{
-				return new SkipEnumerator<T>(xs(), count);
-			}
+			LazyList<T> Skip(vint count) const;
 
 			/// <summary>Create a new lazy list with several copies of the lazy list in order.</summary>
 			/// <returns>The created lazy list.</returns>
-			/// <param name="count">The numbers of copies.</param>
+			/// <param name="count">The number of passes.</param>
+			/// <remarks>Each pass runs the source query again. Use Evaluate(true) before Repeat to compute the values once.</remarks>
 			/// <example><![CDATA[
 			/// int main()
 			/// {
@@ -8409,10 +7604,7 @@ LazyList
 			///     for (auto y : ys) Console::Write(itow(y) + L" ");
 			/// }
 			/// ]]></example>
-			LazyList<T> Repeat(vint count)const
-			{
-				return new RepeatEnumerator<T>(xs(), count);
-			}
+			LazyList<T> Repeat(vint count) const;
 
 			/// <summary>Create a new lazy list with duplicated elements removed in this lazy list.</summary>
 			/// <returns>The created lazy list.</returns>
@@ -8424,10 +7616,7 @@ LazyList
 			///     for (auto y : ys) Console::Write(itow(y) + L" ");
 			/// }
 			/// ]]></example>
-			LazyList<T> Distinct()const
-			{
-				return new DistinctEnumerator<T>(xs());
-			}
+			LazyList<T> Distinct() const;
 
 			/// <summary>Create a new lazy list with all elements in this lazy list in a reverse order.</summary>
 			/// <returns>The created lazy list.</returns>
@@ -8439,10 +7628,7 @@ LazyList
 			///     for (auto y : ys) Console::Write(itow(y) + L" ");
 			/// }
 			/// ]]></example>
-			LazyList<T> Reverse()const
-			{
-				return new ReverseEnumerator<T>(*this);
-			}
+			LazyList<T> Reverse() const;
 
 			//-------------------------------------------------------
 
@@ -8463,10 +7649,7 @@ LazyList
 			/// }
 			/// ]]></example>
 			template<typename U>
-			LazyList<Pair<T, U>> Pairwise(const IEnumerable<U>& remains)const
-			{
-				return new PairwiseEnumerator<T, U>(xs(), remains.CreateEnumerator());
-			}
+			LazyList<Pair<T, U>> Pairwise(const IEnumerable<U>& remains) const;
 
 			/// <summary>Create a new lazy list with elements from the lazy list, which also appear in the second container.</summary>
 			/// <returns>The created lazy list. Elements in the create lazy list is in the same order as in this lazy list.</returns>
@@ -8480,10 +7663,7 @@ LazyList
 			///     for (auto z : zs) Console::Write(itow(z) + L" ");
 			/// }
 			/// ]]></example>
-			LazyList<T> Intersect(const IEnumerable<T>& remains)const
-			{
-				return LazyList<T>(new IntersectExceptEnumerator<T, true>(xs(), remains)).Distinct();
-			}
+			LazyList<T> Intersect(const IEnumerable<T>& remains) const;
 
 			/// <summary>Create a new lazy list with elements from the lazy list, which do not appear in the second container.</summary>
 			/// <returns>The created lazy list. Elements in the create lazy list is in the same order as in this lazy list.</returns>
@@ -8497,11 +7677,8 @@ LazyList
 			///     for (auto z : zs) Console::Write(itow(z) + L" ");
 			/// }
 			/// ]]></example>
-			LazyList<T> Except(const IEnumerable<T>& remains)const
-			{
-				return LazyList<T>(new IntersectExceptEnumerator<T, false>(xs(), remains)).Distinct();
-			}
-			
+			LazyList<T> Except(const IEnumerable<T>& remains) const;
+
 			/// <summary>Create a new lazy list with elements in two containers. Duplicated elements will be removed.</summary>
 			/// <returns>The created lazy list.</returns>
 			/// <param name="remains">The second container.</param>
@@ -8514,10 +7691,7 @@ LazyList
 			///     for (auto z : zs) Console::Write(itow(z) + L" ");
 			/// }
 			/// ]]></example>
-			LazyList<T> Union(const IEnumerable<T>& remains)const
-			{
-				return Concat(remains).Distinct();
-			}
+			LazyList<T> Union(const IEnumerable<T>& remains) const;
 
 			//-------------------------------------------------------
 
@@ -8534,25 +7708,9 @@ LazyList
 			/// <p>For example, a lazy list can be created from a reference to a <see cref="List`*"/>, or from an array on stack.</p>
 			/// <p>If this list or array is deleted, then iterating the created lazy list will crash.</p>
 			/// <p>By calling the Evaluate function <b>with forceCopy set to true</b>, a new lazy list is created, with all values cached in it.</p>
-			/// <p>Its connection to the source list or array is removed, and can then be passed to everywhere.</p>
+			/// <p>References stored inside copied values still require their referents to remain alive.</p>
 			/// </remarks>
-			LazyList<T> Evaluate(bool forceCopy = false)const
-			{
-				if (!enumeratorPrototype)
-				{
-					return *this;
-				}
-				else if (!forceCopy && enumeratorPrototype->Evaluated())
-				{
-					return *this;
-				}
-				else
-				{
-					auto xs = Ptr(new List<T>);
-					CopyFrom(*xs.Obj(), *this);
-					return xs;
-				}
-			}
+			LazyList<T> Evaluate(bool forceCopy = false) const;
 
 			/// <summary>Create a new lazy list, whose elements are from transformed elements in this lazy list.</summary>
 			/// <typeparam name="F">Type of the transformer.</typeparam>
@@ -8575,11 +7733,7 @@ LazyList
 			/// }
 			/// ]]></example>
 			template<typename F>
-			auto SelectMany(F&& f)const -> LazyList<typename decltype(f(std::declval<TInput>()))::ElementType>
-			{
-				using  U = typename decltype(f(std::declval<TInput>()))::ElementType;
-				return Select(f).Aggregate(LazyList<U>(), [](const LazyList<U>& a, const IEnumerable<U>& b)->LazyList<U> {return a.Concat(b); });
-			}
+			auto SelectMany(F&& f) const -> LazyList<typename std::remove_cvref_t<decltype(f(std::declval<TInput>()))>::ElementType>;
 
 			/// <summary>Create a new lazy list, with elements from this lazy list grouped by a key function.</summary>
 			/// <typeparam name="F">Type of the key function.</typeparam>
@@ -8605,21 +7759,775 @@ LazyList
 			/// }
 			/// ]]></example>
 			template<typename F>
-			auto GroupBy(F&& f)const -> LazyList<Pair<decltype(f(std::declval<TInput>())), LazyList<T>>>
+			auto GroupBy(F&& f) const -> LazyList<Pair<decltype(f(std::declval<TInput>())), LazyList<T>>>;
+		};
+	}
+}
+
+/***********************************************************************
+Coroutine support
+***********************************************************************/
+
+namespace vl::collections::operation_internal
+{
+	// Internal operators consume frames by value. Only a caller of the public
+	// enumeration interface needs a separately allocated reader.
+	template<typename T>
+	class StreamEnumerator : public Object, public virtual IEnumerator<T>
+	{
+	private:
+		Stream<T>							stream;
+		bool								evaluated;
+		const T*							current = nullptr;
+		vint								index = -1;
+
+	public:
+		StreamEnumerator(Stream<T> _stream, bool _evaluated)
+			: stream(std::move(_stream))
+			, evaluated(_evaluated)
+		{
+		}
+
+		const T& Current() const override
+		{
+			return *current;
+		}
+
+		vint Index() const override
+		{
+			return index;
+		}
+
+		bool Next() override
+		{
+			current = stream.Next();
+			if (!current) return false;
+			index++;
+			return true;
+		}
+
+		bool Evaluated() const override
+		{
+			return evaluated;
+		}
+	};
+
+	// The factory is not a coroutine. Its captures are copied into parameters
+	// before the operator suspends, even if the query is a temporary.
+	template<typename T, typename ...TArgs>
+	LazyList<T> Generate(bool evaluated, Stream<T>(*operation)(TArgs...), std::type_identity_t<TArgs>... args)
+	{
+		auto factory = [operation, ...args = std::move(args)]()
+		{
+			return operation(args...);
+		};
+		return LazyList<T>(EnumerableSource<T>{ nullptr, std::move(factory), evaluated });
+	}
+
+	// A direct coroutine call has exactly one producer. Blocks keep Current()
+	// stable when another reader extends the shared prefix.
+	template<typename T>
+	struct Replay
+	{
+		using Producer = typename LazyList<T>::promise_type;
+
+		PushOnlyAllocator<Nullable<T>>		values{ 32 };
+		vint								count = 0;
+		Frame<Producer>						frame;
+
+		static Stream<T> Read(Ptr<Replay> replay)
+		{
+			vint index = 0;
+			while (index < replay->count || replay->frame.Next())
 			{
-				using K = decltype(f(std::declval<TInput>()));
-				auto self = *this;
-				return Select(f)
-					.Distinct()
-					.Select([=](K k)
-					{
-						return Pair<K, LazyList<T>>(
-							k,
-							self.Where([=](T t) {return k == f(t); })
-							);
-					});
+				co_yield replay->values.Get(index++)->Value();
+			}
+		}
+	};
+}
+
+namespace vl::collections
+{
+	template<typename T>
+	struct LazyList<T>::promise_type : operation_internal::Promise
+	{
+		using Replay = operation_internal::Replay<T>;
+
+		Replay*								replay = nullptr;
+
+		LazyList<T> get_return_object()
+		{
+			auto state = Ptr(new Replay);
+			replay = state.Obj();
+			auto result = operation_internal::Generate(false, Replay::Read, std::move(state));
+			replay->frame = std::coroutine_handle<promise_type>::from_promise(*this);
+			return result;
+		}
+
+		std::suspend_always yield_value(T value)
+		{
+			*replay->values.Create() = std::move(value);
+			replay->count++;
+			return {};
+		}
+	};
+}
+
+/***********************************************************************
+Streaming operators
+***********************************************************************/
+
+namespace vl::collections::operation_internal
+{
+	using randomaccess_internal::CollectionView;
+
+	template<typename T>
+	Stream<T> RangeValues(T start, T count)
+	{
+		for (T i = 0; i < count; i++)
+		{
+			co_yield T(start + i);
+		}
+	}
+
+	template<typename T, typename I>
+	Stream<T> IteratorValues(I first, I last)
+	{
+		for (; first != last; ++first)
+		{
+			co_yield *first;
+		}
+	}
+
+	template<typename T, typename C>
+	Stream<T> OwnedValues(Ptr<C> container)
+	{
+		CollectionView<T> view(*container.Obj());
+		auto reader = view.Read();
+		while (auto item = reader.Next())
+		{
+			co_yield *item;
+		}
+	}
+
+	template<typename T, typename U, typename F>
+	Stream<U> Select(LazyList<T> input, F selector)
+	{
+		CollectionView<T> view(input);
+		auto reader = view.Read();
+		while (auto item = reader.Next())
+		{
+			co_yield selector(*item);
+		}
+	}
+
+	template<typename T, typename F>
+	Stream<T> Where(LazyList<T> input, F predicate)
+	{
+		CollectionView<T> view(input);
+		auto reader = view.Read();
+		while (auto item = reader.Next())
+		{
+			if (predicate(*item)) co_yield *item;
+		}
+	}
+
+	template<typename T>
+	Stream<T> Concat(LazyList<T> first, LazyList<T> second)
+	{
+		LazyList<T>* inputs[] = { &first, &second };
+		for (auto input : inputs)
+		{
+			CollectionView<T> view(*input);
+			auto reader = view.Read();
+			while (auto item = reader.Next())
+			{
+				co_yield *item;
+			}
+		}
+	}
+
+	template<typename T>
+	Stream<T> Take(LazyList<T> input, vint count)
+	{
+		if (count <= 0) co_return;
+		CollectionView<T> view(input);
+		auto reader = view.Read();
+		while (count-- > 0)
+		{
+			auto item = reader.Next();
+			if (!item) co_return;
+			co_yield *item;
+		}
+	}
+
+	template<typename T>
+	Stream<T> Skip(LazyList<T> input, vint count)
+	{
+		CollectionView<T> view(input);
+		auto reader = view.Read();
+		if (!reader.Skip(count)) co_return;
+		while (auto item = reader.Next())
+		{
+			co_yield *item;
+		}
+	}
+
+	template<typename T>
+	Stream<T> Repeat(LazyList<T> input, vint count)
+	{
+		CollectionView<T> view(input);
+		for (vint i = 0; i < count; i++)
+		{
+			if (view.array)
+			{
+				for (vint j = 0; j < view.array->Count(); j++)
+				{
+					co_yield view.array->Get(j);
+				}
+			}
+			else
+			{
+				auto reader = view.Read();
+				while (auto item = reader.Next())
+				{
+					co_yield *item;
+				}
+			}
+		}
+	}
+
+	template<typename T>
+	Stream<T> Reverse(Ptr<List<T>> snapshot)
+	{
+		for (vint i = snapshot->Count(); i > 0; i--)
+		{
+			co_yield snapshot->Get(i - 1);
+		}
+	}
+
+	template<typename T, typename U>
+	Stream<Pair<T, U>> Pairwise(LazyList<T> first, LazyList<U> second)
+	{
+		CollectionView<T> left(first);
+		CollectionView<U> right(second);
+		auto a = left.Read();
+		auto b = right.Read();
+		while (!a.AtEnd() && !b.AtEnd())
+		{
+			auto x = a.Next();
+			if (!x) co_return;
+			auto y = b.Next();
+			if (!y) co_return;
+			co_yield Pair<T, U>(*x, *y);
+		}
+	}
+
+	template<typename T, typename U, typename F>
+	Stream<U> SelectMany(LazyList<T> input, F selector)
+	{
+		CollectionView<T> view(input);
+		auto outer = view.Read();
+		while (auto item = outer.Next())
+		{
+			auto&& values = selector(*item);
+			CollectionView<U> inner(values);
+			auto reader = inner.Read();
+			while (auto value = reader.Next())
+			{
+				co_yield *value;
+			}
+		}
+	}
+
+	template<typename T, typename K, typename F>
+	Stream<Pair<K, LazyList<T>>> GroupBy(LazyList<T> input, F selector)
+	{
+		List<K> keys;
+		Dictionary<K, Ptr<List<T>>> groups;
+		CollectionView<T> view(input);
+		auto reader = view.Read();
+		while (auto item = reader.Next())
+		{
+			auto key = selector(*item);
+			auto index = groups.Keys().IndexOf(KeyType<K>::GetKeyValue(key));
+			if (index == -1)
+			{
+				auto values = Ptr(new List<T>);
+				values->Add(*item);
+				keys.Add(key);
+				groups.Add(key, std::move(values));
+			}
+			else
+			{
+				groups.Values()[index]->Add(*item);
+			}
+		}
+		for (auto&& key : keys)
+		{
+			co_yield Pair<K, LazyList<T>>(key, groups[KeyType<K>::GetKeyValue(key)]);
+		}
+	}
+}
+
+/***********************************************************************
+Set operators
+***********************************************************************/
+
+namespace vl::collections::operation_internal
+{
+	template<typename T>
+	Ptr<List<T>> Snapshot(const CollectionView<T>& view)
+	{
+		auto items = Ptr(new List<T>);
+		auto reader = view.Read();
+		while (auto item = reader.Next())
+		{
+			items->Add(*item);
+		}
+		if (!view.Ordered() && items->Count() > 1)
+		{
+			Sort(&(*items.Obj())[0], items->Count());
+		}
+		return items;
+	}
+
+	// Ordered sequences only need the previous value. For other sources
+	// remember which values were emitted, preserving first occurrence order.
+	template<typename T>
+	Stream<T> FilterSet(LazyList<T> input, Ptr<List<T>> lookup, bool intersect)
+	{
+		CollectionView<T> view(input);
+		auto ordered = view.Ordered();
+		auto reader = view.Read();
+		SortedList<T> seen;
+		Nullable<T> previous;
+		vint index = 0;
+		while (auto item = reader.Next())
+		{
+			if (ordered)
+			{
+				if (previous && (previous.Value() <=> *item) == 0) continue;
+				previous = *item;
+			}
+			if (lookup)
+			{
+				bool found = false;
+				if (ordered)
+				{
+					while (index < lookup->Count() && lookup->Get(index) < *item) index++;
+					if (index == lookup->Count() && intersect) co_return;
+					found = index < lookup->Count() && (lookup->Get(index) <=> *item) == 0;
+				}
+				else if (lookup->Count() > 0)
+				{
+					found = BinarySearchLambda(&lookup->Get(0), lookup->Count(), *item, index) != -1;
+				}
+				if (found != intersect) continue;
+			}
+			if (!ordered)
+			{
+				if (seen.Contains(KeyType<T>::GetKeyValue(*item))) continue;
+				seen.Add(*item);
+			}
+			co_yield *item;
+		}
+	}
+
+	template<typename T>
+	Stream<T> Union(LazyList<T> first, LazyList<T> second)
+	{
+		CollectionView<T> left(first);
+		CollectionView<T> right(second);
+		auto leftOrdered = left.Ordered();
+		auto rightOrdered = right.Ordered();
+		auto merge = leftOrdered && rightOrdered;
+		SortedList<T> seen;
+		{
+			auto reader = left.Read();
+			Nullable<T> previous;
+			while (auto item = reader.Next())
+			{
+				if (leftOrdered)
+				{
+					if (previous && (previous.Value() <=> *item) == 0) continue;
+					previous = *item;
+				}
+				else if (seen.Contains(KeyType<T>::GetKeyValue(*item))) continue;
+				if (!merge) seen.Add(*item);
+				co_yield *item;
+			}
+		}
+
+		auto reader = right.Read();
+		if (merge)
+		{
+			// Both inputs are ordered and indexed. Read the left prefix again
+			// to discard duplicates without keeping a separate set.
+			auto prefix = left.Read();
+			auto match = prefix.Next();
+			Nullable<T> previous;
+			while (auto item = reader.Next())
+			{
+				if (previous && (previous.Value() <=> *item) == 0) continue;
+				previous = *item;
+				while (match && *match < *item) match = prefix.Next();
+				if (match && (*match <=> *item) == 0) continue;
+				co_yield *item;
+			}
+		}
+		else
+		{
+			Nullable<T> previous;
+			while (auto item = reader.Next())
+			{
+				if (rightOrdered)
+				{
+					if (previous && (previous.Value() <=> *item) == 0) continue;
+					previous = *item;
+				}
+				if (seen.Contains(KeyType<T>::GetKeyValue(*item))) continue;
+				if (!rightOrdered) seen.Add(*item);
+				co_yield *item;
+			}
+		}
+	}
+}
+
+/***********************************************************************
+LazyList
+***********************************************************************/
+
+namespace vl::collections
+{
+	template<typename T>
+	template<typename C>
+		requires std::is_convertible_v<C*, const IEnumerable<T>*>
+	LazyList<T>::LazyList(Ptr<C> container)
+	{
+		source = container->GetEnumerableSource();
+		source.factory = [container = std::move(container)]()
+		{
+			return operation_internal::OwnedValues<T, C>(container);
+		};
+	}
+
+	template<typename T>
+	IEnumerator<T>* LazyList<T>::CreateEnumerator() const
+	{
+		if (source.factory) return new operation_internal::StreamEnumerator<T>(source.factory(), source.evaluated);
+		if (source.collection) return source.collection->CreateEnumerator();
+		return new EmptyEnumerator<T>;
+	}
+
+	template<typename T>
+	template<typename F>
+	auto LazyList<T>::Select(F&& f) const -> LazyList<decltype(f(std::declval<TInput>()))>
+	{
+		using U = decltype(f(std::declval<TInput>()));
+		return operation_internal::Generate(false, operation_internal::Select<T, U, std::decay_t<F>>, *this, std::forward<F>(f));
+	}
+
+	template<typename T>
+	template<typename F>
+	LazyList<T> LazyList<T>::Where(F&& f) const
+	{
+		return operation_internal::Generate(false, operation_internal::Where<T, std::decay_t<F>>, *this, std::forward<F>(f));
+	}
+
+	template<typename T>
+	template<typename U>
+	LazyList<Ptr<U>> LazyList<T>::Cast() const
+	{
+		return Select([](const T& item) { return item.template Cast<U>(); });
+	}
+
+	template<typename T>
+	template<typename U>
+	LazyList<Ptr<U>> LazyList<T>::FindType() const
+	{
+		return Cast<U>().Where([](const Ptr<U>& item) { return item; });
+	}
+
+	template<typename T>
+	template<typename F>
+	LazyList<T> LazyList<T>::OrderBy(F&& f) const
+	{
+		auto sorted = Ptr(new List<T>);
+		CopyFrom(*sorted.Obj(), *this);
+		if (sorted->Count() > 1)
+		{
+			SortLambda(&(*sorted.Obj())[0], sorted->Count(), f);
+		}
+		return sorted;
+	}
+
+	template<typename T>
+	template<typename F>
+	LazyList<T> LazyList<T>::OrderByKey(F&& f) const
+	{
+		return OrderBy([&f](const T& a, const T& b) { return f(a) <=> f(b); });
+	}
+
+	template<typename T>
+	LazyList<T> LazyList<T>::OrderBySelf() const
+	{
+		return operation_internal::Snapshot(randomaccess_internal::CollectionView<T>(*this));
+	}
+
+	template<typename T>
+	template<typename F>
+	T LazyList<T>::Aggregate(F&& f) const
+	{
+		return randomaccess_internal::CollectionView<T>(*this).Aggregate(f);
+	}
+
+	template<typename T>
+	template<typename I, typename F>
+	I LazyList<T>::Aggregate(I init, F&& f) const
+	{
+		randomaccess_internal::CollectionView<T> view(*this);
+		auto reader = view.Read();
+		while (auto item = reader.Next())
+		{
+			init = f(init, *item);
+		}
+		return init;
+	}
+
+	template<typename T>
+	template<typename F>
+	bool LazyList<T>::All(F&& f) const
+	{
+		randomaccess_internal::CollectionView<T> view(*this);
+		auto reader = view.Read();
+		while (auto item = reader.Next())
+		{
+			if (!f(*item)) return false;
+		}
+		return true;
+	}
+
+	template<typename T>
+	template<typename F>
+	bool LazyList<T>::Any(F&& f) const
+	{
+		randomaccess_internal::CollectionView<T> view(*this);
+		auto reader = view.Read();
+		while (auto item = reader.Next())
+		{
+			if (f(*item)) return true;
+		}
+		return false;
+	}
+
+	template<typename T>
+	T LazyList<T>::Max() const
+	{
+		randomaccess_internal::CollectionView<T> view(*this);
+		if (view.Ordered()) return view.Endpoint(true).Value();
+		return view.Aggregate([](const T& a, const T& b) { return a > b ? a : b; });
+	}
+
+	template<typename T>
+	T LazyList<T>::Min() const
+	{
+		randomaccess_internal::CollectionView<T> view(*this);
+		if (view.Ordered()) return view.Endpoint(false).Value();
+		return view.Aggregate([](const T& a, const T& b) { return a < b ? a : b; });
+	}
+
+	template<typename T>
+	T LazyList<T>::First() const
+	{
+		auto value = randomaccess_internal::CollectionView<T>(*this).Endpoint(false);
+		CHECK_ERROR(value, L"LazyList<T>::First()#First failed to calculate from an empty container.");
+		return value.Value();
+	}
+
+	template<typename T>
+	T LazyList<T>::First(T defaultValue) const
+	{
+		auto value = randomaccess_internal::CollectionView<T>(*this).Endpoint(false);
+		return value ? value.Value() : defaultValue;
+	}
+
+	template<typename T>
+	T LazyList<T>::Last() const
+	{
+		auto value = randomaccess_internal::CollectionView<T>(*this).Endpoint(true);
+		CHECK_ERROR(value, L"LazyList<T>::Last()#Last failed to calculate from an empty container.");
+		return value.Value();
+	}
+
+	template<typename T>
+	T LazyList<T>::Last(T defaultValue) const
+	{
+		auto value = randomaccess_internal::CollectionView<T>(*this).Endpoint(true);
+		return value ? value.Value() : defaultValue;
+	}
+
+	template<typename T>
+	vint LazyList<T>::Count() const
+	{
+		randomaccess_internal::CollectionView<T> view(*this);
+		auto count = view.Count();
+		if (count >= 0) return count;
+		auto reader = view.Read();
+		count = 0;
+		while (reader.Next()) count++;
+		return count;
+	}
+
+	template<typename T>
+	bool LazyList<T>::IsEmpty() const
+	{
+		randomaccess_internal::CollectionView<T> view(*this);
+		if constexpr (randomaccess_internal::AssociativeAccess<T>::Enabled)
+		{
+			if (view.group) return view.group->Count() == 0;
+		}
+		auto count = view.Count();
+		if (count >= 0) return count == 0;
+		return !view.Read().Next();
+	}
+
+	template<typename T>
+	LazyList<T> LazyList<T>::Concat(const IEnumerable<T>& remains) const
+	{
+		LazyList<T> other(remains);
+		return operation_internal::Generate(source.evaluated && other.source.evaluated, operation_internal::Concat<T>, *this, other);
+	}
+
+	template<typename T>
+	LazyList<T> LazyList<T>::Take(vint count) const
+	{
+		return operation_internal::Generate(source.evaluated, operation_internal::Take<T>, *this, count);
+	}
+
+	template<typename T>
+	LazyList<T> LazyList<T>::Skip(vint count) const
+	{
+		return operation_internal::Generate(source.evaluated, operation_internal::Skip<T>, *this, count);
+	}
+
+	template<typename T>
+	LazyList<T> LazyList<T>::Repeat(vint count) const
+	{
+		if (count <= 0) return {};
+		if (count == 1) return *this;
+		return operation_internal::Generate(source.evaluated, operation_internal::Repeat<T>, *this, count);
+	}
+
+	template<typename T>
+	LazyList<T> LazyList<T>::Distinct() const
+	{
+		return operation_internal::Generate(false, operation_internal::FilterSet<T>, *this, nullptr, false);
+	}
+
+	template<typename T>
+	LazyList<T> LazyList<T>::Reverse() const
+	{
+		auto snapshot = Ptr(new List<T>);
+		CopyFrom(*snapshot.Obj(), *this);
+		return operation_internal::Generate(true, operation_internal::Reverse<T>, std::move(snapshot));
+	}
+
+	template<typename T>
+	template<typename U>
+	LazyList<Pair<T, U>> LazyList<T>::Pairwise(const IEnumerable<U>& remains) const
+	{
+		LazyList<U> other(remains);
+		auto evaluated = source.evaluated && other.GetEnumerableSource().evaluated;
+		return operation_internal::Generate(evaluated, operation_internal::Pairwise<T, U>, *this, std::move(other));
+	}
+
+	template<typename T>
+	LazyList<T> LazyList<T>::Intersect(const IEnumerable<T>& remains) const
+	{
+		auto lookup = operation_internal::Snapshot(randomaccess_internal::CollectionView<T>(remains));
+		return operation_internal::Generate(false, operation_internal::FilterSet<T>, *this, std::move(lookup), true);
+	}
+
+	template<typename T>
+	LazyList<T> LazyList<T>::Except(const IEnumerable<T>& remains) const
+	{
+		auto lookup = operation_internal::Snapshot(randomaccess_internal::CollectionView<T>(remains));
+		return operation_internal::Generate(false, operation_internal::FilterSet<T>, *this, std::move(lookup), false);
+	}
+
+	template<typename T>
+	LazyList<T> LazyList<T>::Union(const IEnumerable<T>& remains) const
+	{
+		return operation_internal::Generate(false, operation_internal::Union<T>, *this, remains);
+	}
+
+	template<typename T>
+	LazyList<T> LazyList<T>::Evaluate(bool forceCopy) const
+	{
+		if (!forceCopy && source.evaluated) return *this;
+		auto items = Ptr(new List<T>);
+		if (!forceCopy && source.collection && !source.factory)
+		{
+			// A user-defined enumerable can report evaluation on the reader alone.
+			auto reader = Ptr(CreateEnumerator());
+			if (reader->Evaluated()) return *this;
+			while (reader->Next()) items->Add(reader->Current());
+		}
+		else
+		{
+			CopyFrom(*items.Obj(), *this);
+		}
+		return items;
+	}
+
+	template<typename T>
+	template<typename F>
+	auto LazyList<T>::SelectMany(F&& f) const -> LazyList<typename std::remove_cvref_t<decltype(f(std::declval<TInput>()))>::ElementType>
+	{
+		using U = typename std::remove_cvref_t<decltype(f(std::declval<TInput>()))>::ElementType;
+		return operation_internal::Generate(false, operation_internal::SelectMany<T, U, std::decay_t<F>>, *this, std::forward<F>(f));
+	}
+
+	template<typename T>
+	template<typename F>
+	auto LazyList<T>::GroupBy(F&& f) const -> LazyList<Pair<decltype(f(std::declval<TInput>())), LazyList<T>>>
+	{
+		using K = decltype(f(std::declval<TInput>()));
+		return operation_internal::Generate(false, operation_internal::GroupBy<T, K, std::decay_t<F>>, *this, std::forward<F>(f));
+	}
+}
+
+/***********************************************************************
+Enumerable entry points
+***********************************************************************/
+
+namespace vl
+{
+	namespace collections
+	{
+		template<typename T>
+		class FromIterator
+		{
+		public:
+			template<typename I>
+			static LazyList<T> Wrap(I begin, I end)
+			{
+				return operation_internal::Generate(true, operation_internal::IteratorValues<T, I>, begin, end);
 			}
 		};
+
+		template<typename T>
+		LazyList<T> FromPointer(const T* begin, const T* end)
+		{
+			return FromIterator<T>::Wrap(begin, end);
+		}
+
+		template<typename T, int size>
+		LazyList<std::remove_const_t<T>> FromArray(T (&items)[size])
+		{
+			return FromPointer(items, items + size);
+		}
 
 		/// <summary>Create a lazy list with a series of increasing number.</summary>
 		/// <typeparam name="T">Type of elements.</typeparam>
@@ -8629,7 +8537,7 @@ LazyList
 		template<typename T>
 		LazyList<T> Range(T start, T count)
 		{
-			return new RangeEnumerator<T>(start, count);
+			return operation_internal::Generate(true, operation_internal::RangeValues<T>, start, count);
 		}
 
 		/// <summary>Create a lazy list from an enumerable.</summary>

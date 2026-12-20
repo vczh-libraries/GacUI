@@ -4864,10 +4864,10 @@ RegexTokens_<T>
 ***********************************************************************/
 
 		template<typename T>
-		class RegexTokenEnumerator : public Object, public IEnumerator<RegexToken_<T>>
+		class RegexTokenEnumerator : public Object, public IRegexTokenCursor_<T>
 		{
 		protected:
-			RegexToken_<T>			token;
+			RegexToken_<T>			token{};
 			vint					index = -1;
 
 			RegexLexerWalker_<T>	walker;
@@ -4880,7 +4880,7 @@ RegexTokens_<T>
 			vint					rowStart = 0;
 			vint					columnStart = 0;
 			bool					cacheAvailable = false;
-			RegexToken_<T>			cacheToken;
+			RegexToken_<T>			cacheToken{};
 
 			// Return whether the caller's extendProc may process this token.
 			bool ReadToken(RegexProcessingToken& result)const
@@ -4969,22 +4969,22 @@ RegexTokens_<T>
 			{
 			}
 
-			IEnumerator<RegexToken_<T>>* Clone()const
+			IRegexTokenCursor_<T>* Copy() const override
 			{
 				return new RegexTokenEnumerator<T>(*this);
 			}
 
-			const RegexToken_<T>& Current()const
+			const RegexToken_<T>& Current() const override
 			{
 				return token;
 			}
 
-			vint Index()const
+			vint Index() const override
 			{
 				return index;
 			}
 
-			bool Next()
+			bool Next() override
 			{
 				if (!cacheAvailable && !*reading) return false;
 				if (cacheAvailable)
@@ -5067,13 +5067,6 @@ RegexTokens_<T>
 				return true;
 			}
 
-			void Reset()
-			{
-				index = -1;
-				reading = start;
-				cacheAvailable = false;
-			}
-
 			void ReadToEnd(List<RegexToken_<T>>& tokens, bool(*discard)(vint))
 			{
 				while (Next())
@@ -5106,6 +5099,12 @@ RegexTokens_<T>
 
 		template<typename T>
 		IEnumerator<RegexToken_<T>>* RegexTokens_<T>::CreateEnumerator() const
+		{
+			return CreateCursor();
+		}
+
+		template<typename T>
+		IRegexTokenCursor_<T>* RegexTokens_<T>::CreateCursor() const
 		{
 			return new RegexTokenEnumerator<T>(definition, code, codeIndex, proc);
 		}
