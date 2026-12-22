@@ -340,6 +340,9 @@ AstClassSymbol
 			public:
 				AstPropType							propType = AstPropType::Token;
 				AstSymbol*							propSymbol = nullptr;
+				bool								isEscaping = false;
+
+				WString								AssemblerFieldName() const { return isEscaping ? name + L"Raw" : name; }
 
 				AstClassSymbol*						Parent() const { return parent; }
 				bool								SetPropType(AstPropType _type, const WString& typeName = WString::Empty, ParsingTextRange codeRange = {});
@@ -1831,6 +1834,7 @@ namespace vl::glr::parsergen
 	class GlrClassProp : public vl::glr::ParsingAstBase, vl::reflection::Description<GlrClassProp>
 	{
 	public:
+		vl::glr::ParsingToken attEscaping;
 		vl::glr::ParsingToken name;
 		GlrPropType propType = GlrPropType::UNDEFINED_ENUM_ITEM_VALUE;
 		vl::glr::ParsingToken propTypeName;
@@ -1923,6 +1927,7 @@ namespace vl::glr::parsergen::builder
 	class MakeClassProp : public vl::glr::ParsingAstBuilder<GlrClassProp>
 	{
 	public:
+		MakeClassProp& attEscaping(const vl::WString& value);
 		MakeClassProp& name(const vl::WString& value);
 		MakeClassProp& propType(GlrPropType value);
 		MakeClassProp& propTypeName(const vl::WString& value);
@@ -2230,49 +2235,50 @@ namespace vl::glr::parsergen
 		Class_attSealed = 9,
 		Class_baseClass = 10,
 		Class_props = 11,
-		ClassProp_name = 12,
-		ClassProp_propType = 13,
-		ClassProp_propTypeName = 14,
-		CreateClause_assignments = 15,
-		CreateClause_syntax = 16,
-		CreateClause_type = 17,
-		Enum_items = 18,
-		EnumItem_name = 19,
-		LoopSyntax_delimiter = 20,
-		LoopSyntax_syntax = 21,
-		NotCondition_condition = 22,
-		OptionalSyntax_priority = 23,
-		OptionalSyntax_syntax = 24,
-		OrCondition_first = 25,
-		OrCondition_second = 26,
-		PartialClause_assignments = 27,
-		PartialClause_syntax = 28,
-		PartialClause_type = 29,
-		PushConditionSyntax_switches = 30,
-		PushConditionSyntax_syntax = 31,
-		RefCondition_name = 32,
-		RefSyntax_field = 33,
-		RefSyntax_literal = 34,
-		RefSyntax_refType = 35,
-		ReuseClause_assignments = 36,
-		ReuseClause_syntax = 37,
-		Rule_attParser = 38,
-		Rule_attPublic = 39,
-		Rule_clauses = 40,
-		Rule_name = 41,
-		Rule_type = 42,
-		SequenceSyntax_first = 43,
-		SequenceSyntax_second = 44,
-		SwitchItem_name = 45,
-		SwitchItem_value = 46,
-		SyntaxFile_rules = 47,
-		SyntaxFile_switches = 48,
-		TestConditionBranch_condition = 49,
-		TestConditionBranch_syntax = 50,
-		TestConditionSyntax_branches = 51,
-		Type_attPublic = 52,
-		Type_name = 53,
-		UseSyntax_name = 54,
+		ClassProp_attEscaping = 12,
+		ClassProp_name = 13,
+		ClassProp_propType = 14,
+		ClassProp_propTypeName = 15,
+		CreateClause_assignments = 16,
+		CreateClause_syntax = 17,
+		CreateClause_type = 18,
+		Enum_items = 19,
+		EnumItem_name = 20,
+		LoopSyntax_delimiter = 21,
+		LoopSyntax_syntax = 22,
+		NotCondition_condition = 23,
+		OptionalSyntax_priority = 24,
+		OptionalSyntax_syntax = 25,
+		OrCondition_first = 26,
+		OrCondition_second = 27,
+		PartialClause_assignments = 28,
+		PartialClause_syntax = 29,
+		PartialClause_type = 30,
+		PushConditionSyntax_switches = 31,
+		PushConditionSyntax_syntax = 32,
+		RefCondition_name = 33,
+		RefSyntax_field = 34,
+		RefSyntax_literal = 35,
+		RefSyntax_refType = 36,
+		ReuseClause_assignments = 37,
+		ReuseClause_syntax = 38,
+		Rule_attParser = 39,
+		Rule_attPublic = 40,
+		Rule_clauses = 41,
+		Rule_name = 42,
+		Rule_type = 43,
+		SequenceSyntax_first = 44,
+		SequenceSyntax_second = 45,
+		SwitchItem_name = 46,
+		SwitchItem_value = 47,
+		SyntaxFile_rules = 48,
+		SyntaxFile_switches = 49,
+		TestConditionBranch_condition = 50,
+		TestConditionBranch_syntax = 51,
+		TestConditionSyntax_branches = 52,
+		Type_attPublic = 53,
+		Type_name = 54,
+		UseSyntax_name = 55,
 	};
 
 	extern const wchar_t* ParserGenTypeName(ParserGenClasses type);
@@ -2345,9 +2351,10 @@ namespace vl::glr::parsergen
 		SPACE = 33,
 		COMMENT = 34,
 		ATT_SEALED = 35,
+		ATT_ESCAPING = 36,
 	};
 
-	constexpr vl::vint ParserGenTokenCount = 36;
+	constexpr vl::vint ParserGenTokenCount = 37;
 	extern bool ParserGenTokenDeleter(vl::vint token);
 	extern const wchar_t* ParserGenTokenId(ParserGenTokens token);
 	extern const wchar_t* ParserGenTokenDisplayText(ParserGenTokens token);
@@ -2430,9 +2437,9 @@ namespace vl::glr::parsergen
 		EnumItem = 0,
 		Enum = 4,
 		classProp = 12,
-		Class = 23,
-		Type = 35,
-		File = 39,
+		Class = 29,
+		Type = 41,
+		File = 45,
 	};
 
 	const wchar_t* TypeParserRuleName(vl::vint index);

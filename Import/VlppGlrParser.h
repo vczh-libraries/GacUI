@@ -1289,6 +1289,7 @@ namespace vl::glr::json
 	class JsonString : public JsonNode, vl::reflection::Description<JsonString>
 	{
 	public:
+		vl::glr::ParsingToken contentRaw;
 		vl::glr::ParsingToken content;
 
 		void Accept(JsonNode::IVisitor* visitor) override;
@@ -1313,6 +1314,7 @@ namespace vl::glr::json
 	class JsonObjectField : public vl::glr::ParsingAstBase, vl::reflection::Description<JsonObjectField>
 	{
 	public:
+		vl::glr::ParsingToken nameRaw;
 		vl::glr::ParsingToken name;
 		vl::Ptr<JsonNode> value;
 	};
@@ -2835,6 +2837,7 @@ namespace vl::glr::xml
 	class XmlText : public XmlNode, vl::reflection::Description<XmlText>
 	{
 	public:
+		vl::glr::ParsingToken contentRaw;
 		vl::glr::ParsingToken content;
 
 		void Accept(XmlNode::IVisitor* visitor) override;
@@ -2843,6 +2846,7 @@ namespace vl::glr::xml
 	class XmlCData : public XmlNode, vl::reflection::Description<XmlCData>
 	{
 	public:
+		vl::glr::ParsingToken contentRaw;
 		vl::glr::ParsingToken content;
 
 		void Accept(XmlNode::IVisitor* visitor) override;
@@ -2852,12 +2856,14 @@ namespace vl::glr::xml
 	{
 	public:
 		vl::glr::ParsingToken name;
+		vl::glr::ParsingToken valueRaw;
 		vl::glr::ParsingToken value;
 	};
 
 	class XmlComment : public XmlNode, vl::reflection::Description<XmlComment>
 	{
 	public:
+		vl::glr::ParsingToken contentRaw;
 		vl::glr::ParsingToken content;
 
 		void Accept(XmlNode::IVisitor* visitor) override;

@@ -1239,12 +1239,14 @@ JsonUnescapeVisitor
 
 				void Traverse(JsonObjectField* node) override
 				{
-					node->name.value = Unescape(node->name.value);
+					node->name = node->nameRaw;
+					node->name.value = Unescape(node->nameRaw.value);
 				}
 
 				void Traverse(JsonString* node) override
 				{
-					node->content.value = Unescape(node->content.value);
+					node->content = node->contentRaw;
+					node->content.value = Unescape(node->contentRaw.value);
 				}
 			};
 
@@ -1821,6 +1823,7 @@ namespace vl::glr::json::copy_visitor
 
 	void AstVisitor::CopyFields(JsonObjectField* from, JsonObjectField* to)
 	{
+		to->nameRaw = from->nameRaw;
 		to->name = from->name;
 		to->value = CopyNode(from->value.Obj());
 	}
@@ -1828,6 +1831,7 @@ namespace vl::glr::json::copy_visitor
 	void AstVisitor::CopyFields(JsonString* from, JsonString* to)
 	{
 		CopyFields(static_cast<JsonNode*>(from), static_cast<JsonNode*>(to));
+		to->contentRaw = from->contentRaw;
 		to->content = from->content;
 	}
 
@@ -2036,6 +2040,9 @@ namespace vl::glr::json
 			BeginField(vl::WString::Unmanaged(L"name"));
 			WriteToken(node->name);
 			EndField();
+			BeginField(vl::WString::Unmanaged(L"nameRaw"));
+			WriteToken(node->nameRaw);
+			EndField();
 			BeginField(vl::WString::Unmanaged(L"value"));
 			Print(node->value.Obj());
 			EndField();
@@ -2044,6 +2051,9 @@ namespace vl::glr::json
 		{
 			BeginField(vl::WString::Unmanaged(L"content"));
 			WriteToken(node->content);
+			EndField();
+			BeginField(vl::WString::Unmanaged(L"contentRaw"));
+			WriteToken(node->contentRaw);
 			EndField();
 		}
 
@@ -2217,6 +2227,7 @@ namespace vl::glr::json
 				else if (typeName == L"String")
 				{
 					fieldFound = fieldFound || name == L"content";
+					fieldFound = fieldFound || name == L"contentRaw";
 				}
 				else if (typeName == L"Number")
 				{
@@ -2229,6 +2240,7 @@ namespace vl::glr::json
 				else if (typeName == L"ObjectField")
 				{
 					fieldFound = fieldFound || name == L"name";
+					fieldFound = fieldFound || name == L"nameRaw";
 					fieldFound = fieldFound || name == L"value";
 				}
 				else if (typeName == L"Object")
@@ -2325,6 +2337,12 @@ namespace vl::glr::json
 				if (!jsonString) throw vl::Exception(L"AST JSON field \"name\" must be a string.");
 				node->name.value = jsonString->content.value;
 			}
+			if (auto value = FindField(vl::WString::Unmanaged(L"nameRaw")))
+			{
+				auto jsonString = dynamic_cast<vl::glr::json::JsonString*>(value);
+				if (!jsonString) throw vl::Exception(L"AST JSON field \"nameRaw\" must be a string.");
+				node->nameRaw.value = jsonString->content.value;
+			}
 			if (auto value = FindField(vl::WString::Unmanaged(L"value")))
 			{
 				if (IsNull(value))
@@ -2349,6 +2367,12 @@ namespace vl::glr::json
 				auto jsonString = dynamic_cast<vl::glr::json::JsonString*>(value);
 				if (!jsonString) throw vl::Exception(L"AST JSON field \"content\" must be a string.");
 				node->content.value = jsonString->content.value;
+			}
+			if (auto value = FindField(vl::WString::Unmanaged(L"contentRaw")))
+			{
+				auto jsonString = dynamic_cast<vl::glr::json::JsonString*>(value);
+				if (!jsonString) throw vl::Exception(L"AST JSON field \"contentRaw\" must be a string.");
+				node->contentRaw.value = jsonString->content.value;
 			}
 		}
 
@@ -2724,9 +2748,9 @@ JsonAstInsReceiver : public vl::glr::AstInsReceiverBase
 		case JsonFields::Number_content:
 			return vl::glr::AssemblerSetTokenField(&vl::glr::json::JsonNumber::content, object, field, token, tokenIndex, cppFieldName);
 		case JsonFields::ObjectField_name:
-			return vl::glr::AssemblerSetTokenField(&vl::glr::json::JsonObjectField::name, object, field, token, tokenIndex, cppFieldName);
+			return vl::glr::AssemblerSetTokenField(&vl::glr::json::JsonObjectField::nameRaw, object, field, token, tokenIndex, cppFieldName);
 		case JsonFields::String_content:
-			return vl::glr::AssemblerSetTokenField(&vl::glr::json::JsonString::content, object, field, token, tokenIndex, cppFieldName);
+			return vl::glr::AssemblerSetTokenField(&vl::glr::json::JsonString::contentRaw, object, field, token, tokenIndex, cppFieldName);
 		default:
 			return vl::glr::AssemblyThrowFieldNotToken(field, cppFieldName);
 		}
@@ -2796,9 +2820,9 @@ JsonAstInsReceiver : public vl::glr::AstInsReceiverBase
 			L"vl::glr::json::JsonLiteral::value",
 			L"vl::glr::json::JsonNumber::content",
 			L"vl::glr::json::JsonObject::fields",
-			L"vl::glr::json::JsonObjectField::name",
+			L"vl::glr::json::JsonObjectField::nameRaw",
 			L"vl::glr::json::JsonObjectField::value",
-			L"vl::glr::json::JsonString::content",
+			L"vl::glr::json::JsonString::contentRaw",
 		};
 		vl::vint index = (vl::vint)field;
 		return 0 <= index && index < 7 ? results[index] : nullptr;
@@ -7295,17 +7319,21 @@ XmlUnescapeVisitor
 			protected:
 				void Traverse(XmlAttribute* node) override
 				{
-					node->value.value = XmlUnescapeValue(node->value.value.Sub(1, node->value.value.Length() - 2));
+					node->value = node->valueRaw;
+					auto&& raw = node->valueRaw.value;
+					node->value.value = XmlUnescapeValue(raw.Sub(1, raw.Length() - 2));
 				}
 
 				void Traverse(XmlCData* node) override
 				{
-					node->content.value = XmlUnescapeCData(node->content.value);
+					node->content = node->contentRaw;
+					node->content.value = XmlUnescapeCData(node->contentRaw.value);
 				}
 
 				void Traverse(XmlComment* node) override
 				{
-					node->content.value = XmlUnescapeComment(node->content.value);
+					node->content = node->contentRaw;
+					node->content.value = XmlUnescapeComment(node->contentRaw.value);
 				}
 
 				void Traverse(XmlElement* node) override
@@ -7328,8 +7356,9 @@ XmlUnescapeVisitor
 						}
 						if (begin != -1 && end != -1)
 						{
-							vint beginTokenIndex = node->subNodes[begin].Cast<XmlText>()->content.index;
-							vint endTokenIndex = node->subNodes[end].Cast<XmlText>()->content.index;
+							auto xmlText = node->subNodes[begin].Cast<XmlText>();
+							vint beginTokenIndex = xmlText->contentRaw.index;
+							vint endTokenIndex = node->subNodes[end].Cast<XmlText>()->contentRaw.index;
 
 							auto& beginToken = tokens[beginTokenIndex];
 							auto& endToken = tokens[endTokenIndex];
@@ -7349,16 +7378,16 @@ XmlUnescapeVisitor
 								textEnd = nextToken.reading;
 							}
 
-							WString text = WString::CopyFrom(textBegin, vint(textEnd - textBegin));
-							ParsingTextRange range(&beginToken, &endToken);
+							xmlText->codeRange = ParsingTextRange(&beginToken, &endToken);
+							xmlText->contentRaw.codeRange = xmlText->codeRange;
+							xmlText->contentRaw.value = WString::CopyFrom(textBegin, vint(textEnd - textBegin));
+							xmlText->content = xmlText->contentRaw;
+							xmlText->content.value = XmlUnescapeValue(xmlText->contentRaw.value);
 
-							auto xmlText = Ptr(new XmlText);
-							xmlText->codeRange = range;
-							xmlText->content.codeRange = range;
-							xmlText->content.value = XmlUnescapeValue(text);
-
-							node->subNodes.RemoveRange(begin, end - begin + 1);
-							node->subNodes.Insert(begin, xmlText);
+							if (begin < end)
+							{
+								node->subNodes.RemoveRange(begin + 1, end - begin);
+							}
 
 							begin = -1;
 							end = -1;
@@ -8080,18 +8109,21 @@ namespace vl::glr::xml::copy_visitor
 	void AstVisitor::CopyFields(XmlAttribute* from, XmlAttribute* to)
 	{
 		to->name = from->name;
+		to->valueRaw = from->valueRaw;
 		to->value = from->value;
 	}
 
 	void AstVisitor::CopyFields(XmlCData* from, XmlCData* to)
 	{
 		CopyFields(static_cast<XmlNode*>(from), static_cast<XmlNode*>(to));
+		to->contentRaw = from->contentRaw;
 		to->content = from->content;
 	}
 
 	void AstVisitor::CopyFields(XmlComment* from, XmlComment* to)
 	{
 		CopyFields(static_cast<XmlNode*>(from), static_cast<XmlNode*>(to));
+		to->contentRaw = from->contentRaw;
 		to->content = from->content;
 	}
 
@@ -8137,6 +8169,7 @@ namespace vl::glr::xml::copy_visitor
 	void AstVisitor::CopyFields(XmlText* from, XmlText* to)
 	{
 		CopyFields(static_cast<XmlNode*>(from), static_cast<XmlNode*>(to));
+		to->contentRaw = from->contentRaw;
 		to->content = from->content;
 	}
 
@@ -8311,17 +8344,26 @@ namespace vl::glr::xml
 			BeginField(vl::WString::Unmanaged(L"value"));
 			WriteToken(node->value);
 			EndField();
+			BeginField(vl::WString::Unmanaged(L"valueRaw"));
+			WriteToken(node->valueRaw);
+			EndField();
 		}
 		void AstVisitor::PrintFields(XmlCData* node)
 		{
 			BeginField(vl::WString::Unmanaged(L"content"));
 			WriteToken(node->content);
 			EndField();
+			BeginField(vl::WString::Unmanaged(L"contentRaw"));
+			WriteToken(node->contentRaw);
+			EndField();
 		}
 		void AstVisitor::PrintFields(XmlComment* node)
 		{
 			BeginField(vl::WString::Unmanaged(L"content"));
 			WriteToken(node->content);
+			EndField();
+			BeginField(vl::WString::Unmanaged(L"contentRaw"));
+			WriteToken(node->contentRaw);
 			EndField();
 		}
 		void AstVisitor::PrintFields(XmlDocument* node)
@@ -8392,6 +8434,9 @@ namespace vl::glr::xml
 		{
 			BeginField(vl::WString::Unmanaged(L"content"));
 			WriteToken(node->content);
+			EndField();
+			BeginField(vl::WString::Unmanaged(L"contentRaw"));
+			WriteToken(node->contentRaw);
 			EndField();
 		}
 
@@ -8575,19 +8620,23 @@ namespace vl::glr::xml
 				if (typeName == L"Text")
 				{
 					fieldFound = fieldFound || name == L"content";
+					fieldFound = fieldFound || name == L"contentRaw";
 				}
 				else if (typeName == L"CData")
 				{
 					fieldFound = fieldFound || name == L"content";
+					fieldFound = fieldFound || name == L"contentRaw";
 				}
 				else if (typeName == L"Attribute")
 				{
 					fieldFound = fieldFound || name == L"name";
 					fieldFound = fieldFound || name == L"value";
+					fieldFound = fieldFound || name == L"valueRaw";
 				}
 				else if (typeName == L"Comment")
 				{
 					fieldFound = fieldFound || name == L"content";
+					fieldFound = fieldFound || name == L"contentRaw";
 				}
 				else if (typeName == L"Element")
 				{
@@ -8624,6 +8673,12 @@ namespace vl::glr::xml
 				if (!jsonString) throw vl::Exception(L"AST JSON field \"value\" must be a string.");
 				node->value.value = jsonString->content.value;
 			}
+			if (auto value = FindField(vl::WString::Unmanaged(L"valueRaw")))
+			{
+				auto jsonString = dynamic_cast<vl::glr::json::JsonString*>(value);
+				if (!jsonString) throw vl::Exception(L"AST JSON field \"valueRaw\" must be a string.");
+				node->valueRaw.value = jsonString->content.value;
+			}
 		}
 
 		void AstVisitor::FillFields(XmlCData* node)
@@ -8635,6 +8690,12 @@ namespace vl::glr::xml
 				if (!jsonString) throw vl::Exception(L"AST JSON field \"content\" must be a string.");
 				node->content.value = jsonString->content.value;
 			}
+			if (auto value = FindField(vl::WString::Unmanaged(L"contentRaw")))
+			{
+				auto jsonString = dynamic_cast<vl::glr::json::JsonString*>(value);
+				if (!jsonString) throw vl::Exception(L"AST JSON field \"contentRaw\" must be a string.");
+				node->contentRaw.value = jsonString->content.value;
+			}
 		}
 
 		void AstVisitor::FillFields(XmlComment* node)
@@ -8645,6 +8706,12 @@ namespace vl::glr::xml
 				auto jsonString = dynamic_cast<vl::glr::json::JsonString*>(value);
 				if (!jsonString) throw vl::Exception(L"AST JSON field \"content\" must be a string.");
 				node->content.value = jsonString->content.value;
+			}
+			if (auto value = FindField(vl::WString::Unmanaged(L"contentRaw")))
+			{
+				auto jsonString = dynamic_cast<vl::glr::json::JsonString*>(value);
+				if (!jsonString) throw vl::Exception(L"AST JSON field \"contentRaw\" must be a string.");
+				node->contentRaw.value = jsonString->content.value;
 			}
 		}
 
@@ -8783,6 +8850,12 @@ namespace vl::glr::xml
 				auto jsonString = dynamic_cast<vl::glr::json::JsonString*>(value);
 				if (!jsonString) throw vl::Exception(L"AST JSON field \"content\" must be a string.");
 				node->content.value = jsonString->content.value;
+			}
+			if (auto value = FindField(vl::WString::Unmanaged(L"contentRaw")))
+			{
+				auto jsonString = dynamic_cast<vl::glr::json::JsonString*>(value);
+				if (!jsonString) throw vl::Exception(L"AST JSON field \"contentRaw\" must be a string.");
+				node->contentRaw.value = jsonString->content.value;
 			}
 		}
 
@@ -9229,11 +9302,11 @@ XmlAstInsReceiver : public vl::glr::AstInsReceiverBase
 		case XmlFields::Attribute_name:
 			return vl::glr::AssemblerSetTokenField(&vl::glr::xml::XmlAttribute::name, object, field, token, tokenIndex, cppFieldName);
 		case XmlFields::Attribute_value:
-			return vl::glr::AssemblerSetTokenField(&vl::glr::xml::XmlAttribute::value, object, field, token, tokenIndex, cppFieldName);
+			return vl::glr::AssemblerSetTokenField(&vl::glr::xml::XmlAttribute::valueRaw, object, field, token, tokenIndex, cppFieldName);
 		case XmlFields::CData_content:
-			return vl::glr::AssemblerSetTokenField(&vl::glr::xml::XmlCData::content, object, field, token, tokenIndex, cppFieldName);
+			return vl::glr::AssemblerSetTokenField(&vl::glr::xml::XmlCData::contentRaw, object, field, token, tokenIndex, cppFieldName);
 		case XmlFields::Comment_content:
-			return vl::glr::AssemblerSetTokenField(&vl::glr::xml::XmlComment::content, object, field, token, tokenIndex, cppFieldName);
+			return vl::glr::AssemblerSetTokenField(&vl::glr::xml::XmlComment::contentRaw, object, field, token, tokenIndex, cppFieldName);
 		case XmlFields::Element_closingName:
 			return vl::glr::AssemblerSetTokenField(&vl::glr::xml::XmlElement::closingName, object, field, token, tokenIndex, cppFieldName);
 		case XmlFields::Element_name:
@@ -9241,7 +9314,7 @@ XmlAstInsReceiver : public vl::glr::AstInsReceiverBase
 		case XmlFields::Instruction_name:
 			return vl::glr::AssemblerSetTokenField(&vl::glr::xml::XmlInstruction::name, object, field, token, tokenIndex, cppFieldName);
 		case XmlFields::Text_content:
-			return vl::glr::AssemblerSetTokenField(&vl::glr::xml::XmlText::content, object, field, token, tokenIndex, cppFieldName);
+			return vl::glr::AssemblerSetTokenField(&vl::glr::xml::XmlText::contentRaw, object, field, token, tokenIndex, cppFieldName);
 		default:
 			return vl::glr::AssemblyThrowFieldNotToken(field, cppFieldName);
 		}
@@ -9310,9 +9383,9 @@ XmlAstInsReceiver : public vl::glr::AstInsReceiverBase
 	{
 		const wchar_t* results[] = {
 			L"vl::glr::xml::XmlAttribute::name",
-			L"vl::glr::xml::XmlAttribute::value",
-			L"vl::glr::xml::XmlCData::content",
-			L"vl::glr::xml::XmlComment::content",
+			L"vl::glr::xml::XmlAttribute::valueRaw",
+			L"vl::glr::xml::XmlCData::contentRaw",
+			L"vl::glr::xml::XmlComment::contentRaw",
 			L"vl::glr::xml::XmlDocument::prologs",
 			L"vl::glr::xml::XmlDocument::rootElement",
 			L"vl::glr::xml::XmlElement::attributes",
@@ -9321,7 +9394,7 @@ XmlAstInsReceiver : public vl::glr::AstInsReceiverBase
 			L"vl::glr::xml::XmlElement::subNodes",
 			L"vl::glr::xml::XmlInstruction::attributes",
 			L"vl::glr::xml::XmlInstruction::name",
-			L"vl::glr::xml::XmlText::content",
+			L"vl::glr::xml::XmlText::contentRaw",
 		};
 		vl::vint index = (vl::vint)field;
 		return 0 <= index && index < 13 ? results[index] : nullptr;

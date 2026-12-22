@@ -1149,6 +1149,7 @@ namespace vl::workflow
 	class WfStringExpression : public WfExpression, vl::reflection::Description<WfStringExpression>
 	{
 	public:
+		vl::glr::ParsingToken valueRaw;
 		vl::glr::ParsingToken value;
 
 		void Accept(WfExpression::IVisitor* visitor) override;
@@ -1364,6 +1365,7 @@ namespace vl::workflow
 	class WfFormatExpression : public WfVirtualCfeExpression, vl::reflection::Description<WfFormatExpression>
 	{
 	public:
+		vl::glr::ParsingToken valueRaw;
 		vl::glr::ParsingToken value;
 
 		void Accept(WfVirtualCfeExpression::IVisitor* visitor) override;
