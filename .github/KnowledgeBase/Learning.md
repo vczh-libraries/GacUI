@@ -2,28 +2,28 @@
 
 # Orders
 
-- Proactively remove code made redundant by refactoring [38]
-- Verify generated artifacts with downstream consumer checks [38]
+- Verify generated artifacts with downstream consumer checks [42]
+- Proactively remove code made redundant by refactoring [40]
 - Keep design documentation aligned with code after refactoring [35]
-- Process staged tasks one by one with verification [29]
-- Extract abstractions only for real shared behavior [27]
+- Process staged tasks one by one with verification [30]
+- Extract abstractions only for real shared behavior [28]
 - Port fixes from imports to source repositories [23]
 - Verify and localize portability on every target OS [22]
 - Fix behavior at the owning state instead of patching symptoms [18]
 - Crash early instead of adding error-tolerance fallbacks [18]
-- Validate expectations against implementation and existing tests [17]
+- Validate expectations against implementation and existing tests [18]
+- Respect explicitly limited verification scope [10]
 - Make `Stop()` drain asynchronous work before returning [8]
-- Respect explicitly limited verification scope [7]
 - Treat environment correlation as evidence, not a cause [6]
+- Isolate traversal costs in performance comparisons [6]
 - Do not assume async callback owners are heap allocated [5]
 - Use `vl::Exception` for expected semantic failures and `CHECK_ERROR` for invariants [5]
-- Isolate traversal costs in performance comparisons [5]
+- Exercise each distinct semantic and runtime failure independently [5]
 - Use `WString::IndexOf` with `wchar_t` (not `const wchar_t*`) [4]
 - Use `collections::BinarySearchLambda` on contiguous buffers (guard empty) [4]
 - Use explicit positive compiler and platform guards [4]
 - Use RAII scope cleanup instead of manual catch cleanup [4]
 - Sort serialization metadata by deterministic keys, not pointer addresses [4]
-- Exercise each distinct semantic and runtime failure independently [4]
 - Don't assume observable changes are batched [3]
 - Keep encoding and exception adapters at the C++/JavaScript boundary [3]
 - Treat Debug memory leak dumps as required failures [3]
@@ -42,6 +42,7 @@
 - Preserve an existing `Ptr` counter across asynchronous ownership handoffs [2]
 - Group non-template C++ implementations by class in `.cpp` files [2]
 - Reuse established MSBuild project configurations [2]
+- Keep coroutine inputs alive across suspension [2]
 - Prefer `operator<=> = default` for lexicographic key structs [1]
 - Prefer two-pointer merge for sorted range maps [1]
 - Use named sentinel constants instead of raw values [1]
@@ -78,6 +79,7 @@
 - Preserve active browser hosts during DOM reconciliation [1]
 - Distinguish a missing remote snapshot from a valid empty snapshot [1]
 - Check the decoder for generated UTF-8 input on Windows [1]
+- Preserve source spelling separately from editable text [1]
 
 # Refinements
 
@@ -114,6 +116,8 @@ When requested for an XML refactor, commit the authored XML changes together fir
 When the user requests a checkpoint commit before remaining tests finish, commit and push the current work first, then continue verification. Keep unfinished verification explicitly pending and record the completed results afterward; the checkpoint does not establish that an interrupted or still-running suite passed.
 
 When verification needs temporary provider overrides or diagnostic probes, establish the requested committed checkpoint first. Keep those probes and their generated derivatives out of final commits, restore the production implementation, rebuild it and repeat a real-provider smoke check.
+
+When implementation and new coverage are separate review stages, record the original test selection first. Adapt only tests blocked by a breaking API change in the implementation stage. Run that same selection before committing, then add regression cases separately and verify that the expanded run still includes every original case.
 
 ## Use `ERROR_MESSAGE_PREFIX` for meaningful `CHECK_ERROR` / `CHECK_FAIL` messages
 
@@ -334,6 +338,8 @@ Include the optimized amalgamated downstream application when verifying conversi
 For a packaged application, verify the final deployment through its own launcher and route after all builds and staging finish. A development launcher can install dependencies that the public launcher omits. Compare deployed artifacts with the final verified inputs, and repeat deployment verification if a later build replaces the staged output.
 
 Check which generated files the consumer actually loads. A passing schema build can omit the changed artifact. For a new variant or a widened field, pass real examples of each shape through the generated reader and writer, then type-check those examples against the regenerated declarations.
+
+When a generated data model gains a field, check every enabled writer, reader and type declaration together. Include historical fixtures that a downstream schema check still reads, even when the current generator no longer selects those inputs. Verify distinct field values, missing fields in older data and invalid field types.
 
 ## `vl::regex` separator regex: `L"[\\/\\\\]+"`
 
@@ -635,6 +641,8 @@ For attribution, vary one part of the algorithm at a time. Interleave repeated r
 
 Count speculative work as well as surviving results. Double the input size and compare peak concurrency and cumulative allocations to distinguish a fixed setup cost from growth per item. Compare completed runs on identical inputs and report early failures separately.
 
+For lazy queries, time construction and consumption separately and include the cost of any eager snapshot in the total. Compare a short read with a full traversal and vary the number of passes. Count reader creation, allocations and callbacks outside timed runs. Caching can change side effects and suppress later exceptions even when the output values match.
+
 ## Distinguish a missing remote snapshot from a valid empty snapshot
 
 When a connection can substitute a remote service for a local one, define when the remote value becomes authoritative. A complete snapshot with zero items can be a valid remote value. On replacement, invalidate the previous connection’s snapshot and pending writers even if a disconnect event was skipped. Install the new state before notifying listeners so a synchronous read inside the callback observes the selected source.
@@ -642,3 +650,11 @@ When a connection can substitute a remote service for a local one, define when t
 ## Check the decoder for generated UTF-8 input on Windows
 
 When non-ASCII text breaks parsing, compare the original bytes with the decoded text before changing the lexer. `vl::filesystem::File::ReadAllLinesByBom` in `<VlppOS repo>/Source/FileSystem.cpp` uses `vl::stream::BomDecoder` in `<VlppOS repo>/Source/Encoding/CharFormat/BomEncoding.cpp`. Without a byte order mark it falls back to the multibyte decoder, which uses the Windows thread code page. For a producer that promises UTF-8 to this reader, validate the bytes strictly before conversion and emit the UTF-8 BOM. A control that changes only the BOM can isolate a decoding failure.
+
+## Keep coroutine inputs alive across suspension
+
+A coroutine can suspend before the first line of its body. Pass an owned input or callable by value to put it in the frame. A reference parameter still borrows its target, and a coroutine lambda can still need its closure after the call returns. Keep the closure alive until the frame is destroyed, including when a reader outlives the object that created it.
+
+## Preserve source spelling separately from editable text
+
+Keep the original token and its location available when decoding changes its length or removes delimiters. Initialize the processed token from the original before replacing the text. Print from the current processed value, including after an edit to an empty string. Falling back to the original spelling would undo that edit. For a programmatically created node, leave unavailable source text unset.

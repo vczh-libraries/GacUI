@@ -104,7 +104,7 @@ Online documentation: https://gaclib.net/doc/current/vlppparser2/home.html
 
 VlppParser2 implements GLR parsers based on customized and enhanced EBNF syntax.
 Use this when you need to parse complex grammars or implement domain-specific languages.
-The documentation for VlppParser2 is not ready yet.
+See [Generated APIs](./manual/vlppparser2/apis.md) for parsing, preserving token spellings and working with typed ASTs.
 
 Detailed project guidance: [Index_VlppParser2.md](./Index_VlppParser2.md)
 

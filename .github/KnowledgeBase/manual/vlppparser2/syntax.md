@@ -148,6 +148,8 @@ Exp2
 
 In `2 /*skip*/ * R"tag(a)other"/*kept*/)tag"`, the parser sees a number, a multiplication sign and a string. The right operand is a `StringExpr` whose `value` contains `R"tag(a)other"/*kept*/)tag"`, including the comment text inside the string. See [Extended Tokens](.././vlppparser2/lexer.md) for the lexer declarations.
 
+To keep that spelling alongside the string body, change the declaration in `StringExpr` to [`@escaping var value : token;`](./ast.md#escaping-token-fields). Keep `STRING:value as StringExpr` unchanged. The parser now fills `valueRaw`, and a [decoding visitor](./apis.md#decoding-in-a-visitor) can put `a)other"/*kept*/` in `value.value`. The grammar cannot assign `STRING:valueRaw`.
+
 ## Switch Example
 
 This sample demos one of the way to solve the ambiguity if-else problem. Actually the best approach is to use **if condition then statements +[else statements]**, so using switches for this problem is not recommended but it can still be an example:

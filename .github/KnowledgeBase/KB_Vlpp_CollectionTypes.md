@@ -108,7 +108,9 @@ A `Group<K, V>` is an one-to-many map that keeps all values in the order of keys
 
 ### IEnumerable<T> Interface
 
-All collection types implement `IEnumerable<T>`, providing consistent enumeration capabilities across the collection system.
+`IEnumerable<T>::CreateEnumerator()` returns a caller-owned `IEnumerator<T>*`. Call `Next()` before reading the first element. Each successful call exposes `Current()` and a zero-based `Index()`. Keep a reference from `Current()` only until the reader advances or is destroyed. Start another traversal by creating a new reader. See `<Vlpp repo>/Source/Collections/Interfaces.h`.
+
+`LazyList<T>` and `CoroutineEnumerable<T>` also implement `IEnumerable<T>`. See [coroutine return types](./KB_Vlpp_LinqOperations.md#coroutine-return-types) for when readers share a producer and when they start a fresh computation.
 
 **Range-based for loops:**
 ```cpp

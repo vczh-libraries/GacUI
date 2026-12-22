@@ -102,14 +102,13 @@ Dynamic containers implementing IEnumerable interface with comprehensive manipul
 
 #### LINQ Operations
 
-Functional programming operations on collections with lazy evaluation and method chaining.
-Check out comments before `#ifndef VCZH_COLLECTIONS_OPERATION` for a full list of operators.
+Query existing collections or produce values on demand with C++20 coroutines.
 
-- Use `LazyList<T>` for LINQ-style operations on any IEnumerable collection
-- Use `From(collection)` to create LazyList from collections
-- Use method chaining with `Skip()`, `Reverse()`, `Where()`, `Select()` for data transformation
-- Use `indexed` function for enumeration with index access
-- Use range-based for loops with any IEnumerable implementation
+- Use `From(collection)` to apply `LazyList<T>` operators such as `Where`, `Select` and `Take` to an `IEnumerable<T>`.
+- Use `co_yield` in a function returning `LazyList<T>` or `CoroutineEnumerable<T>` to share one producer across independent readers.
+- Use `CoroutineEnumerable<T>` with a factory returning `CoroutineEnumerator<T>` to run a fresh coroutine for each traversal.
+- Use `Evaluate(true)` to save a finite query's values before the source goes out of scope.
+- Use a range-based `for` or `indexed` to iterate values with an optional index.
 
 [API Explanation](./KB_Vlpp_LinqOperations.md)
 
