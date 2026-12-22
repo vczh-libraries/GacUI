@@ -142,6 +142,10 @@ Detailed project guidance: [Index_GacUI.md](./Index_GacUI.md)
 
 # Copy of Online Manual
 
+## Vlpp
+
+- [Generating Sequences with Coroutines](./manual/vlpp/coroutines.md)
+
 ## Vlpp OS
 
 - [Using Streams](./manual/vlppos/using-streams.md)

@@ -51,8 +51,7 @@ Here are a list of supported field types:
 
 ### Escaping token fields
 
-To preserve a spelling that needs decoding, put `@escaping` immediately before `var`. Only `token` fields accept this modifier.
-
+Use `@escaping var field : token;` to keep the original text when you decode a token. For example, a JSON string can spell the letter `A` as `"\u0041"`.
 ```AST
 class String
 {
@@ -60,11 +59,11 @@ class String
 }
 ```
 
-Assign `STRING:content` in the grammar. The generated parser fills `contentRaw` with the original token and leaves `content` empty. Only `content` is a grammar field. A declaration of `contentRaw` in the same class, a base or a subclass reports `DuplicatedClassProp`.
+Match the string with `STRING:content as String` as usual. The parser puts the original text, including the quotes, in `contentRaw.value` and leaves `content` empty. After parsing, copy `contentRaw` to `content` and set `content.value` to the decoded text.
 
-Copy `contentRaw` to `content` in a handwritten visitor, then decode only `content.value`. See [raw and processed tokens](./apis.md#raw-and-processed-tokens) for a worked example, the built-in JSON and XML wrappers, and how builders, visitors and AST JSON handle both members.
+The built-in JSON and XML parsers can do this for you. See [Raw and processed tokens](.././vlppparser2/apis.md) for a C++ example.
 
 ### Ambiguous classes
 
-A **@ambiguous** can be used before a class definition, indicating that any syntax rule of exactly this type is allow to produce results with ambiguity. The type of such rule is rewritten to **ClassTypeToResolve**, with a member **var candidates : ClassType[];** to store all results that could be produced from the same input. A rule of a sub type to an ambiguous type is not automatically allowed to be ambiguous, but you can explicitly specific the type to make such rule use the ambiguous base type.
+Put `@ambiguous` before a class to allow a rule of that type to return several possible parses. Read the alternatives from `var candidates : ClassType[];` on `ClassTypeToResolve`. A rule that returns a subclass must explicitly use the ambiguous base type to allow multiple results.
 

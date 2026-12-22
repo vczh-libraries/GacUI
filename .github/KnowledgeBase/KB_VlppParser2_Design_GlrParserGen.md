@@ -76,7 +76,7 @@ An AST file declares enums and classes. Class fields can be:
 - a class type, generated as `vl::Ptr<T>`;
 - a class array, generated as `vl::collections::List<vl::Ptr<T>>`.
 
-The [`@escaping var field : token;` declaration](./manual/vlppparser2/ast.md#escaping-token-fields) reserves the extra C++ member `fieldRaw` throughout the inheritance chain. A rule such as `STRING:field` uses one field ID. The assembler and C++ name lookup target `fieldRaw`. The source name lookup still names `field`. The generated parser leaves `field` available for a handwritten decoding pass. See [raw and processed tokens](./manual/vlppparser2/apis.md#raw-and-processed-tokens) for the visitor, builder, reflection and serialization contracts.
+The [`@escaping var field : token;` declaration](./manual/vlppparser2/ast.md#escaping-token-fields) reserves the extra C++ member `fieldRaw` throughout the inheritance chain. A rule such as `STRING:field` uses one field ID. The assembler and C++ name lookup target `fieldRaw`. The source name lookup still names `field`. The generated parser leaves `field` available for a handwritten decoding pass. See [raw and processed tokens](./KB_VlppParser2_GeneratedApis.md#raw-and-processed-tokens) for the visitor, builder, reflection and serialization contracts.
 
 A declaration is private to its AST file by default. Use `@public` to expose an enum or class to the other files in its group. A public class can also serve as a base throughout that group. To restrict direct inheritance to its defining file, declare it `@public @sealed`. Other files in the group can use the class in scalar and array fields. Naming it as a base from another file reports `BaseClassIsSealed`.
 

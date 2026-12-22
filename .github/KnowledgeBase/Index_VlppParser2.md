@@ -12,7 +12,7 @@ Generated parsers can preserve the source spelling of a token alongside the valu
 - Use `JsonParse`, `XmlParseDocument` or `XmlParseElement` for built-in parsers that populate both tokens.
 - Use `CopyNode` to preserve both tokens and their source ranges, or the generated AST JSON writer and reader to exchange both strings.
 
-[API Explanation](./manual/vlppparser2/apis.md)
+[API Explanation](./KB_VlppParser2_GeneratedApis.md)
 
 ### Design Explanation
 
