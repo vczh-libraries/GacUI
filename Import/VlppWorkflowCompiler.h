@@ -4953,7 +4953,7 @@ namespace vl::workflow
 		_EndBoundary = -1,
 		_SetTestingOperator = -1,
 		_ExpPrimitive = 86,
-		_Exp0 = 225,
+		_Exp0 = 220,
 		_Exp1 = 242,
 		_Exp2 = 248,
 		_Exp3 = 260,
@@ -4997,28 +4997,28 @@ namespace vl::workflow
 		_BaseConstructorCall = 615,
 		_ConstructorType = -1,
 		_Constructor = 623,
-		_Destructor = 636,
+		_Destructor = 637,
 		_ClassBody = -1,
-		_Class = 640,
+		_Class = 641,
 		_EnumItemNumber = -1,
-		_EnumItemInt = 668,
+		_EnumItemInt = 672,
 		_EnumItemFlags = -1,
-		_EnumItem = 671,
-		_EnumItemWithFlags = 678,
-		_Enum = 688,
-		_StructMember = 702,
-		_Struct = 709,
+		_EnumItem = 675,
+		_EnumItemWithFlags = 682,
+		_Enum = 692,
+		_StructMember = 706,
+		_Struct = 713,
 		_APConfig = -1,
 		_AutoPropertyKind = -1,
-		_AutoProperty = 716,
-		_CastResultInterface = 743,
-		_DeclarationCandidates = 753,
-		_Declaration = 768,
-		_UsingFragment = 772,
-		_UsingItem = 776,
-		_UsingPath = 780,
+		_AutoProperty = 720,
+		_CastResultInterface = 747,
+		_DeclarationCandidates = 757,
+		_Declaration = 772,
+		_UsingFragment = 776,
+		_UsingItem = 780,
+		_UsingPath = 784,
 		_ModuleBody = -1,
-		_Module = 787,
+		_Module = 791,
 	};
 
 	const wchar_t* ParserRuleName(vl::vint index);
@@ -5806,6 +5806,7 @@ Error Messages
 				static glr::ParsingError					ExpressionCannotExplicitlyConvertToType(WfExpression* node, reflection::description::ITypeInfo* fromType, reflection::description::ITypeInfo* toType);
 				static glr::ParsingError					CannotWeakCastToType(WfExpression* node, reflection::description::ITypeInfo* toType);
 				static glr::ParsingError					IntegerLiteralOutOfRange(WfIntegerExpression* node);
+				static glr::ParsingError					IntegerLiteralOutOfRange(WfExpression* node, const WString& value);
 				static glr::ParsingError					FloatingLiteralOutOfRange(WfFloatingExpression* node);
 				static glr::ParsingError					CannotMergeTwoType(WfExpression* node, reflection::description::ITypeInfo* firstType, reflection::description::ITypeInfo* secondType);
 				static glr::ParsingError					RangeShouldBeInteger(WfExpression* node, reflection::description::ITypeInfo* type);
@@ -6051,6 +6052,7 @@ namespace vl
 				extern Ptr<WfForEachStatement>									CreateForEach(const WString& name, Ptr<WfExpression> collection, Ptr<WfStatement> body);
 				extern Ptr<WfStatement>											CreateWhile(Ptr<WfExpression> condition, Ptr<WfStatement> body);
 				extern Ptr<WfBlockStatement>									CreateBlock();
+				extern Ptr<WfBlockStatement>									EnsureBlock(Ptr<WfStatement> statement);
 				extern void														AddStatement(Ptr<WfBlockStatement> block, Ptr<WfStatement> statement);
 				extern void														AddRpcMethodExceptionRaise(Ptr<WfBlockStatement> block, Ptr<WfExpression> value);
 				extern void														AddRpcEventExceptionMapSet(Ptr<WfBlockStatement> block, const WString& mapName, Ptr<WfExpression> clientId, Ptr<WfExpression> message);
