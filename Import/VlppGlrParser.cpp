@@ -1251,6 +1251,34 @@ JsonUnescapeVisitor
 			};
 
 /***********************************************************************
+JsonEscapeVisitor
+***********************************************************************/
+
+			class JsonEscapeVisitor : public traverse_visitor::AstVisitor
+			{
+			protected:
+				WString Escape(const WString& text)
+				{
+					return stream::GenerateToStream([&](stream::StreamWriter& writer)
+					{
+						writer.WriteChar(L'\"');
+						JsonEscapeString(text, writer);
+						writer.WriteChar(L'\"');
+					});
+				}
+
+				void Traverse(JsonObjectField* node) override
+				{
+					node->nameRaw.value = Escape(node->name.value);
+				}
+
+				void Traverse(JsonString* node) override
+				{
+					node->contentRaw.value = Escape(node->content.value);
+				}
+			};
+
+/***********************************************************************
 JsonFormatting
 ***********************************************************************/
 
@@ -1378,9 +1406,7 @@ JsonPrintVisitor
 
 				void Visit(JsonString* node) override
 				{
-					writer.WriteChar(L'\"');
-					JsonEscapeString(node->content.value, writer);
-					writer.WriteChar(L'\"');
+					writer.WriteString(node->contentRaw.value);
 				}
 
 				void Visit(JsonNumber* node) override
@@ -1455,16 +1481,8 @@ JsonPrintVisitor
 						for (auto [field, i] : indexed(node->fields))
 						{
 							BeforeChildNode(insertCrlf);
-							writer.WriteChar(L'\"');
-							JsonEscapeString(field->name.value, writer);
-							if (formatting.spaceAfterColon)
-							{
-								writer.WriteString(L"\": ");
-							}
-							else
-							{
-								writer.WriteString(L"\":");
-							}
+							writer.WriteString(field->nameRaw.value);
+							writer.WriteString(formatting.spaceAfterColon ? L": " : L":");
 							field->value->Accept(this);
 							AfterChildNode(insertCrlf, i == node->fields.Count() - 1);
 						}
@@ -1487,6 +1505,7 @@ API
 
 			void JsonPrint(Ptr<JsonNode> node, stream::TextWriter& writer, JsonFormatting formatting)
 			{
+				JsonEscapeVisitor().InspectInto(node.Obj());
 				JsonPrintVisitor visitor(formatting, writer);
 				node->Accept(&visitor);
 			}
@@ -7397,6 +7416,34 @@ XmlUnescapeVisitor
 			};
 
 /***********************************************************************
+XmlEscapeVisitor
+***********************************************************************/
+
+			class XmlEscapeVisitor : public traverse_visitor::AstVisitor
+			{
+			protected:
+				void Traverse(XmlAttribute* node) override
+				{
+					node->valueRaw.value = L"\"" + XmlEscapeValue(node->value.value) + L"\"";
+				}
+
+				void Traverse(XmlText* node) override
+				{
+					node->contentRaw.value = XmlEscapeValue(node->content.value);
+				}
+
+				void Traverse(XmlCData* node) override
+				{
+					node->contentRaw.value = XmlEscapeCData(node->content.value);
+				}
+
+				void Traverse(XmlComment* node) override
+				{
+					node->contentRaw.value = XmlEscapeComment(node->content.value);
+				}
+			};
+
+/***********************************************************************
 XmlPrintVisitor
 ***********************************************************************/
 
@@ -7412,25 +7459,24 @@ XmlPrintVisitor
 
 				void Visit(XmlText* node)
 				{
-					writer.WriteString(XmlEscapeValue(node->content.value));
+					writer.WriteString(node->contentRaw.value);
 				}
 
 				void Visit(XmlCData* node)
 				{
-					writer.WriteString(XmlEscapeCData(node->content.value));
+					writer.WriteString(node->contentRaw.value);
 				}
 
 				void Visit(XmlAttribute* node)
 				{
 					writer.WriteString(node->name.value);
-					writer.WriteString(L"=\"");
-					writer.WriteString(XmlEscapeValue(node->value.value));
-					writer.WriteString(L"\"");
+					writer.WriteChar(L'=');
+					writer.WriteString(node->valueRaw.value);
 				}
 
 				void Visit(XmlComment* node)
 				{
-					writer.WriteString(XmlEscapeComment(node->content.value));
+					writer.WriteString(node->contentRaw.value);
 				}
 
 				void Visit(XmlElement* node)
@@ -7598,12 +7644,14 @@ Parsing and Printing
 
 			void XmlPrint(Ptr<XmlNode> node, stream::TextWriter& writer)
 			{
+				XmlEscapeVisitor().InspectInto(node.Obj());
 				XmlPrintVisitor visitor(writer);
 				node->Accept(&visitor);
 			}
 
 			void XmlPrintContent(Ptr<XmlElement> element, stream::TextWriter& writer)
 			{
+				XmlEscapeVisitor().InspectInto(element.Obj());
 				XmlPrintVisitor visitor(writer);
 				for (auto node : element->subNodes)
 				{
