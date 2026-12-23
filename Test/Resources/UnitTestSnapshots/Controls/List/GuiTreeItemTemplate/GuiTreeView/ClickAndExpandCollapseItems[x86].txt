@@ -117,7 +117,7 @@ namespace gacuisrc_unittest
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gacuisrc_unittest::CheckedBulletTemplate*)));
@@ -129,7 +129,7 @@ namespace gacuisrc_unittest
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -139,7 +139,7 @@ namespace gacuisrc_unittest
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -179,7 +179,7 @@ namespace gacuisrc_unittest
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.Selected) of (::system::Boolean);
+                        var <bind-activator-result> = (not <bind-cache>0.Selected) of (::system::Boolean);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -190,7 +190,7 @@ namespace gacuisrc_unittest
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gacuisrc_unittest::CheckedBulletTemplate*)));
@@ -202,7 +202,7 @@ namespace gacuisrc_unittest
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -212,7 +212,7 @@ namespace gacuisrc_unittest
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -479,7 +479,7 @@ namespace gacuisrc_unittest
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gacuisrc_unittest::ItemTemplate*)));
@@ -491,7 +491,7 @@ namespace gacuisrc_unittest
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -501,7 +501,7 @@ namespace gacuisrc_unittest
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -552,7 +552,7 @@ namespace gacuisrc_unittest
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gacuisrc_unittest::ItemTemplate*)));
@@ -564,7 +564,7 @@ namespace gacuisrc_unittest
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -574,7 +574,7 @@ namespace gacuisrc_unittest
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -625,7 +625,7 @@ namespace gacuisrc_unittest
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gacuisrc_unittest::ItemTemplate*)));
@@ -637,7 +637,7 @@ namespace gacuisrc_unittest
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -647,7 +647,7 @@ namespace gacuisrc_unittest
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -679,7 +679,7 @@ namespace gacuisrc_unittest
                 {
                     var nodeItemView = (self.AssociatedListControl.ItemProvider.RequestView(INodeItemView::GetIdentifier()) as (INodeItemView*));
                     var node = nodeItemView.RequestNode(self.Index);
-                    (node.Expanding = (!node.Expanding));
+                    (node.Expanding = (not node.Expanding));
                 };
                 attach(bullet.Clicked, <event-handler>);
             }
@@ -707,7 +707,7 @@ namespace gacuisrc_unittest
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gacuisrc_unittest::ItemTemplate*)));
@@ -719,7 +719,7 @@ namespace gacuisrc_unittest
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -729,7 +729,7 @@ namespace gacuisrc_unittest
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -780,7 +780,7 @@ namespace gacuisrc_unittest
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gacuisrc_unittest::ItemTemplate*)));
@@ -792,7 +792,7 @@ namespace gacuisrc_unittest
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -802,7 +802,7 @@ namespace gacuisrc_unittest
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -853,7 +853,7 @@ namespace gacuisrc_unittest
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gacuisrc_unittest::ItemTemplate*)));
@@ -865,7 +865,7 @@ namespace gacuisrc_unittest
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -875,7 +875,7 @@ namespace gacuisrc_unittest
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -926,7 +926,7 @@ namespace gacuisrc_unittest
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gacuisrc_unittest::ItemTemplate*)));
@@ -938,7 +938,7 @@ namespace gacuisrc_unittest
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -948,7 +948,7 @@ namespace gacuisrc_unittest
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -999,7 +999,7 @@ namespace gacuisrc_unittest
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gacuisrc_unittest::ItemTemplate*)));
@@ -1011,7 +1011,7 @@ namespace gacuisrc_unittest
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1021,7 +1021,7 @@ namespace gacuisrc_unittest
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1072,7 +1072,7 @@ namespace gacuisrc_unittest
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gacuisrc_unittest::ItemTemplate*)));
@@ -1084,7 +1084,7 @@ namespace gacuisrc_unittest
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1094,7 +1094,7 @@ namespace gacuisrc_unittest
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1275,7 +1275,7 @@ namespace gacuisrc_unittest
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (list ?? null of (::presentation::controls::GuiTreeView*)));
@@ -1289,7 +1289,7 @@ namespace gacuisrc_unittest
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1299,7 +1299,7 @@ namespace gacuisrc_unittest
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)

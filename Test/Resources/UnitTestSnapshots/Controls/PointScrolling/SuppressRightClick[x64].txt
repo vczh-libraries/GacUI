@@ -156,8 +156,8 @@ namespace gacuisrc_unittest
             {
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiPointSequenceStartedEventArgs*) : (::system::Void)
                 {
-                    (arguments.generateLeftButtonClick = (!disableLeft.Selected));
-                    (arguments.generateRightButtonClick = (!disableRight.Selected));
+                    (arguments.generateLeftButtonClick = (not disableLeft.Selected));
+                    (arguments.generateRightButtonClick = (not disableRight.Selected));
                 };
                 attach(<precompile>1.pointSequenceStarted, <event-handler>);
             }

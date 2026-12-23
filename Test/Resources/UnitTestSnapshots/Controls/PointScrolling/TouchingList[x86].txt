@@ -216,7 +216,7 @@ namespace demo
             {
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiPointGestureEventArgs*) : (::system::Void)
                 {
-                    if ((!arguments.handled))
+                    if ((not arguments.handled))
                     {
                         if (var transform : GuiPointGesture_DraggingAndRotation? = (arguments.gesture as (GuiPointGesture_DraggingAndRotation?)))
                         {
@@ -539,7 +539,7 @@ namespace demo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::demo::TouchingListItemTemplate*)));
@@ -551,7 +551,7 @@ namespace demo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -561,7 +561,7 @@ namespace demo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -612,7 +612,7 @@ namespace demo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::demo::TouchingListItemTemplate*)));
@@ -624,7 +624,7 @@ namespace demo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -634,7 +634,7 @@ namespace demo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -685,7 +685,7 @@ namespace demo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::demo::TouchingListItemTemplate*)));
@@ -697,7 +697,7 @@ namespace demo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -707,7 +707,7 @@ namespace demo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -751,7 +751,7 @@ namespace demo
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (<bind-cache>0.VisuallyEnabled and <bind-cache>1.Selected) ? self.Colors.ItemBackgroundSelected : self.Colors.ContentBackground of (::presentation::Color);
+                        var <bind-activator-result> = ((<bind-cache>0.VisuallyEnabled and <bind-cache>1.Selected) ? self.Colors.ItemBackgroundSelected : self.Colors.ContentBackground) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -767,7 +767,7 @@ namespace demo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::demo::TouchingListItemTemplate*)));
@@ -781,7 +781,7 @@ namespace demo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -791,7 +791,7 @@ namespace demo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -840,7 +840,7 @@ namespace demo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             return true;
@@ -850,7 +850,7 @@ namespace demo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -860,7 +860,7 @@ namespace demo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             return true;
@@ -897,7 +897,7 @@ namespace demo
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.VisuallyEnabled ? <bind-cache>1.TextColor : self.Colors.TextDisabled of (::presentation::Color);
+                        var <bind-activator-result> = (<bind-cache>0.VisuallyEnabled ? <bind-cache>1.TextColor : self.Colors.TextDisabled) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -913,7 +913,7 @@ namespace demo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::demo::TouchingListItemTemplate*)));
@@ -927,7 +927,7 @@ namespace demo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -937,7 +937,7 @@ namespace demo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -995,7 +995,7 @@ namespace demo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::demo::TouchingListItemTemplate*)));
@@ -1007,7 +1007,7 @@ namespace demo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1017,7 +1017,7 @@ namespace demo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1061,7 +1061,7 @@ namespace demo
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = {left : (<bind-cache>0.DragDistance == 0) ? 0 : (-1); top : 0; right : (<bind-cache>1.DragDistance == 0) ? 0 : (-1); bottom : 0;} of (::presentation::Margin);
+                        var <bind-activator-result> = {left : ((<bind-cache>0.DragDistance == 0) ? 0 : (-1)); top : 0; right : ((<bind-cache>1.DragDistance == 0) ? 0 : (-1)); bottom : 0;} of (::presentation::Margin);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -1077,7 +1077,7 @@ namespace demo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::demo::TouchingListItemTemplate*)));
@@ -1091,7 +1091,7 @@ namespace demo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1101,7 +1101,7 @@ namespace demo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1186,7 +1186,7 @@ namespace demo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::demo::TouchingListItemTemplate*)));
@@ -1204,7 +1204,7 @@ namespace demo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1214,7 +1214,7 @@ namespace demo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1564,15 +1564,15 @@ namespace demo
             {
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiPointGestureEventArgs*) : (::system::Void)
                 {
-                    if ((!arguments.handled))
+                    if ((not arguments.handled))
                     {
                         if (var scrolling : GuiPointGesture_Scrolling? = (arguments.gesture as (GuiPointGesture_Scrolling?)))
                         {
-                            if ((!scrolling.isVertical))
+                            if ((not scrolling.isVertical))
                             {
                                 (arguments.selected = true);
                                 (arguments.handled = true);
-                                if ((self.swipeItem is not null and (!self.multipleContacts)))
+                                if ((self.swipeItem is not null and (not self.multipleContacts)))
                                 {
                                     var row = self.GetSwipeTemplate();
                                     if (row is not null)
@@ -1739,7 +1739,7 @@ namespace demo
             var target = swipeItem;
             var row = GetSwipeTemplate();
             var remove = false;
-            if (((row is not null and (!multipleContacts)) and (arguments.reason == PointSequenceEndReason::Succeeded)))
+            if (((row is not null and (not multipleContacts)) and (arguments.reason == PointSequenceEndReason::Succeeded)))
             {
                 (remove = ((row.MaxDragDistance > 0) and (row.DragDistance == row.MaxDragDistance)));
             }
