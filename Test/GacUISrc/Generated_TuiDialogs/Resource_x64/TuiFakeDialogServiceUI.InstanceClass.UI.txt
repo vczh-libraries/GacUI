@@ -177,7 +177,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tui_controls::TuiColorComponentControl*)));
@@ -189,7 +189,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -199,7 +199,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -250,7 +250,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tui_controls::TuiColorComponentControl*)));
@@ -262,7 +262,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -272,7 +272,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -303,7 +303,7 @@ namespace tui_controls
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiEventArgs*) : (::system::Void)
                 {
                     var value = ((cast (int) textBox.Text) ?? (-1));
-                    (tracker.Position = (value < 0) ? 0 : (value > 255) ? 255 : value);
+                    (tracker.Position = ((value < 0) ? 0 : ((value > 255) ? 255 : value)));
                 };
                 attach(textBox.TextChanged, <event-handler>);
             }
@@ -331,7 +331,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (tracker ?? null of (::presentation::controls::GuiScroll*)));
@@ -343,7 +343,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -353,7 +353,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -916,7 +916,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiColorDialogControl*)));
@@ -928,7 +928,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -938,7 +938,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -989,7 +989,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiColorDialogControl*)));
@@ -1001,7 +1001,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1011,7 +1011,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1062,7 +1062,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiColorDialogControl*)));
@@ -1074,7 +1074,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1084,7 +1084,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1135,7 +1135,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiColorDialogControl*)));
@@ -1147,7 +1147,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1157,7 +1157,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1217,7 +1217,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tui_controls::TuiColorDialogControl*)));
@@ -1229,7 +1229,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1239,7 +1239,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1290,7 +1290,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tui_controls::TuiColorDialogControl*)));
@@ -1302,7 +1302,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1312,7 +1312,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1381,7 +1381,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tui_controls::TuiColorDialogControl*)));
@@ -1397,7 +1397,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1407,7 +1407,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1486,7 +1486,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tui_controls::TuiColorDialogControl*)));
@@ -1500,7 +1500,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1510,7 +1510,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1573,7 +1573,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -1585,7 +1585,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1595,7 +1595,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1915,7 +1915,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiColorDialogWindow*)));
@@ -1927,7 +1927,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1937,7 +1937,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1997,7 +1997,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiColorDialogWindow*)));
@@ -2009,7 +2009,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2019,7 +2019,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2077,7 +2077,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiColorDialogWindow*)));
@@ -2089,7 +2089,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2099,7 +2099,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2150,7 +2150,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -2162,7 +2162,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2172,7 +2172,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2470,7 +2470,7 @@ namespace tui_controls
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = ((!<bind-cache>0.IsLoadingFiles) and (!<bind-cache>1.IsMutatingFiles)) of (::system::Boolean);
+                        var <bind-activator-result> = ((not <bind-cache>0.IsLoadingFiles) and (not <bind-cache>1.IsMutatingFiles)) of (::system::Boolean);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -2486,7 +2486,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (ViewModel ?? null of (::presentation::IFileDialogViewModel^)));
@@ -2500,7 +2500,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2510,7 +2510,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2578,7 +2578,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiFileDialogWindow*)));
@@ -2590,7 +2590,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2600,7 +2600,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2661,7 +2661,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -2673,7 +2673,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2683,7 +2683,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3300,7 +3300,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (ViewModel ?? null of (::presentation::IFileDialogViewModel^)));
@@ -3312,7 +3312,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3322,7 +3322,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3373,7 +3373,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiFilePickerControl*)));
@@ -3385,7 +3385,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3395,7 +3395,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3446,7 +3446,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (ViewModel ?? null of (::presentation::IFileDialogViewModel^)));
@@ -3458,7 +3458,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3468,7 +3468,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3526,7 +3526,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiFilePickerControl*)));
@@ -3538,7 +3538,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3548,7 +3548,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3583,12 +3583,12 @@ namespace tui_controls
                 attach(buttonDelete.Clicked, <event-handler>);
             }
             {
-                (<precompile>11.TextProperty = [let file = (cast (IFileDialogFile^) $1) in (((file.Type == FileDialogFileType::Folder) ? "[+] " : "    " & file.Name))]);
+                (<precompile>11.TextProperty = [let file = (cast (IFileDialogFile^) $1) in ((((file.Type == FileDialogFileType::Folder) ? "[+] " : "    ") & file.Name))]);
             }
             {
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiKeyEventArgs*) : (::system::Void)
                 {
-                    if ((((((!arguments.ctrl) and (!arguments.shift)) and (!arguments.alt)) and (!arguments.osSuper)) and (arguments.code == VKEY::KEY_RETURN)))
+                    if ((((((not arguments.ctrl) and (not arguments.shift)) and (not arguments.alt)) and (not arguments.osSuper)) and (arguments.code == VKEY::KEY_RETURN)))
                     {
                         if (ViewModel.TryConfirm((cast (::presentation::controls::GuiWindow*) self.RelatedControlHost), self.Selection))
                         {
@@ -3625,7 +3625,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (ViewModel ?? null of (::presentation::IFileDialogViewModel^)));
@@ -3637,7 +3637,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3647,7 +3647,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3720,7 +3720,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiFilePickerControl*)));
@@ -3732,7 +3732,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3742,7 +3742,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3772,7 +3772,7 @@ namespace tui_controls
             {
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiKeyEventArgs*) : (::system::Void)
                 {
-                    if ((((((!arguments.ctrl) and (!arguments.shift)) and (!arguments.alt)) and (!arguments.osSuper)) and (arguments.code == VKEY::KEY_RETURN)))
+                    if ((((((not arguments.ctrl) and (not arguments.shift)) and (not arguments.alt)) and (not arguments.osSuper)) and (arguments.code == VKEY::KEY_RETURN)))
                     {
                         if (ViewModel.TryConfirm((cast (::presentation::controls::GuiWindow*) self.RelatedControlHost), self.Selection))
                         {
@@ -3785,7 +3785,7 @@ namespace tui_controls
             {
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiEventArgs*) : (::system::Void)
                 {
-                    if ((!self.changingSelectionText))
+                    if ((not self.changingSelectionText))
                     {
                         (self.textFromSelection = false);
                     }
@@ -3819,7 +3819,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (comboBox ?? null of (::presentation::controls::GuiComboBoxListControl*)));
@@ -3831,7 +3831,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3841,7 +3841,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3892,7 +3892,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (treeView ?? null of (::presentation::controls::GuiBindableTreeView*)));
@@ -3904,7 +3904,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3914,7 +3914,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3958,7 +3958,7 @@ namespace tui_controls
             {
                 var <event-handler> = func () : (::system::Void)
                 {
-                    if ((!ViewModel.IsLoadingFiles))
+                    if ((not ViewModel.IsLoadingFiles))
                     {
                         dataGrid.SetViewPosition({x : 0; y : 0;});
                     }
@@ -3989,7 +3989,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -4001,7 +4001,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4011,7 +4011,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4090,20 +4090,20 @@ namespace tui_controls
         func UpdateSelectionText() : (void)
         {
             self.UpdateDeleteCommand();
-            if ((ViewModel.IsLoadingFiles and (!textFromSelection)))
+            if ((ViewModel.IsLoadingFiles and (not textFromSelection)))
             {
                 return;
             }
             (changingSelectionText = true);
             (textBox.Text = ViewModel.GetDisplayString(self.GetSelectedFiles()));
             textBox.SetCaret({row : 0; column : 0;}, {row : 0; column : 0;});
-            (textFromSelection = (!ViewModel.IsLoadingFiles));
+            (textFromSelection = (not ViewModel.IsLoadingFiles));
             (changingSelectionText = false);
         }
 
         func ShowNewFolder() : (void)
         {
-            if ((!ViewModel.CanModifyFolder))
+            if ((not ViewModel.CanModifyFolder))
             {
                 return;
             }
@@ -4570,7 +4570,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiNewFolderWindow*)));
@@ -4582,7 +4582,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4592,7 +4592,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4632,7 +4632,7 @@ namespace tui_controls
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.IsMutatingFiles) of (::system::Boolean);
+                        var <bind-activator-result> = (not <bind-cache>0.IsMutatingFiles) of (::system::Boolean);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -4643,7 +4643,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (ViewModel ?? null of (::presentation::IFileDialogViewModel^)));
@@ -4655,7 +4655,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4665,7 +4665,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4695,7 +4695,7 @@ namespace tui_controls
             {
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiKeyEventArgs*) : (::system::Void)
                 {
-                    if ((((((!arguments.ctrl) and (!arguments.shift)) and (!arguments.alt)) and (!arguments.osSuper)) and (arguments.code == VKEY::KEY_RETURN)))
+                    if ((((((not arguments.ctrl) and (not arguments.shift)) and (not arguments.alt)) and (not arguments.osSuper)) and (arguments.code == VKEY::KEY_RETURN)))
                     {
                         self.CreateFolder();
                     }
@@ -4726,7 +4726,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiNewFolderWindow*)));
@@ -4738,7 +4738,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4748,7 +4748,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4788,7 +4788,7 @@ namespace tui_controls
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.IsMutatingFiles) of (::system::Boolean);
+                        var <bind-activator-result> = (not <bind-cache>0.IsMutatingFiles) of (::system::Boolean);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -4799,7 +4799,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (ViewModel ?? null of (::presentation::IFileDialogViewModel^)));
@@ -4811,7 +4811,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4821,7 +4821,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4879,7 +4879,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiNewFolderWindow*)));
@@ -4891,7 +4891,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4901,7 +4901,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4941,7 +4941,7 @@ namespace tui_controls
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.IsMutatingFiles) of (::system::Boolean);
+                        var <bind-activator-result> = (not <bind-cache>0.IsMutatingFiles) of (::system::Boolean);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -4952,7 +4952,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (ViewModel ?? null of (::presentation::IFileDialogViewModel^)));
@@ -4964,7 +4964,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4974,7 +4974,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5032,7 +5032,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiNewFolderWindow*)));
@@ -5044,7 +5044,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5054,7 +5054,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5120,7 +5120,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -5132,7 +5132,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5142,7 +5142,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5382,7 +5382,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiFontNameControl*)));
@@ -5394,7 +5394,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5404,7 +5404,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5455,7 +5455,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (textBox ?? null of (::presentation::controls::GuiSinglelineTextBox*)));
@@ -5467,7 +5467,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5477,7 +5477,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5528,7 +5528,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tui_controls::TuiFontNameControl*)));
@@ -5540,7 +5540,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5550,7 +5550,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5601,7 +5601,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -5613,7 +5613,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5623,7 +5623,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5878,7 +5878,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiFontSizeControl*)));
@@ -5890,7 +5890,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5900,7 +5900,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5951,7 +5951,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (textBox ?? null of (::presentation::controls::GuiSinglelineTextBox*)));
@@ -5963,7 +5963,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5973,7 +5973,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6024,7 +6024,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tui_controls::TuiFontSizeControl*)));
@@ -6036,7 +6036,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6046,7 +6046,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6097,7 +6097,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -6109,7 +6109,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6119,7 +6119,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6687,7 +6687,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiFullFontDialogWindow*)));
@@ -6699,7 +6699,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6709,7 +6709,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6760,7 +6760,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiFullFontDialogWindow*)));
@@ -6772,7 +6772,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6782,7 +6782,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6833,7 +6833,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiFullFontDialogWindow*)));
@@ -6845,7 +6845,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6855,7 +6855,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6906,7 +6906,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiFullFontDialogWindow*)));
@@ -6918,7 +6918,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6928,7 +6928,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7006,7 +7006,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (checkBold ?? null of (::presentation::controls::GuiSelectableButton*)));
@@ -7024,7 +7024,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7034,7 +7034,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7097,7 +7097,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             return true;
@@ -7107,7 +7107,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7117,7 +7117,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             return true;
@@ -7161,7 +7161,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiFullFontDialogWindow*)));
@@ -7173,7 +7173,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7183,7 +7183,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7241,7 +7241,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiFullFontDialogWindow*)));
@@ -7253,7 +7253,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7263,7 +7263,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7323,7 +7323,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiFullFontDialogWindow*)));
@@ -7335,7 +7335,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7345,7 +7345,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7403,7 +7403,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiFullFontDialogWindow*)));
@@ -7415,7 +7415,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7425,7 +7425,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7476,7 +7476,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -7488,7 +7488,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7498,7 +7498,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7907,7 +7907,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiSimpleFontDialogWindow*)));
@@ -7919,7 +7919,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7929,7 +7929,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7980,7 +7980,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiSimpleFontDialogWindow*)));
@@ -7992,7 +7992,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8002,7 +8002,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8063,7 +8063,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiSimpleFontDialogWindow*)));
@@ -8075,7 +8075,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8085,7 +8085,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8143,7 +8143,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tui_controls::TuiSimpleFontDialogWindow*)));
@@ -8155,7 +8155,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8165,7 +8165,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8216,7 +8216,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -8228,7 +8228,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8238,7 +8238,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8436,7 +8436,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tui_controls::TuiMessageBoxButtonTemplate*)));
@@ -8448,7 +8448,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8458,7 +8458,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8520,7 +8520,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -8532,7 +8532,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8542,7 +8542,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8852,7 +8852,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tui_controls::TuiMessageBoxLabelTemplate*)));
@@ -8864,7 +8864,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8874,7 +8874,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8918,7 +8918,7 @@ namespace tui_controls
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.VisuallyEnabled ? <bind-cache>1.TextColor : (cast (Color) "#404040") of (::presentation::Color);
+                        var <bind-activator-result> = (<bind-cache>0.VisuallyEnabled ? <bind-cache>1.TextColor : (cast (Color) "#404040")) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -8934,7 +8934,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tui_controls::TuiMessageBoxLabelTemplate*)));
@@ -8948,7 +8948,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8958,7 +8958,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9016,7 +9016,7 @@ namespace tui_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tui_controls::TuiMessageBoxLabelTemplate*)));
@@ -9028,7 +9028,7 @@ namespace tui_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9038,7 +9038,7 @@ namespace tui_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)

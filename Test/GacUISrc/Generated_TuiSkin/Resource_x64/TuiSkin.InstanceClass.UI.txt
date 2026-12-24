@@ -489,7 +489,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -510,7 +510,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiButtonTemplate*)));
@@ -526,7 +526,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -536,7 +536,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -601,7 +601,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiButtonTemplate*)));
@@ -613,7 +613,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -623,7 +623,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -671,7 +671,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonText of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonText))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -692,7 +692,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiButtonTemplate*)));
@@ -708,7 +708,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -718,7 +718,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -801,7 +801,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiButtonTemplate*)));
@@ -817,7 +817,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -827,7 +827,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1038,7 +1038,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (("[" & <bind-cache>0.Selected ? "x" : " ") & "]") of (::system::String);
+                        var <bind-activator-result> = (("[" & (<bind-cache>0.Selected ? "x" : " ")) & "]") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -1049,7 +1049,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCheckBoxTemplate*)));
@@ -1061,7 +1061,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1071,7 +1071,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1111,7 +1111,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.VisuallyEnabled ? tuiskin::tuiColors.LabelText : tuiskin::tuiColors.ControlBorderDisabled of (::presentation::Color);
+                        var <bind-activator-result> = (<bind-cache>0.VisuallyEnabled ? tuiskin::tuiColors.LabelText : tuiskin::tuiColors.ControlBorderDisabled) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -1122,7 +1122,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCheckBoxTemplate*)));
@@ -1134,7 +1134,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1144,7 +1144,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1213,7 +1213,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCheckBoxTemplate*)));
@@ -1229,7 +1229,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1239,7 +1239,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1304,7 +1304,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCheckBoxTemplate*)));
@@ -1316,7 +1316,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1326,7 +1326,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1366,7 +1366,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.VisuallyEnabled ? tuiskin::tuiColors.LabelText : tuiskin::tuiColors.ControlBorderDisabled of (::presentation::Color);
+                        var <bind-activator-result> = (<bind-cache>0.VisuallyEnabled ? tuiskin::tuiColors.LabelText : tuiskin::tuiColors.ControlBorderDisabled) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -1377,7 +1377,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCheckBoxTemplate*)));
@@ -1389,7 +1389,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1399,7 +1399,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1468,7 +1468,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCheckBoxTemplate*)));
@@ -1484,7 +1484,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1494,7 +1494,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1705,7 +1705,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (("(" & <bind-cache>0.Selected ? "•" : " ") & ")") of (::system::String);
+                        var <bind-activator-result> = (("(" & (<bind-cache>0.Selected ? "•" : " ")) & ")") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -1716,7 +1716,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiRadioButtonTemplate*)));
@@ -1728,7 +1728,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1738,7 +1738,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1778,7 +1778,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.VisuallyEnabled ? tuiskin::tuiColors.LabelText : tuiskin::tuiColors.ControlBorderDisabled of (::presentation::Color);
+                        var <bind-activator-result> = (<bind-cache>0.VisuallyEnabled ? tuiskin::tuiColors.LabelText : tuiskin::tuiColors.ControlBorderDisabled) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -1789,7 +1789,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiRadioButtonTemplate*)));
@@ -1801,7 +1801,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1811,7 +1811,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1880,7 +1880,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiRadioButtonTemplate*)));
@@ -1896,7 +1896,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1906,7 +1906,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1971,7 +1971,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiRadioButtonTemplate*)));
@@ -1983,7 +1983,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1993,7 +1993,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2033,7 +2033,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.VisuallyEnabled ? tuiskin::tuiColors.LabelText : tuiskin::tuiColors.ControlBorderDisabled of (::presentation::Color);
+                        var <bind-activator-result> = (<bind-cache>0.VisuallyEnabled ? tuiskin::tuiColors.LabelText : tuiskin::tuiColors.ControlBorderDisabled) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -2044,7 +2044,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiRadioButtonTemplate*)));
@@ -2056,7 +2056,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2066,7 +2066,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2135,7 +2135,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiRadioButtonTemplate*)));
@@ -2151,7 +2151,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2161,7 +2161,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2454,7 +2454,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ControlBorderDisabled : <bind-cache>1.Focused ? tuiskin::tuiColors.ControlBorderFocused : tuiskin::tuiColors.ControlBorder of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ControlBorderDisabled : (<bind-cache>1.Focused ? tuiskin::tuiColors.ControlBorderFocused : tuiskin::tuiColors.ControlBorder)) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -2470,7 +2470,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiDocumentTextBoxTemplate*)));
@@ -2484,7 +2484,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2494,7 +2494,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2697,7 +2697,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ControlBorderDisabled : <bind-cache>1.Focused ? tuiskin::tuiColors.ControlBorderFocused : tuiskin::tuiColors.ControlBorder of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ControlBorderDisabled : (<bind-cache>1.Focused ? tuiskin::tuiColors.ControlBorderFocused : tuiskin::tuiColors.ControlBorder)) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -2713,7 +2713,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiDocumentViewerTemplate*)));
@@ -2727,7 +2727,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2737,7 +2737,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2996,7 +2996,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -3017,7 +3017,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiComboBoxTemplate*)));
@@ -3033,7 +3033,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3043,7 +3043,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3108,7 +3108,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiComboBoxTemplate*)));
@@ -3120,7 +3120,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3130,7 +3130,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3178,7 +3178,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonText of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonText))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -3199,7 +3199,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiComboBoxTemplate*)));
@@ -3215,7 +3215,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3225,7 +3225,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3308,7 +3308,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiComboBoxTemplate*)));
@@ -3324,7 +3324,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3334,7 +3334,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3399,7 +3399,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiComboBoxTemplate*)));
@@ -3411,7 +3411,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3421,7 +3421,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3469,7 +3469,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -3490,7 +3490,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiComboBoxTemplate*)));
@@ -3506,7 +3506,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3516,7 +3516,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3578,7 +3578,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonIcon of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonIcon))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -3599,7 +3599,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiComboBoxTemplate*)));
@@ -3615,7 +3615,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3625,7 +3625,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3871,7 +3871,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.Selected ? "▼" : "▶" of (::system::String);
+                        var <bind-activator-result> = (<bind-cache>0.Selected ? "▼" : "▶") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -3882,7 +3882,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiExpandingDecoratorTemplate*)));
@@ -3894,7 +3894,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3904,7 +3904,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4090,7 +4090,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (<bind-cache>0.Selected and (!<bind-cache>1.GridRow)) ? tuiskin::tuiColors.ItemBackgroundSelected : (<bind-cache>2.Selected or (<bind-cache>3.VisuallyEnabled and (<bind-cache>4.State != ButtonState::Normal))) ? tuiskin::tuiColors.ItemBackgroundHighlighted : tuiskin::tuiColors.ItemBackground of (::presentation::Color);
+                        var <bind-activator-result> = ((<bind-cache>0.Selected and (not <bind-cache>1.GridRow)) ? tuiskin::tuiColors.ItemBackgroundSelected : ((<bind-cache>2.Selected or (<bind-cache>3.VisuallyEnabled and (<bind-cache>4.State != ButtonState::Normal))) ? tuiskin::tuiColors.ItemBackgroundHighlighted : tuiskin::tuiColors.ItemBackground)) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -4121,7 +4121,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiItemBackgroundTemplate*)));
@@ -4141,7 +4141,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4151,7 +4151,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4219,7 +4219,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = {left : 0; top : 0; right : 0; bottom : <bind-cache>0.GridRow ? 1 : 0;} of (::presentation::Margin);
+                        var <bind-activator-result> = {left : 0; top : 0; right : 0; bottom : (<bind-cache>0.GridRow ? 1 : 0);} of (::presentation::Margin);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -4230,7 +4230,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiItemBackgroundTemplate*)));
@@ -4242,7 +4242,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4252,7 +4252,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4308,7 +4308,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ItemTextDisabled : (<bind-cache>1.Selected and (!<bind-cache>2.GridRow)) ? tuiskin::tuiColors.ItemTextSelected : (<bind-cache>3.Selected or (<bind-cache>4.State != ButtonState::Normal)) ? tuiskin::tuiColors.ItemTextHighlighted : tuiskin::tuiColors.ItemText of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ItemTextDisabled : ((<bind-cache>1.Selected and (not <bind-cache>2.GridRow)) ? tuiskin::tuiColors.ItemTextSelected : ((<bind-cache>3.Selected or (<bind-cache>4.State != ButtonState::Normal)) ? tuiskin::tuiColors.ItemTextHighlighted : tuiskin::tuiColors.ItemText))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -4339,7 +4339,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiItemBackgroundTemplate*)));
@@ -4359,7 +4359,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4369,7 +4369,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4637,7 +4637,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -4658,7 +4658,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiListViewColumnHeaderTemplate*)));
@@ -4674,7 +4674,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4684,7 +4684,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4749,7 +4749,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiListViewColumnHeaderTemplate*)));
@@ -4761,7 +4761,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4771,7 +4771,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4819,7 +4819,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonText of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonText))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -4840,7 +4840,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiListViewColumnHeaderTemplate*)));
@@ -4856,7 +4856,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4866,7 +4866,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4931,7 +4931,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiListViewColumnHeaderTemplate*)));
@@ -4943,7 +4943,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4953,7 +4953,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4997,7 +4997,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = {left : (<bind-cache>0.SortingState == ColumnSortingState::NotSorted) ? 1 : 2; top : 0; right : <bind-cache>1.SubMenuExisting ? 2 : 0; bottom : 0;} of (::presentation::Margin);
+                        var <bind-activator-result> = {left : ((<bind-cache>0.SortingState == ColumnSortingState::NotSorted) ? 1 : 2); top : 0; right : (<bind-cache>1.SubMenuExisting ? 2 : 0); bottom : 0;} of (::presentation::Margin);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -5013,7 +5013,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiListViewColumnHeaderTemplate*)));
@@ -5027,7 +5027,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5037,7 +5037,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5088,7 +5088,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (<bind-cache>0.SortingState == ColumnSortingState::Ascending) ? "▲" : (<bind-cache>1.SortingState == ColumnSortingState::Descending) ? "▼" : " " of (::system::String);
+                        var <bind-activator-result> = ((<bind-cache>0.SortingState == ColumnSortingState::Ascending) ? "▲" : ((<bind-cache>1.SortingState == ColumnSortingState::Descending) ? "▼" : " ")) of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -5104,7 +5104,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiListViewColumnHeaderTemplate*)));
@@ -5118,7 +5118,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5128,7 +5128,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5183,7 +5183,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonText of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonText))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -5204,7 +5204,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiListViewColumnHeaderTemplate*)));
@@ -5220,7 +5220,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5230,7 +5230,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5295,7 +5295,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiListViewColumnHeaderTemplate*)));
@@ -5307,7 +5307,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5317,7 +5317,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5368,7 +5368,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiListViewColumnHeaderTemplate*)));
@@ -5380,7 +5380,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5390,7 +5390,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5599,7 +5599,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ControlBorderDisabled : <bind-cache>1.Focused ? tuiskin::tuiColors.ControlBorderFocused : tuiskin::tuiColors.ControlBorder of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ControlBorderDisabled : (<bind-cache>1.Focused ? tuiskin::tuiColors.ControlBorderFocused : tuiskin::tuiColors.ControlBorder)) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -5615,7 +5615,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiListViewTemplate*)));
@@ -5629,7 +5629,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5639,7 +5639,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5875,7 +5875,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ControlBorderDisabled : <bind-cache>1.Focused ? tuiskin::tuiColors.ControlBorderFocused : tuiskin::tuiColors.ControlBorder of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ControlBorderDisabled : (<bind-cache>1.Focused ? tuiskin::tuiColors.ControlBorderFocused : tuiskin::tuiColors.ControlBorder)) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -5891,7 +5891,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiTextListTemplate*)));
@@ -5905,7 +5905,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5915,7 +5915,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6137,7 +6137,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ControlBorderDisabled : <bind-cache>1.Focused ? tuiskin::tuiColors.ControlBorderFocused : tuiskin::tuiColors.ControlBorder of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ControlBorderDisabled : (<bind-cache>1.Focused ? tuiskin::tuiColors.ControlBorderFocused : tuiskin::tuiColors.ControlBorder)) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -6153,7 +6153,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiTreeViewTemplate*)));
@@ -6167,7 +6167,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6177,7 +6177,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6351,7 +6351,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.Selected ? tuiskin::tuiColors.ItemBackgroundSelected : (<bind-cache>1.VisuallyEnabled and (<bind-cache>2.State != ButtonState::Normal)) ? tuiskin::tuiColors.ItemBackgroundHighlighted : tuiskin::tuiColors.ItemBackground of (::presentation::Color);
+                        var <bind-activator-result> = (<bind-cache>0.Selected ? tuiskin::tuiColors.ItemBackgroundSelected : ((<bind-cache>1.VisuallyEnabled and (<bind-cache>2.State != ButtonState::Normal)) ? tuiskin::tuiColors.ItemBackgroundHighlighted : tuiskin::tuiColors.ItemBackground)) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -6372,7 +6372,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiDateButtonTemplate*)));
@@ -6388,7 +6388,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6398,7 +6398,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6587,7 +6587,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiDatePickerTemplate*)));
@@ -6599,7 +6599,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6609,7 +6609,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6660,7 +6660,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiDatePickerTemplate*)));
@@ -6672,7 +6672,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6682,7 +6682,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6733,7 +6733,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiDatePickerTemplate*)));
@@ -6745,7 +6745,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6755,7 +6755,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6806,7 +6806,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiDatePickerTemplate*)));
@@ -6818,7 +6818,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6828,7 +6828,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6879,7 +6879,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (look ?? null of (::presentation::templates::GuiCommonDatePickerLook*)));
@@ -6891,7 +6891,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6901,7 +6901,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7108,7 +7108,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiGroupBoxTemplate*)));
@@ -7120,7 +7120,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7130,7 +7130,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7184,7 +7184,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiGroupBoxTemplate*)));
@@ -7196,7 +7196,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7206,7 +7206,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7356,7 +7356,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiLabelTemplate*)));
@@ -7368,7 +7368,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7378,7 +7378,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7422,7 +7422,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.VisuallyEnabled ? <bind-cache>1.TextColor : tuiskin::tuiColors.ControlBorderDisabled of (::presentation::Color);
+                        var <bind-activator-result> = (<bind-cache>0.VisuallyEnabled ? <bind-cache>1.TextColor : tuiskin::tuiColors.ControlBorderDisabled) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -7438,7 +7438,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiLabelTemplate*)));
@@ -7452,7 +7452,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7462,7 +7462,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7520,7 +7520,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiLabelTemplate*)));
@@ -7532,7 +7532,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7542,7 +7542,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7712,7 +7712,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiShortcutKeyTemplate*)));
@@ -7724,7 +7724,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7734,7 +7734,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7785,7 +7785,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiShortcutKeyTemplate*)));
@@ -7797,7 +7797,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7807,7 +7807,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7858,7 +7858,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiShortcutKeyTemplate*)));
@@ -7870,7 +7870,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7880,7 +7880,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8047,7 +8047,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -8068,7 +8068,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiBottomScrollButtonTemplate*)));
@@ -8084,7 +8084,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8094,7 +8094,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8156,7 +8156,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonIcon of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonIcon))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -8177,7 +8177,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiBottomScrollButtonTemplate*)));
@@ -8193,7 +8193,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8203,7 +8203,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8523,7 +8523,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiHScrollTemplate*)));
@@ -8537,7 +8537,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8547,7 +8547,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8614,7 +8614,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiHScrollTemplate*)));
@@ -8628,7 +8628,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8638,7 +8638,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8854,7 +8854,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             return true;
@@ -8864,7 +8864,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8874,7 +8874,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             return true;
@@ -8927,7 +8927,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiHTrackerTemplate*)));
@@ -8941,7 +8941,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8951,7 +8951,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9106,7 +9106,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ControlBorderDisabled : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ControlBorder of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ControlBorderDisabled : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ControlBorder))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -9127,7 +9127,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiHandleScrollButtonTemplate*)));
@@ -9143,7 +9143,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9153,7 +9153,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9331,7 +9331,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -9352,7 +9352,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiLeftScrollButtonTemplate*)));
@@ -9368,7 +9368,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9378,7 +9378,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9440,7 +9440,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonIcon of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonIcon))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -9461,7 +9461,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiLeftScrollButtonTemplate*)));
@@ -9477,7 +9477,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9487,7 +9487,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9687,7 +9687,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (<bind-cache>0.TotalSize == <bind-cache>1.PageSize) ? 1.0 : ((cast (double) <bind-cache>2.Position) / (<bind-cache>3.TotalSize - <bind-cache>4.PageSize)) of (::system::Double);
+                        var <bind-activator-result> = ((<bind-cache>0.TotalSize == <bind-cache>1.PageSize) ? 1.0 : ((cast (double) <bind-cache>2.Position) / (<bind-cache>3.TotalSize - <bind-cache>4.PageSize))) of (::system::Double);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -9718,7 +9718,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiProgressBarTemplate*)));
@@ -9738,7 +9738,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9748,7 +9748,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9943,7 +9943,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -9964,7 +9964,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiRightScrollButtonTemplate*)));
@@ -9980,7 +9980,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9990,7 +9990,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -10052,7 +10052,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonIcon of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonIcon))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -10073,7 +10073,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiRightScrollButtonTemplate*)));
@@ -10089,7 +10089,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -10099,7 +10099,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -10300,7 +10300,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ControlBorderDisabled : <bind-cache>1.Focused ? tuiskin::tuiColors.ControlBorderFocused : tuiskin::tuiColors.ControlBorder of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ControlBorderDisabled : (<bind-cache>1.Focused ? tuiskin::tuiColors.ControlBorderFocused : tuiskin::tuiColors.ControlBorder)) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -10316,7 +10316,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiScrollViewTemplate*)));
@@ -10330,7 +10330,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -10340,7 +10340,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -10520,7 +10520,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonBackground : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonBackgroundPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonBackgroundHighlighted : tuiskin::tuiColors.ButtonBackground))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -10541,7 +10541,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiTopScrollButtonTemplate*)));
@@ -10557,7 +10557,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -10567,7 +10567,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -10629,7 +10629,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : (<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : (<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonIcon of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ButtonTextDisabled : ((<bind-cache>1.State == ButtonState::Pressed) ? tuiskin::tuiColors.ButtonTextPressed : ((<bind-cache>2.State == ButtonState::Active) ? tuiskin::tuiColors.ButtonTextHighlighted : tuiskin::tuiColors.ButtonIcon))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -10650,7 +10650,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiTopScrollButtonTemplate*)));
@@ -10666,7 +10666,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -10676,7 +10676,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -10996,7 +10996,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiVScrollTemplate*)));
@@ -11010,7 +11010,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -11020,7 +11020,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -11087,7 +11087,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiVScrollTemplate*)));
@@ -11101,7 +11101,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -11111,7 +11111,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -11327,7 +11327,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             return true;
@@ -11337,7 +11337,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -11347,7 +11347,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             return true;
@@ -11400,7 +11400,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiVTrackerTemplate*)));
@@ -11414,7 +11414,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -11424,7 +11424,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -11599,7 +11599,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.Selected ? tuiskin::tuiColors.ItemBackgroundSelected : (<bind-cache>1.VisuallyEnabled and (<bind-cache>2.State != ButtonState::Normal)) ? tuiskin::tuiColors.ItemBackgroundHighlighted : tuiskin::tuiColors.ItemBackground of (::presentation::Color);
+                        var <bind-activator-result> = (<bind-cache>0.Selected ? tuiskin::tuiColors.ItemBackgroundSelected : ((<bind-cache>1.VisuallyEnabled and (<bind-cache>2.State != ButtonState::Normal)) ? tuiskin::tuiColors.ItemBackgroundHighlighted : tuiskin::tuiColors.ItemBackground)) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -11620,7 +11620,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiTabHeaderButtonTemplate*)));
@@ -11636,7 +11636,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -11646,7 +11646,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -11711,7 +11711,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiTabHeaderButtonTemplate*)));
@@ -11723,7 +11723,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -11733,7 +11733,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -11781,7 +11781,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ItemTextDisabled : <bind-cache>1.Selected ? tuiskin::tuiColors.ItemTextSelected : (<bind-cache>2.State != ButtonState::Normal) ? tuiskin::tuiColors.ItemTextHighlighted : tuiskin::tuiColors.ItemText of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.ItemTextDisabled : (<bind-cache>1.Selected ? tuiskin::tuiColors.ItemTextSelected : ((<bind-cache>2.State != ButtonState::Normal) ? tuiskin::tuiColors.ItemTextHighlighted : tuiskin::tuiColors.ItemText))) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -11802,7 +11802,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiTabHeaderButtonTemplate*)));
@@ -11818,7 +11818,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -11828,7 +11828,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -11943,7 +11943,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiTabHeaderButtonTemplate*)));
@@ -11963,7 +11963,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -11973,7 +11973,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -12045,7 +12045,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = ((<bind-cache>1.TabOrder ?? TabPageOrder::Unknown) == TabPageOrder::TopToBottom) ? Alignment::Right : Alignment::Left of (::presentation::Alignment);
+                        var <bind-activator-result> = (((<bind-cache>1.TabOrder ?? TabPageOrder::Unknown) == TabPageOrder::TopToBottom) ? Alignment::Right : Alignment::Left) of (::presentation::Alignment);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -12068,7 +12068,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiTabHeaderButtonTemplate*)));
@@ -12082,7 +12082,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -12092,7 +12092,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -12270,7 +12270,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (CurrentTabPage ?? null of (::presentation::controls::GuiTabPage*)));
@@ -12282,7 +12282,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -12292,7 +12292,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -12343,7 +12343,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (CurrentTabPage ?? null of (::presentation::controls::GuiTabPage*)));
@@ -12355,7 +12355,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -12365,7 +12365,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -12419,7 +12419,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (CurrentTabPage.OwnerTab ?? null of (::presentation::controls::GuiTab*)));
@@ -12431,7 +12431,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -12441,7 +12441,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -12676,7 +12676,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.VisuallyEnabled ? tuiskin::tuiColors.ItemBackgroundSelected : tuiskin::tuiColors.ItemBackground of (::presentation::Color);
+                        var <bind-activator-result> = (<bind-cache>0.VisuallyEnabled ? tuiskin::tuiColors.ItemBackgroundSelected : tuiskin::tuiColors.ItemBackground) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -12687,7 +12687,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiTabTemplate*)));
@@ -12699,7 +12699,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -12709,7 +12709,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -12769,7 +12769,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (header ?? null of (::presentation::compositions::GuiRepeatFlowComposition*)));
@@ -12783,7 +12783,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -12793,7 +12793,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -12851,7 +12851,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiTabTemplate*)));
@@ -12863,7 +12863,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -12873,7 +12873,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -13082,7 +13082,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.VisuallyEnabled ? tuiskin::tuiColors.ItemBackgroundSelected : tuiskin::tuiColors.ItemBackground of (::presentation::Color);
+                        var <bind-activator-result> = (<bind-cache>0.VisuallyEnabled ? tuiskin::tuiColors.ItemBackgroundSelected : tuiskin::tuiColors.ItemBackground) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -13093,7 +13093,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiVTabTemplate*)));
@@ -13105,7 +13105,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -13115,7 +13115,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -13166,7 +13166,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (header ?? null of (::presentation::compositions::GuiRepeatStackComposition*)));
@@ -13178,7 +13178,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -13188,7 +13188,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -13239,7 +13239,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiVTabTemplate*)));
@@ -13251,7 +13251,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -13261,7 +13261,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -13436,7 +13436,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (<bind-cache>0.VisuallyEnabled and (<bind-cache>1.State != ButtonState::Normal)) ? tuiskin::tuiColors.MenuBackgroundHighlighted : tuiskin::tuiColors.MenuBackground of (::presentation::Color);
+                        var <bind-activator-result> = ((<bind-cache>0.VisuallyEnabled and (<bind-cache>1.State != ButtonState::Normal)) ? tuiskin::tuiColors.MenuBackgroundHighlighted : tuiskin::tuiColors.MenuBackground) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -13452,7 +13452,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiMenuBarButtonTemplate*)));
@@ -13466,7 +13466,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -13476,7 +13476,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -13534,7 +13534,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiMenuBarButtonTemplate*)));
@@ -13546,7 +13546,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -13556,7 +13556,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -13600,7 +13600,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.MenuTextDisabled : (<bind-cache>1.State != ButtonState::Normal) ? tuiskin::tuiColors.MenuTextHighlighted : tuiskin::tuiColors.MenuText of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.MenuTextDisabled : ((<bind-cache>1.State != ButtonState::Normal) ? tuiskin::tuiColors.MenuTextHighlighted : tuiskin::tuiColors.MenuText)) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -13616,7 +13616,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiMenuBarButtonTemplate*)));
@@ -13630,7 +13630,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -13640,7 +13640,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -13725,7 +13725,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiMenuBarButtonTemplate*)));
@@ -13743,7 +13743,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -13753,7 +13753,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -14043,7 +14043,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (<bind-cache>0.VisuallyEnabled and (<bind-cache>1.State != ButtonState::Normal)) ? tuiskin::tuiColors.MenuBackgroundHighlighted : tuiskin::tuiColors.MenuBackground of (::presentation::Color);
+                        var <bind-activator-result> = ((<bind-cache>0.VisuallyEnabled and (<bind-cache>1.State != ButtonState::Normal)) ? tuiskin::tuiColors.MenuBackgroundHighlighted : tuiskin::tuiColors.MenuBackground) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -14059,7 +14059,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiMenuItemButtonTemplate*)));
@@ -14073,7 +14073,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -14083,7 +14083,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -14130,7 +14130,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.Selected ? "✓" : "" of (::system::String);
+                        var <bind-activator-result> = (<bind-cache>0.Selected ? "✓" : "") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -14141,7 +14141,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiMenuItemButtonTemplate*)));
@@ -14153,7 +14153,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -14163,7 +14163,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -14207,7 +14207,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.MenuTextDisabled : (<bind-cache>1.State != ButtonState::Normal) ? tuiskin::tuiColors.MenuTextHighlighted : tuiskin::tuiColors.MenuText of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.MenuTextDisabled : ((<bind-cache>1.State != ButtonState::Normal) ? tuiskin::tuiColors.MenuTextHighlighted : tuiskin::tuiColors.MenuText)) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -14223,7 +14223,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiMenuItemButtonTemplate*)));
@@ -14237,7 +14237,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -14247,7 +14247,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -14305,7 +14305,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiMenuItemButtonTemplate*)));
@@ -14317,7 +14317,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -14327,7 +14327,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -14371,7 +14371,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.MenuTextDisabled : (<bind-cache>1.State != ButtonState::Normal) ? tuiskin::tuiColors.MenuTextHighlighted : tuiskin::tuiColors.MenuText of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.MenuTextDisabled : ((<bind-cache>1.State != ButtonState::Normal) ? tuiskin::tuiColors.MenuTextHighlighted : tuiskin::tuiColors.MenuText)) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -14387,7 +14387,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiMenuItemButtonTemplate*)));
@@ -14401,7 +14401,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -14411,7 +14411,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -14496,7 +14496,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiMenuItemButtonTemplate*)));
@@ -14514,7 +14514,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -14524,7 +14524,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -14596,7 +14596,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiMenuItemButtonTemplate*)));
@@ -14608,7 +14608,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -14618,7 +14618,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -14662,7 +14662,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.MenuTextDisabled : (<bind-cache>1.State != ButtonState::Normal) ? tuiskin::tuiColors.MenuTextHighlighted : tuiskin::tuiColors.MenuText of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.MenuTextDisabled : ((<bind-cache>1.State != ButtonState::Normal) ? tuiskin::tuiColors.MenuTextHighlighted : tuiskin::tuiColors.MenuText)) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -14678,7 +14678,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiMenuItemButtonTemplate*)));
@@ -14692,7 +14692,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -14702,7 +14702,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -14749,7 +14749,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.SubMenuExisting ? "▶" : "" of (::system::String);
+                        var <bind-activator-result> = (<bind-cache>0.SubMenuExisting ? "▶" : "") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -14760,7 +14760,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiMenuItemButtonTemplate*)));
@@ -14772,7 +14772,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -14782,7 +14782,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -14826,7 +14826,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.MenuTextDisabled : (<bind-cache>1.State != ButtonState::Normal) ? tuiskin::tuiColors.MenuTextHighlighted : tuiskin::tuiColors.MenuText of (::presentation::Color);
+                        var <bind-activator-result> = ((not <bind-cache>0.VisuallyEnabled) ? tuiskin::tuiColors.MenuTextDisabled : ((<bind-cache>1.State != ButtonState::Normal) ? tuiskin::tuiColors.MenuTextHighlighted : tuiskin::tuiColors.MenuText)) of (::presentation::Color);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -14842,7 +14842,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiMenuItemButtonTemplate*)));
@@ -14856,7 +14856,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -14866,7 +14866,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -15639,7 +15639,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.SizeBox ? TuiLineStyle::Double : TuiLineStyle::Thick of (::presentation::elements::TuiLineStyle);
+                        var <bind-activator-result> = (<bind-cache>0.SizeBox ? TuiLineStyle::Double : TuiLineStyle::Thick) of (::presentation::elements::TuiLineStyle);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -15650,7 +15650,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCustomFrameWindowTemplate*)));
@@ -15662,7 +15662,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -15672,7 +15672,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -15732,7 +15732,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCustomFrameWindowTemplate*)));
@@ -15746,7 +15746,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -15756,7 +15756,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -15803,7 +15803,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.SizeBox ? BorderLeftTop : NoDecision of (::presentation::INativeWindowListener::HitTestResult);
+                        var <bind-activator-result> = (<bind-cache>0.SizeBox ? BorderLeftTop : NoDecision) of (::presentation::INativeWindowListener::HitTestResult);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -15814,7 +15814,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCustomFrameWindowTemplate*)));
@@ -15826,7 +15826,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -15836,7 +15836,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -15876,7 +15876,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.SizeBox ? BorderTop : NoDecision of (::presentation::INativeWindowListener::HitTestResult);
+                        var <bind-activator-result> = (<bind-cache>0.SizeBox ? BorderTop : NoDecision) of (::presentation::INativeWindowListener::HitTestResult);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -15887,7 +15887,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCustomFrameWindowTemplate*)));
@@ -15899,7 +15899,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -15909,7 +15909,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -15949,7 +15949,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.SizeBox ? BorderRightTop : NoDecision of (::presentation::INativeWindowListener::HitTestResult);
+                        var <bind-activator-result> = (<bind-cache>0.SizeBox ? BorderRightTop : NoDecision) of (::presentation::INativeWindowListener::HitTestResult);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -15960,7 +15960,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCustomFrameWindowTemplate*)));
@@ -15972,7 +15972,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -15982,7 +15982,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -16022,7 +16022,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.SizeBox ? BorderLeft : NoDecision of (::presentation::INativeWindowListener::HitTestResult);
+                        var <bind-activator-result> = (<bind-cache>0.SizeBox ? BorderLeft : NoDecision) of (::presentation::INativeWindowListener::HitTestResult);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -16033,7 +16033,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCustomFrameWindowTemplate*)));
@@ -16045,7 +16045,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -16055,7 +16055,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -16095,7 +16095,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.SizeBox ? BorderRight : NoDecision of (::presentation::INativeWindowListener::HitTestResult);
+                        var <bind-activator-result> = (<bind-cache>0.SizeBox ? BorderRight : NoDecision) of (::presentation::INativeWindowListener::HitTestResult);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -16106,7 +16106,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCustomFrameWindowTemplate*)));
@@ -16118,7 +16118,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -16128,7 +16128,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -16168,7 +16168,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.SizeBox ? BorderLeftBottom : NoDecision of (::presentation::INativeWindowListener::HitTestResult);
+                        var <bind-activator-result> = (<bind-cache>0.SizeBox ? BorderLeftBottom : NoDecision) of (::presentation::INativeWindowListener::HitTestResult);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -16179,7 +16179,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCustomFrameWindowTemplate*)));
@@ -16191,7 +16191,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -16201,7 +16201,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -16241,7 +16241,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.SizeBox ? BorderBottom : NoDecision of (::presentation::INativeWindowListener::HitTestResult);
+                        var <bind-activator-result> = (<bind-cache>0.SizeBox ? BorderBottom : NoDecision) of (::presentation::INativeWindowListener::HitTestResult);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -16252,7 +16252,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCustomFrameWindowTemplate*)));
@@ -16264,7 +16264,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -16274,7 +16274,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -16314,7 +16314,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.SizeBox ? BorderRightBottom : NoDecision of (::presentation::INativeWindowListener::HitTestResult);
+                        var <bind-activator-result> = (<bind-cache>0.SizeBox ? BorderRightBottom : NoDecision) of (::presentation::INativeWindowListener::HitTestResult);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -16325,7 +16325,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCustomFrameWindowTemplate*)));
@@ -16337,7 +16337,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -16347,7 +16347,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -16419,7 +16419,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = {left : (<bind-cache>0.Border or <bind-cache>1.SizeBox) ? 1 : 0; top : ((<bind-cache>2.TitleBar or <bind-cache>3.Border) or <bind-cache>4.SizeBox) ? 1 : 0; right : (<bind-cache>5.Border or <bind-cache>6.SizeBox) ? 1 : 0; bottom : (<bind-cache>7.Border or <bind-cache>8.SizeBox) ? 1 : 0;} of (::presentation::Margin);
+                        var <bind-activator-result> = {left : ((<bind-cache>0.Border or <bind-cache>1.SizeBox) ? 1 : 0); top : (((<bind-cache>2.TitleBar or <bind-cache>3.Border) or <bind-cache>4.SizeBox) ? 1 : 0); right : ((<bind-cache>5.Border or <bind-cache>6.SizeBox) ? 1 : 0); bottom : ((<bind-cache>7.Border or <bind-cache>8.SizeBox) ? 1 : 0);} of (::presentation::Margin);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -16470,7 +16470,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCustomFrameWindowTemplate*)));
@@ -16498,7 +16498,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -16508,7 +16508,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -16608,7 +16608,7 @@ namespace tuiskin
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (<bind-cache>0.Text == "") ? "" : ((" " & <bind-cache>1.Text) & " ") of (::system::String);
+                        var <bind-activator-result> = ((<bind-cache>0.Text == "") ? "" : ((" " & <bind-cache>1.Text) & " ")) of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -16624,7 +16624,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCustomFrameWindowTemplate*)));
@@ -16638,7 +16638,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -16648,7 +16648,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -16712,7 +16712,7 @@ namespace tuiskin
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuiskin::TuiCustomFrameWindowTemplate*)));
@@ -16724,7 +16724,7 @@ namespace tuiskin
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -16734,7 +16734,7 @@ namespace tuiskin
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)

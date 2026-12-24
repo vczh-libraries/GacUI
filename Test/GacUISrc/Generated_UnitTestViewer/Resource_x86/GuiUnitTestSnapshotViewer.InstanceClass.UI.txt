@@ -555,7 +555,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (treeViewFileNodes ?? null of (::presentation::controls::GuiBindableTreeView*)));
@@ -567,7 +567,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -577,7 +577,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -637,7 +637,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gaclib_controls::UnitTestSnapshotViewerWindow*)));
@@ -651,7 +651,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -661,7 +661,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -735,7 +735,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (textListFrames ?? null of (::presentation::controls::GuiBindableTextList*)));
@@ -749,7 +749,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -759,7 +759,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -817,7 +817,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (treeViewDom ?? null of (::presentation::controls::GuiBindableTreeView*)));
@@ -829,7 +829,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -839,7 +839,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -890,7 +890,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (treeViewDom ?? null of (::presentation::controls::GuiBindableTreeView*)));
@@ -902,7 +902,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -912,7 +912,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -963,7 +963,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::UnitTestSnapshotViewerWindow*)));
@@ -975,7 +975,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -985,7 +985,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1036,7 +1036,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -1048,7 +1048,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1058,7 +1058,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)

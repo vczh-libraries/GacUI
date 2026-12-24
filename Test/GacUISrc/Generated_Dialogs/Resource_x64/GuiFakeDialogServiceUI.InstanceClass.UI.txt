@@ -147,7 +147,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gaclib_controls::ColorComponentControl*)));
@@ -159,7 +159,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -169,7 +169,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -220,7 +220,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gaclib_controls::ColorComponentControl*)));
@@ -232,7 +232,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -242,7 +242,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -316,7 +316,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (tracker ?? null of (::presentation::controls::GuiScroll*)));
@@ -328,7 +328,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -338,7 +338,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -727,7 +727,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::ColorDialogControl*)));
@@ -739,7 +739,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -749,7 +749,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -800,7 +800,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::ColorDialogControl*)));
@@ -812,7 +812,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -822,7 +822,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -873,7 +873,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::ColorDialogControl*)));
@@ -885,7 +885,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -895,7 +895,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -946,7 +946,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::ColorDialogControl*)));
@@ -958,7 +958,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -968,7 +968,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1028,7 +1028,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gaclib_controls::ColorDialogControl*)));
@@ -1040,7 +1040,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1050,7 +1050,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1115,7 +1115,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gaclib_controls::ColorDialogControl*)));
@@ -1129,7 +1129,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1139,7 +1139,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1202,7 +1202,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -1214,7 +1214,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1224,7 +1224,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1552,7 +1552,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::ColorDialogWindow*)));
@@ -1564,7 +1564,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1574,7 +1574,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1634,7 +1634,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::ColorDialogWindow*)));
@@ -1646,7 +1646,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1656,7 +1656,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1714,7 +1714,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::ColorDialogWindow*)));
@@ -1726,7 +1726,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1736,7 +1736,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -1787,7 +1787,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -1799,7 +1799,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -1809,7 +1809,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2115,7 +2115,7 @@ namespace gaclib_controls
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = ((!<bind-cache>0.IsLoadingFiles) and (!<bind-cache>1.IsMutatingFiles)) of (::system::Boolean);
+                        var <bind-activator-result> = ((not <bind-cache>0.IsLoadingFiles) and (not <bind-cache>1.IsMutatingFiles)) of (::system::Boolean);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -2131,7 +2131,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (ViewModel ?? null of (::presentation::IFileDialogViewModel^)));
@@ -2145,7 +2145,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2155,7 +2155,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2223,7 +2223,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FileDialogWindow*)));
@@ -2235,7 +2235,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2245,7 +2245,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2306,7 +2306,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -2318,7 +2318,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2328,7 +2328,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2955,7 +2955,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (ViewModel ?? null of (::presentation::IFileDialogViewModel^)));
@@ -2967,7 +2967,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2977,7 +2977,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3028,7 +3028,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FilePickerControl*)));
@@ -3040,7 +3040,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3050,7 +3050,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3104,7 +3104,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (ViewModel ?? null of (::presentation::IFileDialogViewModel^)));
@@ -3116,7 +3116,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3126,7 +3126,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3177,7 +3177,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FilePickerControl*)));
@@ -3189,7 +3189,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3199,7 +3199,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3257,7 +3257,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FilePickerControl*)));
@@ -3269,7 +3269,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3279,7 +3279,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3333,7 +3333,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FilePickerControl*)));
@@ -3345,7 +3345,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3355,7 +3355,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3390,12 +3390,12 @@ namespace gaclib_controls
                 attach(buttonDelete.Clicked, <event-handler>);
             }
             {
-                (treeView.ImageProperty = [let node = (cast (IFileDialogFolder^) $1) in ((node.Type == FileDialogFolderType::Folder) ? self.imageFolder : null)]);
+                (treeView.ImageProperty = [let node = (cast (IFileDialogFolder^) $1) in (((node.Type == FileDialogFolderType::Folder) ? self.imageFolder : null))]);
             }
             {
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiKeyEventArgs*) : (::system::Void)
                 {
-                    if ((((((!arguments.ctrl) and (!arguments.shift)) and (!arguments.alt)) and (!arguments.osSuper)) and (arguments.code == VKEY::KEY_RETURN)))
+                    if ((((((not arguments.ctrl) and (not arguments.shift)) and (not arguments.alt)) and (not arguments.osSuper)) and (arguments.code == VKEY::KEY_RETURN)))
                     {
                         if (ViewModel.TryConfirm((cast (::presentation::controls::GuiWindow*) self.RelatedControlHost), self.Selection))
                         {
@@ -3432,7 +3432,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (ViewModel ?? null of (::presentation::IFileDialogViewModel^)));
@@ -3444,7 +3444,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3454,7 +3454,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3482,7 +3482,7 @@ namespace gaclib_controls
                 <this>.AddSubscription(<created-subscription>);
             }
             {
-                (dataGrid.SmallImageProperty = [let node = (cast (IFileDialogFile^) $1) in ((node.Type == FileDialogFileType::Folder) ? self.imageFolder : (node.Type == FileDialogFileType::File) ? self.imageFile : null)]);
+                (dataGrid.SmallImageProperty = [let node = (cast (IFileDialogFile^) $1) in (((node.Type == FileDialogFileType::Folder) ? self.imageFolder : ((node.Type == FileDialogFileType::File) ? self.imageFile : null)))]);
             }
             {
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiEventArgs*) : (::system::Void)
@@ -3530,7 +3530,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FilePickerControl*)));
@@ -3542,7 +3542,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3552,7 +3552,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3582,7 +3582,7 @@ namespace gaclib_controls
             {
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiKeyEventArgs*) : (::system::Void)
                 {
-                    if ((((((!arguments.ctrl) and (!arguments.shift)) and (!arguments.alt)) and (!arguments.osSuper)) and (arguments.code == VKEY::KEY_RETURN)))
+                    if ((((((not arguments.ctrl) and (not arguments.shift)) and (not arguments.alt)) and (not arguments.osSuper)) and (arguments.code == VKEY::KEY_RETURN)))
                     {
                         if (ViewModel.TryConfirm((cast (::presentation::controls::GuiWindow*) self.RelatedControlHost), self.Selection))
                         {
@@ -3595,7 +3595,7 @@ namespace gaclib_controls
             {
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiEventArgs*) : (::system::Void)
                 {
-                    if ((!self.changingSelectionText))
+                    if ((not self.changingSelectionText))
                     {
                         (self.textFromSelection = false);
                     }
@@ -3629,7 +3629,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (comboBox ?? null of (::presentation::controls::GuiComboBoxListControl*)));
@@ -3641,7 +3641,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3651,7 +3651,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3702,7 +3702,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (treeView ?? null of (::presentation::controls::GuiBindableTreeView*)));
@@ -3714,7 +3714,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3724,7 +3724,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3768,7 +3768,7 @@ namespace gaclib_controls
             {
                 var <event-handler> = func () : (::system::Void)
                 {
-                    if ((!ViewModel.IsLoadingFiles))
+                    if ((not ViewModel.IsLoadingFiles))
                     {
                         dataGrid.SetViewPosition({x : 0; y : 0;});
                     }
@@ -3799,7 +3799,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -3811,7 +3811,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3821,7 +3821,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3904,20 +3904,20 @@ namespace gaclib_controls
         func UpdateSelectionText() : (void)
         {
             self.UpdateDeleteCommand();
-            if ((ViewModel.IsLoadingFiles and (!textFromSelection)))
+            if ((ViewModel.IsLoadingFiles and (not textFromSelection)))
             {
                 return;
             }
             (changingSelectionText = true);
             (textBox.Text = ViewModel.GetDisplayString(self.GetSelectedFiles()));
             textBox.SetCaret({row : 0; column : 0;}, {row : 0; column : 0;});
-            (textFromSelection = (!ViewModel.IsLoadingFiles));
+            (textFromSelection = (not ViewModel.IsLoadingFiles));
             (changingSelectionText = false);
         }
 
         func ShowNewFolder() : (void)
         {
-            if ((!ViewModel.CanModifyFolder))
+            if ((not ViewModel.CanModifyFolder))
             {
                 return;
             }
@@ -4400,7 +4400,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::NewFolderWindow*)));
@@ -4412,7 +4412,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4422,7 +4422,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4462,7 +4462,7 @@ namespace gaclib_controls
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.IsMutatingFiles) of (::system::Boolean);
+                        var <bind-activator-result> = (not <bind-cache>0.IsMutatingFiles) of (::system::Boolean);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -4473,7 +4473,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (ViewModel ?? null of (::presentation::IFileDialogViewModel^)));
@@ -4485,7 +4485,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4495,7 +4495,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4525,7 +4525,7 @@ namespace gaclib_controls
             {
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiKeyEventArgs*) : (::system::Void)
                 {
-                    if ((((((!arguments.ctrl) and (!arguments.shift)) and (!arguments.alt)) and (!arguments.osSuper)) and (arguments.code == VKEY::KEY_RETURN)))
+                    if ((((((not arguments.ctrl) and (not arguments.shift)) and (not arguments.alt)) and (not arguments.osSuper)) and (arguments.code == VKEY::KEY_RETURN)))
                     {
                         self.CreateFolder();
                     }
@@ -4556,7 +4556,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::NewFolderWindow*)));
@@ -4568,7 +4568,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4578,7 +4578,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4618,7 +4618,7 @@ namespace gaclib_controls
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.IsMutatingFiles) of (::system::Boolean);
+                        var <bind-activator-result> = (not <bind-cache>0.IsMutatingFiles) of (::system::Boolean);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -4629,7 +4629,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (ViewModel ?? null of (::presentation::IFileDialogViewModel^)));
@@ -4641,7 +4641,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4651,7 +4651,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4709,7 +4709,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::NewFolderWindow*)));
@@ -4721,7 +4721,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4731,7 +4731,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4771,7 +4771,7 @@ namespace gaclib_controls
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (!<bind-cache>0.IsMutatingFiles) of (::system::Boolean);
+                        var <bind-activator-result> = (not <bind-cache>0.IsMutatingFiles) of (::system::Boolean);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -4782,7 +4782,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (ViewModel ?? null of (::presentation::IFileDialogViewModel^)));
@@ -4794,7 +4794,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4804,7 +4804,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4862,7 +4862,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::NewFolderWindow*)));
@@ -4874,7 +4874,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4884,7 +4884,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4950,7 +4950,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -4962,7 +4962,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4972,7 +4972,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5254,7 +5254,7 @@ namespace gaclib_controls
                 self.AddChild(<precompile>0);
             }
             {
-                (textBox.EditMode = ViewModel.FontMustExist ? Selectable : Editable);
+                (textBox.EditMode = (ViewModel.FontMustExist ? Selectable : Editable));
             }
             {
                 (textList.ItemSource = ViewModel.FontList);
@@ -5296,7 +5296,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FontNameControl*)));
@@ -5308,7 +5308,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5318,7 +5318,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5369,7 +5369,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (textBox ?? null of (::presentation::controls::GuiSinglelineTextBox*)));
@@ -5381,7 +5381,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5391,7 +5391,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5431,7 +5431,7 @@ namespace gaclib_controls
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = ((!ViewModel.FontMustExist) or (ViewModel.FontList.IndexOf(<bind-cache>0.Text) != (-1))) of (::system::Boolean);
+                        var <bind-activator-result> = ((not ViewModel.FontMustExist) or (ViewModel.FontList.IndexOf(<bind-cache>0.Text) != (-1))) of (::system::Boolean);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -5442,7 +5442,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (textBox ?? null of (::presentation::controls::GuiSinglelineTextBox*)));
@@ -5454,7 +5454,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5464,7 +5464,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5522,7 +5522,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -5534,7 +5534,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5544,7 +5544,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5893,7 +5893,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FontSizeControl*)));
@@ -5905,7 +5905,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5915,7 +5915,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5966,7 +5966,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (textBox ?? null of (::presentation::controls::GuiSinglelineTextBox*)));
@@ -5978,7 +5978,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5988,7 +5988,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6039,7 +6039,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gaclib_controls::FontSizeControl*)));
@@ -6051,7 +6051,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6061,7 +6061,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6119,7 +6119,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -6131,7 +6131,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6141,7 +6141,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6886,7 +6886,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FullFontDialogWindow*)));
@@ -6898,7 +6898,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6908,7 +6908,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6959,7 +6959,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FullFontDialogWindow*)));
@@ -6971,7 +6971,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6981,7 +6981,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7032,7 +7032,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FullFontDialogWindow*)));
@@ -7044,7 +7044,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7054,7 +7054,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7105,7 +7105,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FullFontDialogWindow*)));
@@ -7117,7 +7117,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7127,7 +7127,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7178,7 +7178,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FullFontDialogWindow*)));
@@ -7190,7 +7190,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7200,7 +7200,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7251,7 +7251,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FullFontDialogWindow*)));
@@ -7263,7 +7263,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7273,7 +7273,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7324,7 +7324,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FullFontDialogWindow*)));
@@ -7336,7 +7336,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7346,7 +7346,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7413,7 +7413,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FullFontDialogWindow*)));
@@ -7425,7 +7425,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7435,7 +7435,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7511,7 +7511,7 @@ namespace gaclib_controls
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = let defaultFont = INativeController::GetCurrentController().ResourceService().DefaultFont in ({fontFamily : ViewModel.FontList.Contains(<bind-cache>0.Value) ? <bind-cache>1.Value : defaultFont.fontFamily; size : (<bind-cache>2.Value > 0) ? <bind-cache>3.Value : defaultFont.size; bold : <bind-cache>4.Selected; italic : <bind-cache>5.Selected; underline : <bind-cache>6.Selected; strikeline : <bind-cache>7.Selected; antialias : <bind-cache>8.Selected; verticalAntialias : <bind-cache>9.Selected;}) of (::presentation::FontProperties?);
+                        var <bind-activator-result> = let defaultFont = INativeController::GetCurrentController().ResourceService().DefaultFont in ({fontFamily : (ViewModel.FontList.Contains(<bind-cache>0.Value) ? <bind-cache>1.Value : defaultFont.fontFamily); size : ((<bind-cache>2.Value > 0) ? <bind-cache>3.Value : defaultFont.size); bold : <bind-cache>4.Selected; italic : <bind-cache>5.Selected; underline : <bind-cache>6.Selected; strikeline : <bind-cache>7.Selected; antialias : <bind-cache>8.Selected; verticalAntialias : <bind-cache>9.Selected;}) of (::presentation::FontProperties?);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -7567,7 +7567,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (nameControl ?? null of (::gaclib_controls::FontNameControl*)));
@@ -7597,7 +7597,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7607,7 +7607,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7721,7 +7721,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FullFontDialogWindow*)));
@@ -7733,7 +7733,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7743,7 +7743,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7794,7 +7794,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FullFontDialogWindow*)));
@@ -7806,7 +7806,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7816,7 +7816,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7876,7 +7876,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (nameControl ?? null of (::gaclib_controls::FontNameControl*)));
@@ -7890,7 +7890,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7900,7 +7900,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7967,7 +7967,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FullFontDialogWindow*)));
@@ -7979,7 +7979,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7989,7 +7989,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8047,7 +8047,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::FullFontDialogWindow*)));
@@ -8059,7 +8059,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8069,7 +8069,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8120,7 +8120,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -8132,7 +8132,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8142,7 +8142,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8602,7 +8602,7 @@ namespace gaclib_controls
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = let defaultFont = INativeController::GetCurrentController().ResourceService().DefaultFont in ({fontFamily : ViewModel.FontList.Contains(<bind-cache>0.Value) ? <bind-cache>1.Value : defaultFont.fontFamily; size : (<bind-cache>2.Value > 0) ? <bind-cache>3.Value : defaultFont.size; antialias : true; verticalAntialias : true;}) of (::presentation::FontProperties?);
+                        var <bind-activator-result> = let defaultFont = INativeController::GetCurrentController().ResourceService().DefaultFont in ({fontFamily : (ViewModel.FontList.Contains(<bind-cache>0.Value) ? <bind-cache>1.Value : defaultFont.fontFamily); size : ((<bind-cache>2.Value > 0) ? <bind-cache>3.Value : defaultFont.size); antialias : true; verticalAntialias : true;}) of (::presentation::FontProperties?);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -8628,7 +8628,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (nameControl ?? null of (::gaclib_controls::FontNameControl*)));
@@ -8646,7 +8646,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8656,7 +8656,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8728,7 +8728,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::SimpleFontDialogWindow*)));
@@ -8740,7 +8740,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8750,7 +8750,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8801,7 +8801,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::SimpleFontDialogWindow*)));
@@ -8813,7 +8813,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8823,7 +8823,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8883,7 +8883,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (nameControl ?? null of (::gaclib_controls::FontNameControl*)));
@@ -8897,7 +8897,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8907,7 +8907,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8975,7 +8975,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::SimpleFontDialogWindow*)));
@@ -8987,7 +8987,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8997,7 +8997,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9055,7 +9055,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::gaclib_controls::SimpleFontDialogWindow*)));
@@ -9067,7 +9067,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9077,7 +9077,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9128,7 +9128,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -9140,7 +9140,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9150,7 +9150,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9351,7 +9351,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::gaclib_controls::MessageBoxButtonTemplate*)));
@@ -9363,7 +9363,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9373,7 +9373,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9435,7 +9435,7 @@ namespace gaclib_controls
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -9447,7 +9447,7 @@ namespace gaclib_controls
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9457,7 +9457,7 @@ namespace gaclib_controls
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)

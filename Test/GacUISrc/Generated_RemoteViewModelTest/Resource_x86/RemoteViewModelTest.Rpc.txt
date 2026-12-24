@@ -16,13 +16,19 @@ func rpc_GetIds() : (int[string])
 func rpcwrapper_IsInterfaceTypeId(typeId : int) : (bool)
 {
     if (((typeId >= -7) and (typeId <= -1)))
-    return true;
+    {
+        return true;
+    }
     switch (typeId)
     {
         case rpctype_rvmt__IViewModel:
-        return true;
+        {
+            return true;
+        }
         default:
-        return false;
+        {
+            return false;
+        }
     }
 }
 
@@ -31,9 +37,13 @@ func rpcwrapper_IsCtorInterfaceTypeId(typeId : int) : (bool)
     switch (typeId)
     {
         case rpctype_rvmt__IViewModel:
-        return true;
+        {
+            return true;
+        }
         default:
-        return false;
+        {
+            return false;
+        }
     }
 }
 
@@ -56,15 +66,19 @@ func rpcops_IRpcObjectOps(lc : system::IRpcLifecycle*) : (system::IRpcObjectOps^
         {
             var unknownId : bool = false;
             try
-            switch (methodId)
             {
-                case rpcmethod_rvmt__IViewModel_Translate:
+                switch (methodId)
                 {
-                    var target = (cast (rvmt::IViewModel^) _lc.RefToPtr(ref));
-                    return target.Translate((cast (::system::String) arguments[0]));
+                    case rpcmethod_rvmt__IViewModel_Translate:
+                    {
+                        var target = (cast (rvmt::IViewModel^) _lc.RefToPtr(ref));
+                        return target.Translate((cast (::system::String) arguments[0]));
+                    }
+                    default:
+                    {
+                        (unknownId = true);
+                    }
                 }
-                default:
-                (unknownId = true);
             }
             catch (ex)
             {
@@ -161,7 +175,9 @@ func rpcwrapper_rvmt__IViewModel(lc : system::IRpcLifecycle*, proxyRef : system:
         override func Translate(name : ::system::String) : (::system::String)
         {
             if (_lc is null)
-            raise "RPC wrapper has been disconnected from lifecycle.";
+            {
+                raise "RPC wrapper has been disconnected from lifecycle.";
+            }
             return _ops.InvokeMethod_rvmt__IViewModel_Translate(_ref, name);
         }
     };
@@ -178,14 +194,18 @@ func rpcwrapper_Create(ref : system::RpcObjectReference, lc : system::IRpcLifecy
             return rpcwrapper_rvmt__IViewModel(lc, ref, ops);
         }
         default:
-        raise "Unknown RPC type id for wrapper creation.";
+        {
+            raise "Unknown RPC type id for wrapper creation.";
+        }
     }
 }
 
 func rpcwrapper_GetTypeId(obj : object) : (int)
 {
     if (obj is (rvmt::IViewModel*))
-    return rpctype_rvmt__IViewModel;
+    {
+        return rpctype_rvmt__IViewModel;
+    }
     return -100;
 }
 
@@ -199,14 +219,16 @@ func rpcjson_Serialize(value : object) : (system::JsonNode^)
 
 func rpcjson_Deserialize(node : system::JsonNode^) : (object)
 {
-    var object = (node as (system::JsonObject^));
-    if (object is not null)
+    var jsonObject = (node as (system::JsonObject^));
+    if (jsonObject is not null)
     {
         var jsonFieldValue0 : system::JsonNode^ = null;
-        for (jsonField1 in object.fields)
+        for (jsonField1 in jsonObject.fields)
         {
             if ((jsonField1.name.value == "$"))
-            (jsonFieldValue0 = jsonField1.value);
+            {
+                (jsonFieldValue0 = jsonField1.value);
+            }
         }
         if (jsonFieldValue0 is not null)
         {
@@ -250,18 +272,22 @@ func rpcops_IRpcObjectOpsJson(lc : system::IRpcLifecycle*) : (system::IRpcObject
         {
             var unknownId : bool = false;
             try
-            switch (methodId)
             {
-                case rpcmethod_rvmt__IViewModel_Translate:
+                switch (methodId)
                 {
-                    var target = (cast (rvmt::IViewModel^) _lc.RefToPtr(ref));
-                    var jsonValue0 = (cast (::system::String) rpcjson_Deserialize((cast (system::JsonNode^) arguments[0])));
-                    var jsonString1 = new (system::JsonString^)();
-                    (jsonString1.content = {value : (cast (string) target.Translate(jsonValue0));});
-                    return jsonString1;
+                    case rpcmethod_rvmt__IViewModel_Translate:
+                    {
+                        var target = (cast (rvmt::IViewModel^) _lc.RefToPtr(ref));
+                        var jsonValue0 = (cast (::system::String) rpcjson_Deserialize((cast (system::JsonNode^) arguments[0])));
+                        var jsonString1 = new (system::JsonString^)();
+                        (jsonString1.content = {value : (cast (string) target.Translate(jsonValue0));});
+                        return jsonString1;
+                    }
+                    default:
+                    {
+                        (unknownId = true);
+                    }
                 }
-                default:
-                (unknownId = true);
             }
             catch (ex)
             {

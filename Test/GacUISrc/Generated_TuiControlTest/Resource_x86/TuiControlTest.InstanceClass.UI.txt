@@ -721,7 +721,7 @@ namespace tuidemo
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (<bind-cache>0.SelectedIndex == 6) ? "Effective view: DataGrid" : "Effective view: Detail" of (::system::String);
+                        var <bind-activator-result> = ((<bind-cache>0.SelectedIndex == 6) ? "Effective view: DataGrid" : "Effective view: Detail") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -732,7 +732,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (comboView ?? null of (::presentation::controls::GuiComboBoxListControl*)));
@@ -744,7 +744,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -754,7 +754,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2603,7 +2603,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (editorToolstrip ?? null of (::tuidemo::TuiDocumentEditorToolstrip*)));
@@ -2615,7 +2615,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2625,7 +2625,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2676,7 +2676,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (commandLocalShortcut ?? null of (::presentation::controls::GuiToolstripCommand*)));
@@ -2688,7 +2688,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2698,7 +2698,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2749,7 +2749,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (commandLocalSuperShortcut ?? null of (::presentation::controls::GuiToolstripCommand*)));
@@ -2761,7 +2761,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2771,7 +2771,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2822,7 +2822,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (commandGlobalShortcut ?? null of (::presentation::controls::GuiToolstripCommand*)));
@@ -2834,7 +2834,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2844,7 +2844,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -2939,7 +2939,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiMainWindow*)));
@@ -2951,7 +2951,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -2961,7 +2961,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3029,7 +3029,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiMainWindow*)));
@@ -3041,7 +3041,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3051,7 +3051,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3105,7 +3105,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiMainWindow*)));
@@ -3117,7 +3117,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3127,7 +3127,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3181,7 +3181,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiMainWindow*)));
@@ -3193,7 +3193,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3203,7 +3203,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3257,7 +3257,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiMainWindow*)));
@@ -3269,7 +3269,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3279,7 +3279,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3333,7 +3333,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiMainWindow*)));
@@ -3345,7 +3345,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3355,7 +3355,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3409,7 +3409,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiMainWindow*)));
@@ -3421,7 +3421,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3431,7 +3431,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3557,7 +3557,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiMainWindow*)));
@@ -3573,7 +3573,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3583,7 +3583,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3665,7 +3665,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (checkMax ?? null of (::presentation::controls::GuiSelectableButton*)));
@@ -3677,7 +3677,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3687,7 +3687,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3738,7 +3738,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (checkMin ?? null of (::presentation::controls::GuiSelectableButton*)));
@@ -3750,7 +3750,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3760,7 +3760,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3811,7 +3811,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (checkSizeBox ?? null of (::presentation::controls::GuiSelectableButton*)));
@@ -3823,7 +3823,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3833,7 +3833,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3884,7 +3884,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (checkIcon ?? null of (::presentation::controls::GuiSelectableButton*)));
@@ -3896,7 +3896,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3906,7 +3906,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -3957,7 +3957,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (checkBorder ?? null of (::presentation::controls::GuiSelectableButton*)));
@@ -3969,7 +3969,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -3979,7 +3979,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4030,7 +4030,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (checkTitle ?? null of (::presentation::controls::GuiSelectableButton*)));
@@ -4042,7 +4042,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4052,7 +4052,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -4909,7 +4909,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (hTracker ?? null of (::presentation::controls::GuiScroll*)));
@@ -4921,7 +4921,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -4931,7 +4931,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5081,7 +5081,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             return true;
@@ -5091,7 +5091,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5101,7 +5101,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             return true;
@@ -5430,7 +5430,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiSubWindow*)));
@@ -5442,7 +5442,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5452,7 +5452,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5520,7 +5520,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiSubWindow*)));
@@ -5532,7 +5532,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5542,7 +5542,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5596,7 +5596,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiSubWindow*)));
@@ -5608,7 +5608,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5618,7 +5618,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5672,7 +5672,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiSubWindow*)));
@@ -5684,7 +5684,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5694,7 +5694,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5748,7 +5748,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiSubWindow*)));
@@ -5760,7 +5760,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5770,7 +5770,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5824,7 +5824,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiSubWindow*)));
@@ -5836,7 +5836,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5846,7 +5846,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5900,7 +5900,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiSubWindow*)));
@@ -5912,7 +5912,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -5922,7 +5922,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -5989,7 +5989,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (checkMax ?? null of (::presentation::controls::GuiSelectableButton*)));
@@ -6001,7 +6001,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6011,7 +6011,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6062,7 +6062,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (checkMin ?? null of (::presentation::controls::GuiSelectableButton*)));
@@ -6074,7 +6074,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6084,7 +6084,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6135,7 +6135,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (checkSizeBox ?? null of (::presentation::controls::GuiSelectableButton*)));
@@ -6147,7 +6147,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6157,7 +6157,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6208,7 +6208,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (checkIcon ?? null of (::presentation::controls::GuiSelectableButton*)));
@@ -6220,7 +6220,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6230,7 +6230,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6281,7 +6281,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (checkBorder ?? null of (::presentation::controls::GuiSelectableButton*)));
@@ -6293,7 +6293,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6303,7 +6303,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -6354,7 +6354,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (checkTitle ?? null of (::presentation::controls::GuiSelectableButton*)));
@@ -6366,7 +6366,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -6376,7 +6376,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7907,7 +7907,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDateEditor*)));
@@ -7919,7 +7919,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -7929,7 +7929,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -7980,7 +7980,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (comboBox ?? null of (::presentation::controls::GuiDateComboBox*)));
@@ -7992,7 +7992,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8002,7 +8002,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8275,7 +8275,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (checkFrom ?? null of (::presentation::controls::GuiSelectableButton*)));
@@ -8287,7 +8287,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8297,7 +8297,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8362,7 +8362,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (checkTo ?? null of (::presentation::controls::GuiSelectableButton*)));
@@ -8374,7 +8374,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8384,7 +8384,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8611,7 +8611,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiTextEditor*)));
@@ -8623,7 +8623,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8633,7 +8633,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8684,7 +8684,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (textBox ?? null of (::presentation::controls::GuiSinglelineTextBox*)));
@@ -8696,7 +8696,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8706,7 +8706,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8886,7 +8886,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiCellFocusTemplate*)));
@@ -8898,7 +8898,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8908,7 +8908,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -8959,7 +8959,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiCellFocusTemplate*)));
@@ -8971,7 +8971,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -8981,7 +8981,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9180,7 +9180,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiCategoryDisplayer*)));
@@ -9192,7 +9192,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9202,7 +9202,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9253,7 +9253,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiCategoryDisplayer*)));
@@ -9265,7 +9265,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9275,7 +9275,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9326,7 +9326,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiCategoryDisplayer*)));
@@ -9338,7 +9338,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9348,7 +9348,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9597,7 +9597,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (comboBox ?? null of (::presentation::controls::GuiComboBoxListControl*)));
@@ -9611,7 +9611,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9621,7 +9621,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9679,7 +9679,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiCategoryEditor*)));
@@ -9691,7 +9691,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9701,7 +9701,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9752,7 +9752,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (comboBox ?? null of (::presentation::controls::GuiComboBoxListControl*)));
@@ -9764,7 +9764,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9774,7 +9774,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -9934,7 +9934,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiCategoryItemTemplate*)));
@@ -9946,7 +9946,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -9956,7 +9956,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -10007,7 +10007,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiCategoryItemTemplate*)));
@@ -10019,7 +10019,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -10029,7 +10029,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -10194,7 +10194,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiCategoryVisualizer*)));
@@ -10206,7 +10206,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -10216,7 +10216,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -10267,7 +10267,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiCategoryVisualizer*)));
@@ -10279,7 +10279,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -10289,7 +10289,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -10340,7 +10340,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiCategoryVisualizer*)));
@@ -10352,7 +10352,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -10362,7 +10362,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -10512,7 +10512,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiGenderDisplayer*)));
@@ -10524,7 +10524,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -10534,7 +10534,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -10585,7 +10585,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiGenderDisplayer*)));
@@ -10597,7 +10597,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -10607,7 +10607,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -10849,7 +10849,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (comboBox ?? null of (::presentation::controls::GuiComboBoxListControl*)));
@@ -10863,7 +10863,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -10873,7 +10873,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -10931,7 +10931,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiGenderEditor*)));
@@ -10943,7 +10943,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -10953,7 +10953,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -11004,7 +11004,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (comboBox ?? null of (::presentation::controls::GuiComboBoxListControl*)));
@@ -11016,7 +11016,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -11026,7 +11026,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -11186,7 +11186,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiGenderItemTemplate*)));
@@ -11198,7 +11198,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -11208,7 +11208,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -11259,7 +11259,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiGenderItemTemplate*)));
@@ -11271,7 +11271,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -11281,7 +11281,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -11446,7 +11446,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiGenderVisualizer*)));
@@ -11458,7 +11458,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -11468,7 +11468,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -11519,7 +11519,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiGenderVisualizer*)));
@@ -11531,7 +11531,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -11541,7 +11541,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -11592,7 +11592,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiGenderVisualizer*)));
@@ -11604,7 +11604,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -11614,7 +11614,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -12115,7 +12115,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (Application::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -12127,7 +12127,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -12137,7 +12137,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -13062,7 +13062,7 @@ namespace tuidemo
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiEventArgs*) : (::system::Void)
                 {
                     var s = self.items[0].Sub1;
-                    (self.items[0].Sub1 = (s == "One") ? "SubColumn" : "One");
+                    (self.items[0].Sub1 = ((s == "One") ? "SubColumn" : "One"));
                     dataGrid.NotifyItemDataModified(0, 1);
                 };
                 attach(<precompile>18.Clicked, <event-handler>);
@@ -13182,7 +13182,7 @@ namespace tuidemo
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = (<bind-cache>0.SelectedIndex == 6) ? "Effective view: DataGrid" : "Effective view: Detail" of (::system::String);
+                        var <bind-activator-result> = ((<bind-cache>0.SelectedIndex == 6) ? "Effective view: DataGrid" : "Effective view: Detail") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -13193,7 +13193,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (comboView ?? null of (::presentation::controls::GuiComboBoxListControl*)));
@@ -13205,7 +13205,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -13215,7 +13215,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -13855,7 +13855,7 @@ namespace tuidemo
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiEventArgs*) : (::system::Void)
                 {
                     var s = self.items[0].Sub1;
-                    (self.items[0].Sub1 = (s == "One") ? "SubColumn" : "One");
+                    (self.items[0].Sub1 = ((s == "One") ? "SubColumn" : "One"));
                     listView.NotifyItemDataModified(0, 1);
                 };
                 attach(<precompile>17.Clicked, <event-handler>);
@@ -14664,8 +14664,8 @@ namespace tuidemo
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiEventArgs*) : (::system::Void)
                 {
                     var data = self.rootItem.Children[0];
-                    (data.Name = (data.Name == "First") ? "One" : "First");
-                    (data.Title = (data.Title == "1st") ? "One" : "1st");
+                    (data.Name = ((data.Name == "First") ? "One" : "First"));
+                    (data.Title = ((data.Title == "1st") ? "One" : "1st"));
                     treeView.NotifyNodeDataModified(data);
                 };
                 attach(<precompile>8.Clicked, <event-handler>);
@@ -14674,8 +14674,8 @@ namespace tuidemo
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiEventArgs*) : (::system::Void)
                 {
                     var data = self.rootItem.Children[0].Children[1];
-                    (data.Name = (data.Name == "Second (1)") ? "Two (1)" : "Second (1)");
-                    (data.Title = (data.Title == "2nd (1)") ? "Two (1)" : "2nd (1)");
+                    (data.Name = ((data.Name == "Second (1)") ? "Two (1)" : "Second (1)"));
+                    (data.Title = ((data.Title == "2nd (1)") ? "Two (1)" : "2nd (1)"));
                     treeView.NotifyNodeDataModified(data);
                 };
                 attach(<precompile>10.Clicked, <event-handler>);
@@ -15321,7 +15321,7 @@ namespace tuidemo
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiEventArgs*) : (::system::Void)
                 {
                     var s = listView.Items[0].Text;
-                    (listView.Items[0].Text = (s == "First") ? "MainColumn" : "First");
+                    (listView.Items[0].Text = ((s == "First") ? "MainColumn" : "First"));
                 };
                 attach(<precompile>13.Clicked, <event-handler>);
             }
@@ -15329,7 +15329,7 @@ namespace tuidemo
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiEventArgs*) : (::system::Void)
                 {
                     var s = listView.Items[0].SubItems[0];
-                    (listView.Items[0].SubItems[0] = (s == "One") ? "SubColumn" : "One");
+                    (listView.Items[0].SubItems[0] = ((s == "One") ? "SubColumn" : "One"));
                 };
                 attach(<precompile>15.Clicked, <event-handler>);
             }
@@ -16089,7 +16089,7 @@ namespace tuidemo
                 {
                     var node = treeView.Nodes.RootNode.GetChild(0);
                     var data = treeView.Nodes.GetTreeViewData((cast (::presentation::controls::tree::INodeProvider*) node));
-                    (data.text = (data.text == "First") ? "One" : "First");
+                    (data.text = ((data.text == "First") ? "One" : "First"));
                     treeView.Nodes.UpdateTreeViewData((cast (::presentation::controls::tree::INodeProvider*) node));
                 };
                 attach(<precompile>4.Clicked, <event-handler>);
@@ -16099,7 +16099,7 @@ namespace tuidemo
                 {
                     var node = treeView.Nodes.RootNode.GetChild(0).GetChild(1);
                     var data = treeView.Nodes.GetTreeViewData((cast (::presentation::controls::tree::INodeProvider*) node));
-                    (data.text = (data.text == "Second (1)") ? "Two (1)" : "Second (1)");
+                    (data.text = ((data.text == "Second (1)") ? "Two (1)" : "Second (1)"));
                     treeView.Nodes.UpdateTreeViewData((cast (::presentation::controls::tree::INodeProvider*) node));
                 };
                 attach(<precompile>6.Clicked, <event-handler>);
@@ -16476,7 +16476,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiEnglishNumbersController*)));
@@ -16490,7 +16490,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -16500,7 +16500,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -16558,7 +16558,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiEnglishNumbersController*)));
@@ -16570,7 +16570,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -16580,7 +16580,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -16781,39 +16781,39 @@ namespace tuidemo
                 }
                 else if ((<switch>8 == 1 of (::system::Int32)))
                 {
-                    return (i == 10) ? "ten" : ToText_11to19((i % 10));
+                    return ((i == 10) ? "ten" : ToText_11to19((i % 10)));
                 }
                 else if ((<switch>8 == 2 of (::system::Int32)))
                 {
-                    return ((i % 10) == 0) ? "twenty" : ("twenty-" & ToText_1to9((i % 10)));
+                    return (((i % 10) == 0) ? "twenty" : ("twenty-" & ToText_1to9((i % 10))));
                 }
                 else if ((<switch>8 == 3 of (::system::Int32)))
                 {
-                    return ((i % 10) == 0) ? "thirty" : ("thirty-" & ToText_1to9((i % 10)));
+                    return (((i % 10) == 0) ? "thirty" : ("thirty-" & ToText_1to9((i % 10))));
                 }
                 else if ((<switch>8 == 4 of (::system::Int32)))
                 {
-                    return ((i % 10) == 0) ? "fourty" : ("fourty-" & ToText_1to9((i % 10)));
+                    return (((i % 10) == 0) ? "fourty" : ("fourty-" & ToText_1to9((i % 10))));
                 }
                 else if ((<switch>8 == 5 of (::system::Int32)))
                 {
-                    return ((i % 10) == 0) ? "fifty" : ("fifty-" & ToText_1to9((i % 10)));
+                    return (((i % 10) == 0) ? "fifty" : ("fifty-" & ToText_1to9((i % 10))));
                 }
                 else if ((<switch>8 == 6 of (::system::Int32)))
                 {
-                    return ((i % 10) == 0) ? "sixty" : ("sixty-" & ToText_1to9((i % 10)));
+                    return (((i % 10) == 0) ? "sixty" : ("sixty-" & ToText_1to9((i % 10))));
                 }
                 else if ((<switch>8 == 7 of (::system::Int32)))
                 {
-                    return ((i % 10) == 0) ? "seventy" : ("seventy-" & ToText_1to9((i % 10)));
+                    return (((i % 10) == 0) ? "seventy" : ("seventy-" & ToText_1to9((i % 10))));
                 }
                 else if ((<switch>8 == 8 of (::system::Int32)))
                 {
-                    return ((i % 10) == 0) ? "eighty" : ("eighty-" & ToText_1to9((i % 10)));
+                    return (((i % 10) == 0) ? "eighty" : ("eighty-" & ToText_1to9((i % 10))));
                 }
                 else if ((<switch>8 == 9 of (::system::Int32)))
                 {
-                    return ((i % 10) == 0) ? "ninety" : ("ninety-" & ToText_1to9((i % 10)));
+                    return (((i % 10) == 0) ? "ninety" : ("ninety-" & ToText_1to9((i % 10))));
                 }
             }
             raise "NumberToText_1To99: Number out of range.";
@@ -16826,7 +16826,7 @@ namespace tuidemo
             {
                 return NumberToText_1To99(i);
             }
-            return ((ToText_1to9((i / 100)) & " hundred") & ((i % 100) == 0) ? "" : (" and " & NumberToText_1To99((i % 100))));
+            return ((ToText_1to9((i / 100)) & " hundred") & (((i % 100) == 0) ? "" : (" and " & NumberToText_1To99((i % 100)))));
         }
 
         @cpp:Private
@@ -17111,7 +17111,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             return true;
@@ -17121,7 +17121,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -17131,7 +17131,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             return true;
@@ -17299,7 +17299,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             return true;
@@ -17309,7 +17309,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -17319,7 +17319,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             return true;
@@ -17478,7 +17478,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             return true;
@@ -17488,7 +17488,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -17498,7 +17498,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             return true;
@@ -17542,7 +17542,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiSharedSizeTextItemTemplate*)));
@@ -17554,7 +17554,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -17564,7 +17564,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -17615,7 +17615,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiSharedSizeTextItemTemplate*)));
@@ -17627,7 +17627,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -17637,7 +17637,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -17929,7 +17929,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDocumentBoxSubTabPage*)));
@@ -17941,7 +17941,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -17951,7 +17951,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -18002,7 +18002,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDocumentBoxSubTabPage*)));
@@ -18014,7 +18014,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -18024,7 +18024,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -18078,7 +18078,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDocumentBoxSubTabPage*)));
@@ -18090,7 +18090,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -18100,7 +18100,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -18348,7 +18348,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiTextBoxSubTabPage*)));
@@ -18360,7 +18360,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -18370,7 +18370,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -18424,7 +18424,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiTextBoxSubTabPage*)));
@@ -18436,7 +18436,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -18446,7 +18446,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -18798,7 +18798,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (t1 ?? null of (::tuidemo::TuiTextBoxSubTabPage*)));
@@ -18810,7 +18810,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -18820,7 +18820,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -18878,7 +18878,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (t1 ?? null of (::tuidemo::TuiTextBoxSubTabPage*)));
@@ -18890,7 +18890,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -18900,7 +18900,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -19299,7 +19299,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (dp1 ?? null of (::presentation::controls::GuiDatePicker*)));
@@ -19311,7 +19311,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -19321,7 +19321,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -19375,7 +19375,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDatePickerTabPage*)));
@@ -19387,7 +19387,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -19397,7 +19397,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -19448,7 +19448,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (dp2 ?? null of (::presentation::controls::GuiDatePicker*)));
@@ -19460,7 +19460,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -19470,7 +19470,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -19524,7 +19524,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDatePickerTabPage*)));
@@ -19536,7 +19536,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -19546,7 +19546,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -19597,7 +19597,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (dc1 ?? null of (::presentation::controls::GuiDateComboBox*)));
@@ -19609,7 +19609,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -19619,7 +19619,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -19673,7 +19673,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDatePickerTabPage*)));
@@ -19685,7 +19685,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -19695,7 +19695,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -19746,7 +19746,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (dc2 ?? null of (::presentation::controls::GuiDateComboBox*)));
@@ -19758,7 +19758,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -19768,7 +19768,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -19822,7 +19822,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDatePickerTabPage*)));
@@ -19834,7 +19834,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -19844,7 +19844,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -20525,7 +20525,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -20537,7 +20537,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -20547,7 +20547,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -20587,7 +20587,7 @@ namespace tuidemo
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.Focused ? "Ctrl+Z" : "" of (::system::String);
+                        var <bind-activator-result> = (<bind-cache>0.Focused ? "Ctrl+Z" : "") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -20598,7 +20598,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -20610,7 +20610,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -20620,7 +20620,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -20678,7 +20678,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -20690,7 +20690,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -20700,7 +20700,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -20740,7 +20740,7 @@ namespace tuidemo
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.Focused ? "Ctrl+Y" : "" of (::system::String);
+                        var <bind-activator-result> = (<bind-cache>0.Focused ? "Ctrl+Y" : "") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -20751,7 +20751,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -20763,7 +20763,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -20773,7 +20773,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -20831,7 +20831,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -20843,7 +20843,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -20853,7 +20853,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -20893,7 +20893,7 @@ namespace tuidemo
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.Focused ? "Ctrl+C" : "" of (::system::String);
+                        var <bind-activator-result> = (<bind-cache>0.Focused ? "Ctrl+C" : "") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -20904,7 +20904,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -20916,7 +20916,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -20926,7 +20926,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -20984,7 +20984,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDocumentEditorBase*)));
@@ -20996,7 +20996,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -21006,7 +21006,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -21046,7 +21046,7 @@ namespace tuidemo
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.Focused ? "Ctrl+X" : "" of (::system::String);
+                        var <bind-activator-result> = (<bind-cache>0.Focused ? "Ctrl+X" : "") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -21057,7 +21057,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -21069,7 +21069,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -21079,7 +21079,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -21137,7 +21137,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDocumentEditorBase*)));
@@ -21149,7 +21149,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -21159,7 +21159,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -21199,7 +21199,7 @@ namespace tuidemo
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.Focused ? "Ctrl+V" : "" of (::system::String);
+                        var <bind-activator-result> = (<bind-cache>0.Focused ? "Ctrl+V" : "") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -21210,7 +21210,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -21222,7 +21222,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -21232,7 +21232,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -21290,7 +21290,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDocumentEditorBase*)));
@@ -21302,7 +21302,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -21312,7 +21312,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -21359,7 +21359,7 @@ namespace tuidemo
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.Focused ? "Ctrl+A" : "" of (::system::String);
+                        var <bind-activator-result> = (<bind-cache>0.Focused ? "Ctrl+A" : "") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -21370,7 +21370,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -21382,7 +21382,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -21392,7 +21392,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -21441,7 +21441,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             return true;
@@ -21451,7 +21451,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -21461,7 +21461,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             return true;
@@ -21526,7 +21526,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -21538,7 +21538,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -21548,7 +21548,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -21726,7 +21726,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -21738,7 +21738,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -21748,7 +21748,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -21809,7 +21809,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDocumentEditorBase*)));
@@ -21821,7 +21821,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -21831,7 +21831,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -21889,7 +21889,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -21902,7 +21902,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -21912,7 +21912,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -21949,7 +21949,7 @@ namespace tuidemo
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiEventArgs*) : (::system::Void)
                 {
                     var style = new (DocumentStyleProperties^)();
-                    (style.bold = (!commandBold.Selected));
+                    (style.bold = (not commandBold.Selected));
                     document.EditStyle(document.CaretBegin, document.CaretEnd, style);
                 };
                 attach(commandBold.Executed, <event-handler>);
@@ -21978,7 +21978,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDocumentEditorBase*)));
@@ -21990,7 +21990,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -22000,7 +22000,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -22058,7 +22058,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -22071,7 +22071,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -22081,7 +22081,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -22118,7 +22118,7 @@ namespace tuidemo
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiEventArgs*) : (::system::Void)
                 {
                     var style = new (DocumentStyleProperties^)();
-                    (style.italic = (!commandItalic.Selected));
+                    (style.italic = (not commandItalic.Selected));
                     document.EditStyle(document.CaretBegin, document.CaretEnd, style);
                 };
                 attach(commandItalic.Executed, <event-handler>);
@@ -22147,7 +22147,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDocumentEditorBase*)));
@@ -22159,7 +22159,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -22169,7 +22169,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -22227,7 +22227,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -22240,7 +22240,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -22250,7 +22250,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -22287,7 +22287,7 @@ namespace tuidemo
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiEventArgs*) : (::system::Void)
                 {
                     var style = new (DocumentStyleProperties^)();
-                    (style.underline = (!commandUnderline.Selected));
+                    (style.underline = (not commandUnderline.Selected));
                     document.EditStyle(document.CaretBegin, document.CaretEnd, style);
                 };
                 attach(commandUnderline.Executed, <event-handler>);
@@ -22316,7 +22316,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDocumentEditorBase*)));
@@ -22328,7 +22328,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -22338,7 +22338,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -22396,7 +22396,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -22409,7 +22409,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -22419,7 +22419,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -22456,7 +22456,7 @@ namespace tuidemo
                 var <event-handler> = func (sender : ::presentation::compositions::GuiGraphicsComposition*, arguments : ::presentation::compositions::GuiEventArgs*) : (::system::Void)
                 {
                     var style = new (DocumentStyleProperties^)();
-                    (style.strikeline = (!commandStrike.Selected));
+                    (style.strikeline = (not commandStrike.Selected));
                     document.EditStyle(document.CaretBegin, document.CaretEnd, style);
                 };
                 attach(commandStrike.Executed, <event-handler>);
@@ -22485,7 +22485,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDocumentEditorBase*)));
@@ -22497,7 +22497,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -22507,7 +22507,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -22541,7 +22541,7 @@ namespace tuidemo
                     var end = document.CaretEnd;
                     var style = document.SummarizeStyle(begin, end);
                     var baselineFont = document.DisplayFont;
-                    (dialogFont.SelectedFont = {fontFamily : style.face is null ? baselineFont.fontFamily : (cast (string) style.face); size : style.size is null ? baselineFont.size : (cast (int) style.size.size);});
+                    (dialogFont.SelectedFont = {fontFamily : (style.face is null ? baselineFont.fontFamily : (cast (string) style.face)); size : (style.size is null ? baselineFont.size : (cast (int) style.size.size));});
                     if (dialogFont.ShowDialog())
                     {
                         (style = new (DocumentStyleProperties^)());
@@ -22577,7 +22577,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDocumentEditorBase*)));
@@ -22589,7 +22589,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -22599,7 +22599,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -22673,7 +22673,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiDocumentEditorBase*)));
@@ -22685,7 +22685,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -22695,7 +22695,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -22758,7 +22758,7 @@ namespace tuidemo
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.Focused ? "Ctrl+Shift+P" : "" of (::system::String);
+                        var <bind-activator-result> = (<bind-cache>0.Focused ? "Ctrl+Shift+P" : "") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -22769,7 +22769,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -22781,7 +22781,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -22791,7 +22791,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -22838,7 +22838,7 @@ namespace tuidemo
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.Focused ? "Ctrl+Shift+S" : "" of (::system::String);
+                        var <bind-activator-result> = (<bind-cache>0.Focused ? "Ctrl+Shift+S" : "") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -22849,7 +22849,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -22861,7 +22861,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -22871,7 +22871,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -22918,7 +22918,7 @@ namespace tuidemo
 
                     func <bind-activator>() : (::system::Void)
                     {
-                        var <bind-activator-result> = <bind-cache>0.Focused ? "Ctrl+Shift+E" : "" of (::system::String);
+                        var <bind-activator-result> = (<bind-cache>0.Focused ? "Ctrl+Shift+E" : "") of (::system::String);
                         ValueChanged(<bind-activator-result>);
                     }
 
@@ -22929,7 +22929,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -22941,7 +22941,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -22951,7 +22951,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -23000,7 +23000,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             return true;
@@ -23010,7 +23010,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -23020,7 +23020,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             return true;
@@ -23062,7 +23062,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             return true;
@@ -23072,7 +23072,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -23082,7 +23082,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             return true;
@@ -23126,7 +23126,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -23138,7 +23138,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -23148,7 +23148,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -23197,7 +23197,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             return true;
@@ -23207,7 +23207,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -23217,7 +23217,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             return true;
@@ -23261,7 +23261,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -23273,7 +23273,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -23283,7 +23283,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -23332,7 +23332,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             return true;
@@ -23342,7 +23342,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -23352,7 +23352,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             return true;
@@ -23396,7 +23396,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -23408,7 +23408,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -23418,7 +23418,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -23476,7 +23476,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (document ?? null of (::presentation::controls::GuiDocumentViewer*)));
@@ -23488,7 +23488,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -23498,7 +23498,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -23574,7 +23574,7 @@ namespace tuidemo
             var size = image.image.GetFrame(image.frameIndex).GetSize();
             var item = new (GuiDocumentItem^)(name);
             var label = new (GuiLabel*)(ThemeName::Label);
-            (label.Text = (fileName == "") ? (((("[Image, " & size.x) & " x ") & size.y) & "]") : (((((("[Image: " & fileName) & ", ") & size.x) & " x ") & size.y) & "]"));
+            (label.Text = ((fileName == "") ? (((("[Image, " & size.x) & " x ") & size.y) & "]") : (((((("[Image: " & fileName) & ", ") & size.x) & " x ") & size.y) & "]")));
             (label.Context = imageData);
             item.Container.AddChild(label.BoundsComposition);
             document.AddDocumentItem(item);
@@ -23690,7 +23690,7 @@ namespace tuidemo
         @cpp:Private
         func SetEditMode(editMode : GuiDocumentEditMode) : (void)
         {
-            var command = (editMode == GuiDocumentEditMode::ViewOnly) ? commandViewOnly : (editMode == GuiDocumentEditMode::Selectable) ? commandSelectable : commandEditable;
+            var command = ((editMode == GuiDocumentEditMode::ViewOnly) ? commandViewOnly : ((editMode == GuiDocumentEditMode::Selectable) ? commandSelectable : commandEditable));
             (document.EditMode = editMode);
             (commandViewOnly.Selected = (command == commandViewOnly));
             (commandSelectable.Selected = (command == commandSelectable));
@@ -23703,7 +23703,7 @@ namespace tuidemo
         func SelectAlignmentCommand() : (ToolstripCommand*)
         {
             var alignment = document.SummarizeParagraphAlignment(document.CaretBegin, document.CaretEnd);
-            return (alignment == Alignment::Left) ? commandAlignLeft : (alignment == Alignment::Center) ? commandAlignCenter : (alignment == Alignment::Right) ? commandAlignRight : commandAlignDefault;
+            return ((alignment == Alignment::Left) ? commandAlignLeft : ((alignment == Alignment::Center) ? commandAlignCenter : ((alignment == Alignment::Right) ? commandAlignRight : commandAlignDefault)));
         }
 
         @cpp:Private
@@ -25797,7 +25797,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiLocalizedColorDialogTabPage*)));
@@ -25809,7 +25809,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -25819,7 +25819,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -25897,7 +25897,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiLocalizedColorDialogTabPage*)));
@@ -25915,7 +25915,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -25925,7 +25925,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -26260,7 +26260,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiLocalizedDialogsTabPage*)));
@@ -26272,7 +26272,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -26282,7 +26282,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -28783,7 +28783,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tuidemo::TuiLocalizedStringsTabPage*)));
@@ -28795,7 +28795,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -28805,7 +28805,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -28859,7 +28859,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiLocalizedStringsTabPage*)));
@@ -28871,7 +28871,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -28881,7 +28881,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -28932,7 +28932,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tuidemo::TuiLocalizedStringsTabPage*)));
@@ -28944,7 +28944,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -28954,7 +28954,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -29005,7 +29005,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tuidemo::TuiLocalizedStringsTabPage*)));
@@ -29017,7 +29017,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -29027,7 +29027,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -29078,7 +29078,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tuidemo::TuiLocalizedStringsTabPage*)));
@@ -29090,7 +29090,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -29100,7 +29100,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -29151,7 +29151,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tuidemo::TuiLocalizedStringsTabPage*)));
@@ -29163,7 +29163,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -29173,7 +29173,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -29224,7 +29224,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tuidemo::TuiLocalizedStringsTabPage*)));
@@ -29236,7 +29236,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -29246,7 +29246,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -29297,7 +29297,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tuidemo::TuiLocalizedStringsTabPage*)));
@@ -29309,7 +29309,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -29319,7 +29319,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -29370,7 +29370,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tuidemo::TuiLocalizedStringsTabPage*)));
@@ -29382,7 +29382,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -29392,7 +29392,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -29443,7 +29443,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tuidemo::TuiLocalizedStringsTabPage*)));
@@ -29455,7 +29455,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -29465,7 +29465,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -29516,7 +29516,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tuidemo::TuiLocalizedStringsTabPage*)));
@@ -29528,7 +29528,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -29538,7 +29538,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -29589,7 +29589,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tuidemo::TuiLocalizedStringsTabPage*)));
@@ -29601,7 +29601,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -29611,7 +29611,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -29662,7 +29662,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tuidemo::TuiLocalizedStringsTabPage*)));
@@ -29674,7 +29674,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -29684,7 +29684,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -29735,7 +29735,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (self ?? null of (::tuidemo::TuiLocalizedStringsTabPage*)));
@@ -29747,7 +29747,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -29757,7 +29757,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -29808,7 +29808,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (<this> ?? null of (::tuidemo::TuiLocalizedStringsTabPage*)));
@@ -29820,7 +29820,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -29830,7 +29830,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -29881,7 +29881,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (presentation::controls::GuiApplication::GetApplication() ?? null of (::presentation::controls::GuiApplication*)));
@@ -29893,7 +29893,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -29903,7 +29903,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -30506,7 +30506,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (responsive ?? null of (::presentation::compositions::GuiResponsiveGroupComposition*)));
@@ -30518,7 +30518,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -30528,7 +30528,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -30579,7 +30579,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (responsive ?? null of (::presentation::compositions::GuiResponsiveGroupComposition*)));
@@ -30591,7 +30591,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -30601,7 +30601,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -31177,7 +31177,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (responsive ?? null of (::presentation::compositions::GuiResponsiveStackComposition*)));
@@ -31189,7 +31189,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -31199,7 +31199,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -31250,7 +31250,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (responsive ?? null of (::presentation::compositions::GuiResponsiveStackComposition*)));
@@ -31262,7 +31262,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -31272,7 +31272,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -32081,7 +32081,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (documentBox ?? null of (::presentation::controls::GuiDocumentLabel*)));
@@ -32093,7 +32093,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -32103,7 +32103,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -32157,7 +32157,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (documentBox ?? null of (::presentation::controls::GuiDocumentLabel*)));
@@ -32169,7 +32169,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -32179,7 +32179,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -32233,7 +32233,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (documentBox ?? null of (::presentation::controls::GuiDocumentLabel*)));
@@ -32245,7 +32245,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -32255,7 +32255,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -32309,7 +32309,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (documentBox ?? null of (::presentation::controls::GuiDocumentLabel*)));
@@ -32321,7 +32321,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -32331,7 +32331,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -32399,7 +32399,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (responsive ?? null of (::presentation::compositions::GuiResponsiveViewComposition*)));
@@ -32411,7 +32411,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -32421,7 +32421,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
@@ -32472,7 +32472,7 @@ namespace tuidemo
 
                     override func Open() : (::system::Boolean)
                     {
-                        if ((!<bind-opened>))
+                        if ((not <bind-opened>))
                         {
                             (<bind-opened> = true);
                             (<bind-cache>0 = (responsive ?? null of (::presentation::compositions::GuiResponsiveViewComposition*)));
@@ -32484,7 +32484,7 @@ namespace tuidemo
 
                     override func Update() : (::system::Boolean)
                     {
-                        if ((<bind-opened> and (!<bind-closed>)))
+                        if ((<bind-opened> and (not <bind-closed>)))
                         {
                             <bind-activator>();
                             return true;
@@ -32494,7 +32494,7 @@ namespace tuidemo
 
                     override func Close() : (::system::Boolean)
                     {
-                        if ((!<bind-closed>))
+                        if ((not <bind-closed>))
                         {
                             (<bind-closed> = true);
                             if (<bind-handler>0_0 is not null)
