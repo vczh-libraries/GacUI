@@ -148,8 +148,6 @@ SetPropertiesVisitor
 						if (start < rangeEnd && rangeBegin < start + length)
 						{
 							IGuiGraphicsParagraph::InlineObjectProperties properties;
-							properties.size = run->GetSize();
-							properties.baseline = run->baseline;
 							properties.breakCondition = IGuiGraphicsParagraph::Alone;
 							properties.backgroundImage = imageCache->GetImageElement(run->image, run->frameIndex, paragraphIndex, start);
 
@@ -159,6 +157,16 @@ SetPropertiesVisitor
 								style = model->GetStyle(DocumentModel::SelectionStyleName, style);
 							}
 							properties.backgroundColor = style.backgroundColor;
+							if (auto label = properties.backgroundImage.Cast<GuiSolidLabelElement>())
+							{
+								label->SetColor(style.color);
+								properties.size = label->GetRenderer()->GetMinSize();
+							}
+							else
+							{
+								properties.size = run->GetSize();
+								properties.baseline = run->baseline;
+							}
 
 							bool result = paragraph->SetInlineObject(start, length, properties);
 							CHECK_ERROR(result, ERROR_MESSAGE_PREFIX L"The specified range has already been occupied by another inline object.");

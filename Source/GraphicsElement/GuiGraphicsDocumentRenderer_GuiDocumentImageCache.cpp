@@ -1,4 +1,5 @@
 #include "GuiGraphicsDocumentRenderer.h"
+#include "../PlatformProviders/TUI/TuiApplication.h"
 
 namespace vl
 {
@@ -77,6 +78,22 @@ GuiDocumentImageCache
 				vint index = cache->elements.Keys().IndexOf(key);
 				if (index == -1)
 				{
+					// Clipboard images can reach the document without an application-provided label.
+					if (GetTuiApplication())
+					{
+						auto label = Ptr(GuiSolidLabelElement::Create());
+						if (image && 0 <= frameIndex && frameIndex < image->GetFrameCount())
+						{
+							auto size = image->GetFrame(frameIndex)->GetSize();
+							label->SetText(L"[Image, " + itow(size.x) + L" x " + itow(size.y) + L"]");
+						}
+						else
+						{
+							label->SetText(DocumentImageRun::RepresentationText);
+						}
+						cache->elements.Add(key, label);
+						return label;
+					}
 					auto element = Ptr(GuiImageFrameElement::Create());
 					element->SetImage(image, frameIndex);
 					element->SetStretch(true);

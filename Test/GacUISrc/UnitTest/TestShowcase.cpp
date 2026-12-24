@@ -94,6 +94,17 @@ namespace showcase_tests
 			TEST_ASSERT(viewer->GetDocument()->paragraphs[0]->runs[0].Cast<DocumentEmbeddedObjectRun>());
 			model = saving;
 		}
+
+		// Pasting a document bypasses the showcase's file-loading conversion.
+		viewer->LoadTextAndClearUndoRedo(L"");
+		viewer->SetSelectionModel(model);
+		auto before = viewer->GetCaretBounds(TextPos(0, 0), false);
+		auto after = viewer->GetCaretBounds(viewer->GetCaretEnd(), true);
+		TEST_ASSERT(after.x1 - before.x1 == WString(L"[Image, 123 x 456]").Length());
+		TEST_ASSERT(after.y1 == before.y1 && after.Height() == 1);
+		auto pasted = viewer->GetDocument()->paragraphs[0]->runs[0].Cast<DocumentImageRun>();
+		TEST_ASSERT(pasted && pasted->image == image->image && pasted->frameIndex == 1);
+		TEST_ASSERT(pasted->sizeOverride.Value() == Size(12, 15) && pasted->baseline == 8);
 	}
 }
 

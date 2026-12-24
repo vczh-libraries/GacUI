@@ -80,7 +80,9 @@ Label rendering retains its display paragraph until normalized/ellipsized text o
 
 SetInlineObject must accept property reapplication to the exact same range with matching callback/image identity; document style and layout refreshes depend on this. Intersecting ranges still fail. OnRenderInlineObject receives coordinates relative to the paragraph, while drawing uses the supplied render origin. The document renderer adds paragraph offsets itself.
 
-Document image runs have no TUI renderer. An application can represent an image with an embedded text label while retaining the original `DocumentImageRun` and decoded `ImageData` in its own model. Restore image runs in a copied model before serialization/export. The normal `EditRun` operation supplies selection, deletion and undo semantics; replacing a document must replace any application-owned label/image mapping with it.
+When a `DocumentImageRun` reaches the TUI document renderer directly, as it can during paste, `GuiDocumentImageCache` supplies a `GuiSolidLabelElement`. The label shows `[Image, width x height]` using the decoded frame's pixel dimensions, or `[Image]` when the frame is unavailable. Layout uses the label's natural cell size and applies the current text or selection color. The run retains its original image, frame, size override and baseline for editing and serialization. Standalone ImageFrame elements still have no TUI factory.
+
+Applications can also convert file images to embedded text labels and keep their own mapping to the original image runs. Restore those runs in a copied model before saving or exporting. The normal `EditRun` operation supplies selection, deletion and undo semantics. Replace the mapping along with the document.
 
 `DocumentModel::CopyDocument` is native-only. Finish encoding, writing and closing output before reporting save completion; exports should not change the private document's modified state. Private serialization preserves embedded images and the complete style catalog, including unused definitions. Application conversions do not add general image rendering or embedded-control clipboard serialization to the TUI provider.
 
