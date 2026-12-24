@@ -1,21 +1,25 @@
-# Test Matrix Card 2026-12-04T15:58:11Z
+# Test Matrix Card 2026-12-24T01:34:45Z
 
 ## Test Matrix
 
 | Test item | Release CI |
 | --- | --- |
-| FCT | Passed in Chromium and Firefox. The showcase retained editor input across tab and palette changes, rendered Raw Clock, and responded to Touching and TouchingList. Exit and Force Exit both allowed a fresh Reload. (2026-12-04T17:17:17.280Z) |
-| RPT | Passed in Chromium and Firefox. Chromium checked Home, DataGrid, the document dialog, shortcuts, mouse input, canceled and confirmed exit, and the exact Core fatal-error message. (2026-12-04T17:17:17.300Z) |
-| RVMT | Passed in Chromium and Firefox. The greeting, repeated Unicode RPC calls and fresh TypeScript host worked after Exit, Force Exit and Reload. Closing the live page released its workers. (2026-12-04T17:17:17.316Z) |
+| FCT | Passed native and Wasm builds and both browsers. Checked editors, read-only commands, palette, Raw Clock, touch gestures, list rows and fresh state after Reload. (2026-12-24T02:48:16.564Z) |
+| RPT | Passed native and Wasm builds and both browsers. Checked input, canceled and confirmed Exit, Force Exit, fresh state after Reload and the exact Core error message. (2026-12-24T02:48:16.585Z) |
+| RVMT | Passed native and Wasm builds and both browsers. Checked Unicode translation and a fresh Core and TypeScript host after Exit or Force Exit followed by Reload. (2026-12-24T02:48:16.609Z) |
 
 ## Observations and limitations
 
-- All three native executables built with `-O2` and returned 0. Emscripten 3.1.69 built the demos with `-O3` and loaded pthreads from each demo's `app.mjs`.
-- The complete local run of `npm run test-wasm` passed all eight Chromium tests and all three Firefox tests. Chromium supplied browser-level touch input. Firefox exercised the DOM-synthetic touch path. The two optional public-site tests were skipped because the run used the local site.
-- On Ubuntu 26.04, Playwright 1.58.2 launched Chromium 145.0.7632.6 and Firefox 146.0.1 with `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64`. The GacJS package suite passed 282 tests across 11 packages, including browser editing in WebKit 26.0 and all 23 Wasm deployment cases. The package runner skipped its Windows-only protocol end-to-end tests on Linux.
-- The website build left deployment to `<GacJS repo>/copy-wasm.sh`. The two artifacts for each app had identical SHA-256 hashes before packaging, after copying and when fetched over HTTP. All three pages served the expected MIME types and isolation headers with Reload initially disabled. The interactive server stopped cleanly on Enter.
-- The shared pthread test launcher also passed all 107 VlppOS cases in Firefox and Chromium. Chromium observed 33 workers.
+- On Ubuntu 26.04, Playwright launched Chromium 145.0.7632.6 and Firefox 146.0.1 with `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64`.
+- Both browsers passed all 107 VlppOS cases through the shared threaded `app.html` launcher. Chromium reported 33 workers and cross-origin isolation.
+- The shared Core startup in `<GacUI repo>/Test/Linux/Wasm/WasmApplication.cpp` disables DateTime, locale and filesystem injection. The transport exports only `StartApplication` and `SendDataToWasmCore`.
+- GacJS passed 282 tests across 11 packages, including browser editing in Chromium, Firefox and WebKit 26.0 and all 23 Wasm deployment tests. The package runner skipped its Windows-only protocol tests on Linux.
+- Each optimized native executable returned 0. Emscripten 3.1.69 built all three Wasm apps with `-O3`. The modules start pthreads from `app.mjs` and need no separate `app.worker.js`.
+- The website build left deployment to `<GacJS repo>/copy-wasm.sh`. Each module retained its default factory export. All six files matched their original SHA-256 hashes after packaging, copying and HTTP delivery. All three pages and their files had the expected MIME types and isolation headers.
+- All 11 local Wasm tests passed, eight in Chromium and three in Firefox. Both browsers loaded pthreads and accepted input. Reload stayed disabled during startup and while running, including after canceling Exit in RPT. Both shutdown paths removed the old workers before Reload. Closing a live page also stopped its workers.
+- Chromium exercised browser-level touch input, worker messages, painted transforms and list row identities. Firefox used synthetic DOM touch events. The tests cover browser input within the apps and exclude browser-reserved shortcuts and global OS hotkeys.
+- The two public deployment tests were skipped because this run used the local site. The local server stopped cleanly after testing.
 
 ## Issues and fixes
 
-- On the first run, the Chromium Full Control Test still listed one host worker 15 seconds after its final Force Exit. The focused rerun passed, and the complete suite then passed with the same code and timeout. Six additional Exit and Force Exit cycles each started with 17 workers, invoked host termination once and cleared every worker target within 119–139 ms. The cause of the initial delay remains undetermined.
+- No demo test failed. Emscripten warned about limited Binaryen optimization with DWARF and the cost of memory growth with pthreads. The builds used the project settings unchanged.
