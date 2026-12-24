@@ -31515,6 +31515,22 @@ GuiDocumentImageCache
 				vint index = cache->elements.Keys().IndexOf(key);
 				if (index == -1)
 				{
+					// Clipboard images can reach the document without an application-provided label.
+					if (GetTuiApplication())
+					{
+						auto label = Ptr(GuiSolidLabelElement::Create());
+						if (image && 0 <= frameIndex && frameIndex < image->GetFrameCount())
+						{
+							auto size = image->GetFrame(frameIndex)->GetSize();
+							label->SetText(L"[Image, " + itow(size.x) + L" x " + itow(size.y) + L"]");
+						}
+						else
+						{
+							label->SetText(DocumentImageRun::RepresentationText);
+						}
+						cache->elements.Add(key, label);
+						return label;
+					}
 					auto element = Ptr(GuiImageFrameElement::Create());
 					element->SetImage(image, frameIndex);
 					element->SetStretch(true);
@@ -31529,6 +31545,7 @@ GuiDocumentImageCache
 		}
 	}
 }
+
 
 /***********************************************************************
 .\GRAPHICSELEMENT\GUIGRAPHICSDOCUMENTRENDERER_GUIDOCUMENTPARAGRAPHCACHE.CPP
@@ -32101,8 +32118,6 @@ SetPropertiesVisitor
 						if (start < rangeEnd && rangeBegin < start + length)
 						{
 							IGuiGraphicsParagraph::InlineObjectProperties properties;
-							properties.size = run->GetSize();
-							properties.baseline = run->baseline;
 							properties.breakCondition = IGuiGraphicsParagraph::Alone;
 							properties.backgroundImage = imageCache->GetImageElement(run->image, run->frameIndex, paragraphIndex, start);
 
@@ -32112,6 +32127,16 @@ SetPropertiesVisitor
 								style = model->GetStyle(DocumentModel::SelectionStyleName, style);
 							}
 							properties.backgroundColor = style.backgroundColor;
+							if (auto label = properties.backgroundImage.Cast<GuiSolidLabelElement>())
+							{
+								label->SetColor(style.color);
+								properties.size = label->GetRenderer()->GetMinSize();
+							}
+							else
+							{
+								properties.size = run->GetSize();
+								properties.baseline = run->baseline;
+							}
 
 							bool result = paragraph->SetInlineObject(start, length, properties);
 							CHECK_ERROR(result, ERROR_MESSAGE_PREFIX L"The specified range has already been occupied by another inline object.");
@@ -32212,6 +32237,7 @@ SetPropertiesVisitor
 		}
 	}
 }
+
 
 /***********************************************************************
 .\GRAPHICSELEMENT\GUIGRAPHICSELEMENT.CPP
