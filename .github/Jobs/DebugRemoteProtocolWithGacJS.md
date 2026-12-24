@@ -412,7 +412,7 @@ on port `8888` and the selected host mode satisfies its readiness condition.
 For external or stdio `/RVMT` hosts, require the Core automation title
 `Remote View Model Test` first. The browser-host page must instead connect its
 host before the application can become ready. Require the page to load
-`index.html`, `global.css`, and `index.js`, then observe renderer idle and the
+`index.html`, `global.css`, `entry.js` and `gacui.js`, then observe renderer idle and the
 visible application title. Startup console banners are not required.
 
 After closing the browser, press ENTER in the website-server terminal. Then
@@ -464,6 +464,11 @@ The command opens an interactive session. When automating the scenario in a
 Playwright script, use the programmatic idle, blink, and error-handling rules
 above and execute the matching shared SOP section. Do not add Chromium or
 Firefox to the macOS verification matrix.
+
+For the renderer OS clipboard row, grant clipboard read access to localhost.
+If WebKit blocks a write after the round trip to Core, click **Copy to clipboard**
+in the page, then verify the external clipboard and the paste result. A
+successful read alone does not establish that WebKit allowed the write.
 
 Playwright WebKit is the Safari-family automated target, but it is not the
 installed Safari application. Real Safari remains a separate manual check after
